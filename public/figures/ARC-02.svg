@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" id="arc02-system" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc" font-family="Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif"><title id="title">ARC-02 내부 모듈과 데이터 소유권</title><desc id="desc">Spring Boot 단일 앱　 /　 화살표를 따라 호출하는 모듈과 쓰기 책임을 읽는다</desc>
+<rect id="arc02-item-1" x="0" y="0" width="1920" height="1080" rx="0" fill="#F7F9FD" stroke="none" stroke-width="2"/>
+<g id="arc02-heading" inkscape:groupmode="layer" inkscape:label="ARC-02 제목">
+<rect id="arc02-item-2" x="0" y="0" width="1920" height="146" rx="0" fill="#FFF" stroke="none" stroke-width="2"/>
+<path id="arc02-item-3" d="M0 146H1920" stroke="#D6E0EF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect id="arc02-item-4" x="60" y="52" width="142" height="51" rx="11" fill="#3053DA" stroke="none" stroke-width="2"/>
+<text id="arc02-item-5" x="131" y="87" text-anchor="middle" fill="#FFF" font-weight="800" font-size="26" letter-spacing="1">ARC-02</text>
+<text id="arc02-item-6" x="228" y="95" text-anchor="start" fill="#152440" font-weight="800" font-size="49" letter-spacing="-1.6">내부 모듈과 데이터 소유권</text>
+<text id="arc02-item-7" x="1860" y="67" text-anchor="end" fill="#3053DA" font-weight="800" font-size="31" letter-spacing="-0.7">CareerFit</text>
+<text id="arc02-item-8" x="1860" y="106" text-anchor="end" fill="#51647E" font-weight="600" font-size="23" letter-spacing="-0.6">목표 설계  ·  구현 예정</text>
+</g>
+<text id="arc02-item-9" x="62" y="206" text-anchor="start" fill="#354D6E" font-weight="550" font-size="28" letter-spacing="-0.6">Spring Boot 단일 앱　 /　 화살표를 따라 호출하는 모듈과 쓰기 책임을 읽는다</text>
+<g id="arc02-block1" inkscape:groupmode="layer" inkscape:label="M2　자료와 분석 실행과 입력 관리">
+<rect id="arc02-item-10" x="60" y="246" width="560" height="169" rx="19" fill="#FFF" stroke="#D6E0EF" stroke-width="2"/>
+<text id="arc02-item-11" x="86" y="287" text-anchor="start" fill="#3053DA" font-weight="750" font-size="21" letter-spacing="-0.6">M2　자료와 분석</text>
+<text id="arc02-item-12" x="86" y="334" text-anchor="start" fill="#152440" font-weight="750" font-size="31" letter-spacing="-0.6">실행과 입력 관리</text>
+<text id="arc02-item-13" x="86" y="381" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">원본 · 추출 근거　→　검토 요청</text>
+</g>
+<g id="arc02-link2" inkscape:label="link2">
+<path id="arc02-item-14" d="M627 330.5 L670 330.5" stroke="#3053DA" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path id="arc02-item-15" d="M659 337.5L670 330.5L659 323.5" stroke="#3053DA" stroke-width="3.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="arc02-block3" inkscape:groupmode="layer" inkscape:label="M3　대화와 검토 변경 집합 구성">
+<rect id="arc02-item-16" x="680" y="246" width="560" height="169" rx="19" fill="#FFF" stroke="#D6E0EF" stroke-width="2"/>
+<text id="arc02-item-17" x="706" y="287" text-anchor="start" fill="#3053DA" font-weight="750" font-size="21" letter-spacing="-0.6">M3　대화와 검토</text>
+<text id="arc02-item-18" x="706" y="334" text-anchor="start" fill="#152440" font-weight="750" font-size="31" letter-spacing="-0.6">변경 집합 구성</text>
+<text id="arc02-item-19" x="706" y="381" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">대화 · 검토 회차　→　적용 요청</text>
+</g>
+<g id="arc02-link4" inkscape:label="link4">
+<path id="arc02-item-20" d="M1247 330.5 L1290 330.5" stroke="#3053DA" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path id="arc02-item-21" d="M1279 337.5L1290 330.5L1279 323.5" stroke="#3053DA" stroke-width="3.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="arc02-block5" inkscape:groupmode="layer" inkscape:label="M4　역량과 희망 확정된 사실 저장">
+<rect id="arc02-item-22" x="1300" y="246" width="560" height="169" rx="19" fill="#FFF" stroke="#D6E0EF" stroke-width="2"/>
+<text id="arc02-item-23" x="1326" y="287" text-anchor="start" fill="#3053DA" font-weight="750" font-size="21" letter-spacing="-0.6">M4　역량과 희망</text>
+<text id="arc02-item-24" x="1326" y="334" text-anchor="start" fill="#152440" font-weight="750" font-size="31" letter-spacing="-0.6">확정된 사실 저장</text>
+<text id="arc02-item-25" x="1326" y="381" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">개인 업무 · 숙련도 · 자격 · 근거</text>
+</g>
+<g id="arc02-block6" inkscape:groupmode="layer" inkscape:label="M6　관심 공고 저장 상태 변경">
+<rect id="arc02-item-26" x="60" y="453" width="560" height="169" rx="19" fill="#FFF" stroke="#D6E0EF" stroke-width="2"/>
+<text id="arc02-item-27" x="86" y="494" text-anchor="start" fill="#00796E" font-weight="750" font-size="21" letter-spacing="-0.6">M6　관심 공고</text>
+<text id="arc02-item-28" x="86" y="541" text-anchor="start" fill="#152440" font-weight="750" font-size="31" letter-spacing="-0.6">저장 상태 변경</text>
+<text id="arc02-item-29" x="86" y="588" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">저장 목록　→　마감 대기 취소 요청</text>
+</g>
+<g id="arc02-link7" inkscape:label="link7">
+<path id="arc02-item-30" d="M627 537.5 L670 537.5" stroke="#00796E" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path id="arc02-item-31" d="M659 544.5L670 537.5L659 530.5" stroke="#00796E" stroke-width="3.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="arc02-block8" inkscape:groupmode="layer" inkscape:label="M8　알림 대상과 동의 확인">
+<rect id="arc02-item-32" x="680" y="453" width="560" height="169" rx="19" fill="#FFF" stroke="#D6E0EF" stroke-width="2"/>
+<text id="arc02-item-33" x="706" y="494" text-anchor="start" fill="#00796E" font-weight="750" font-size="21" letter-spacing="-0.6">M8　알림</text>
+<text id="arc02-item-34" x="706" y="541" text-anchor="start" fill="#152440" font-weight="750" font-size="31" letter-spacing="-0.6">대상과 동의 확인</text>
+<text id="arc02-item-35" x="706" y="588" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">예약 · 발송　→　유효 순위 조회</text>
+</g>
+<g id="arc02-link9" inkscape:label="link9">
+<path id="arc02-item-36" d="M1247 537.5 L1290 537.5" stroke="#00796E" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path id="arc02-item-37" d="M1279 544.5L1290 537.5L1279 530.5" stroke="#00796E" stroke-width="3.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="arc02-block10" inkscape:groupmode="layer" inkscape:label="M7　추천 후보와 순위 관리">
+<rect id="arc02-item-38" x="1300" y="453" width="560" height="169" rx="19" fill="#FFF" stroke="#D6E0EF" stroke-width="2"/>
+<text id="arc02-item-39" x="1326" y="494" text-anchor="start" fill="#00796E" font-weight="750" font-size="21" letter-spacing="-0.6">M7　추천</text>
+<text id="arc02-item-40" x="1326" y="541" text-anchor="start" fill="#152440" font-weight="750" font-size="31" letter-spacing="-0.6">후보와 순위 관리</text>
+<text id="arc02-item-41" x="1326" y="588" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">실행 · 조건 판정 · 공개 순위</text>
+</g>
+<rect id="arc02-item-42" x="60" y="660" width="1800" height="77" rx="14" fill="#DEF4F0" stroke="none" stroke-width="2"/>
+<text id="arc02-item-43" x="88" y="709" text-anchor="start" fill="#00796E" font-weight="750" font-size="25" letter-spacing="-0.6">M5　수집과 공고</text>
+<text id="arc02-item-44" x="396" y="709" text-anchor="start" fill="#152440" font-weight="550" font-size="25" letter-spacing="-0.6">공고와 기업의 쓰기 권한을 갖는다.  M6은 모집 상태를, M7은 개정과 조건을, M8은 마감 시각을 읽는다.</text>
+<rect id="arc02-item-45" x="60" y="761" width="1800" height="77" rx="14" fill="#EEEAFB" stroke="none" stroke-width="2"/>
+<text id="arc02-item-46" x="88" y="810" text-anchor="start" fill="#6A44BF" font-weight="750" font-size="25" letter-spacing="-0.6">변경 후 재계산</text>
+<text id="arc02-item-47" x="396" y="810" text-anchor="start" fill="#152440" font-weight="550" font-size="25" letter-spacing="-0.6">M4와 M5는 변경 범위를 기록한다.  M7 작업자가 커밋된 사실과 공고를 읽고 비교 결과를 게시한다.</text>
+<text id="arc02-item-48" x="66" y="901" text-anchor="start" fill="#354D6E" font-weight="650" font-size="24" letter-spacing="-0.6">공통 처리　 /　 M1 계정 · 본인 확인 · 외부 정리　　　 M9 직무 · 지역 · 기술 · 자격 사전　　　 모듈 간 전달은 ID와 버전이 있는 값으로 제한</text>
+<g id="arc02-legend" inkscape:groupmode="layer" inkscape:label="예외와 처리 원칙">
+<rect id="arc02-item-49" x="60" y="979" width="1800" height="70" rx="16" fill="#E8EEFF" stroke="none" stroke-width="2"/>
+<text id="arc02-item-50" x="90" y="1024" text-anchor="start" fill="#3053DA" font-weight="750" font-size="24" letter-spacing="-0.6">처리 원칙</text>
+<text id="arc02-item-51" x="250" y="1024" text-anchor="start" fill="#354D6E" font-weight="550" font-size="24" letter-spacing="-0.6">저장과 동의 변경은 편집 버전을 올리지 않는다.  M1이 본인을 확인하고 M9가 공통 사전 ID를 제공한다.</text>
+</g>
+</svg>

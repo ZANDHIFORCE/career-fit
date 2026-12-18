@@ -1,16 +1,18 @@
 ---
 import Site from '../../layouts/Site.astro'
+import DesignIndex from '../../components/DesignIndex.astro'
 import Viewer from '../../components/Viewer.astro'
 import {ArrowRight} from '@lucide/astro'
 const base=import.meta.env.BASE_URL
 const toc=[['eligibility','필수조건 판정'],['sequence','직접 입력과 추천'],['conflict','동시 편집과 복구'],['checks','인수 조건']]
 ---
-<Site title="추천 처리와 검증" current={3}>
-<div class="lim article">
-<aside><strong>기술 설계</strong><a href="#content">맞춤 추천</a>{toc.map(([id,title])=><a href={'#'+id}>{title}</a>)}<a class="textlink" href={base+'database/?table=condition_result'}>관련 ERD <ArrowRight size={16}/></a></aside>
+<Site title="기술 설계" current={3}>
+<DesignIndex/>
+<div id="recommendations" class="lim article">
+<aside><strong>기술 설계</strong><a href="#content">전체 도면 ↑</a>{toc.map(([id,title])=><a href={'#'+id}>{title}</a>)}<a class="textlink" href={base+'database/?table=condition_result'}>관련 ERD <ArrowRight size={16}/></a></aside>
 <article>
 <div class="eyebrow">기술 설계　/　통합 추천</div>
-<h1>이 공고를 왜 추천했을까?</h1>
+<h2>이 공고를 왜 추천했을까?</h2>
 <p class="lead">지원자에게 맞는 공고를 찾으려면 먼저 지원할 수 있는지 확인해야 합니다. 커리어핏은 필수조건을 확인한 뒤에만 직무와 조직 문화의 적합성을 비교하도록 설계했습니다.</p>
 <div class="status">구현 예정　·　추천 모듈 M7　·　설계 결정 D07</div>
 <section id="eligibility"><h2>필수조건을 먼저 확인하는 이유</h2>

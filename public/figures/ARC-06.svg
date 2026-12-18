@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" id="arc06-system" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc" font-family="Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif"><title id="title">ARC-06 기업과 공고 데이터 수집</title><desc id="desc">제공처별 실행을 분리한다.  실제 자료와 예시 자료는 같은 규격으로 처리하고 출처를 표시한다.</desc>
+<rect id="arc06-item-1" x="0" y="0" width="1920" height="1080" rx="0" fill="#F7F9FD" stroke="none" stroke-width="2"/>
+<g id="arc06-heading" inkscape:groupmode="layer" inkscape:label="ARC-06 제목">
+<rect id="arc06-item-2" x="0" y="0" width="1920" height="146" rx="0" fill="#FFF" stroke="none" stroke-width="2"/>
+<path id="arc06-item-3" d="M0 146H1920" stroke="#D6E0EF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect id="arc06-item-4" x="60" y="52" width="142" height="51" rx="11" fill="#3053DA" stroke="none" stroke-width="2"/>
+<text id="arc06-item-5" x="131" y="87" text-anchor="middle" fill="#FFF" font-weight="800" font-size="26" letter-spacing="1">ARC-06</text>
+<text id="arc06-item-6" x="228" y="95" text-anchor="start" fill="#152440" font-weight="800" font-size="49" letter-spacing="-1.6">기업과 공고 데이터 수집</text>
+<text id="arc06-item-7" x="1860" y="67" text-anchor="end" fill="#3053DA" font-weight="800" font-size="31" letter-spacing="-0.7">CareerFit</text>
+<text id="arc06-item-8" x="1860" y="106" text-anchor="end" fill="#51647E" font-weight="600" font-size="23" letter-spacing="-0.6">목표 설계  ·  구현 예정</text>
+</g>
+<text id="arc06-item-9" x="62" y="206" text-anchor="start" fill="#354D6E" font-weight="550" font-size="28" letter-spacing="-0.6">제공처별 실행을 분리한다.  실제 자료와 예시 자료는 같은 규격으로 처리하고 출처를 표시한다.</text>
+<g id="arc06-block1" inkscape:groupmode="layer" inkscape:label="01　공고 입력 채용 API 또는 예시">
+<rect id="arc06-item-10" x="60" y="248" width="560" height="213" rx="19" fill="#FFF" stroke="#D6E0EF" stroke-width="2"/>
+<text id="arc06-item-11" x="86" y="289" text-anchor="start" fill="#00796E" font-weight="750" font-size="21" letter-spacing="-0.6">01　공고 입력</text>
+<text id="arc06-item-12" x="86" y="336" text-anchor="start" fill="#152440" font-weight="750" font-size="31" letter-spacing="-0.6">채용 API 또는 예시</text>
+<text id="arc06-item-13" x="86" y="383" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">제공처별 실행 번호 발급</text>
+<text id="arc06-item-14" x="86" y="420" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">실제와 예시의 식별 공간 분리</text>
+</g>
+<g id="arc06-link2" inkscape:label="link2">
+<path id="arc06-item-15" d="M627 354.5 L670 354.5" stroke="#00796E" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 9"/>
+<path id="arc06-item-16" d="M659 361.5L670 354.5L659 347.5" stroke="#00796E" stroke-width="3.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="arc06-block3" inkscape:groupmode="layer" inkscape:label="02　기업 매핑 기업과 공고 식별">
+<rect id="arc06-item-17" x="680" y="248" width="560" height="213" rx="19" fill="#FFF" stroke="#D6E0EF" stroke-width="2"/>
+<text id="arc06-item-18" x="706" y="289" text-anchor="start" fill="#00796E" font-weight="750" font-size="21" letter-spacing="-0.6">02　기업 매핑</text>
+<text id="arc06-item-19" x="706" y="336" text-anchor="start" fill="#152440" font-weight="750" font-size="31" letter-spacing="-0.6">기업과 공고 식별</text>
+<text id="arc06-item-20" x="706" y="383" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">공시 코드 또는 검증한 기업 ID</text>
+<text id="arc06-item-21" x="706" y="420" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">회사 이름만으로 병합 금지</text>
+</g>
+<g id="arc06-link4" inkscape:label="link4">
+<path id="arc06-item-22" d="M1247 354.5 L1290 354.5" stroke="#00796E" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 9"/>
+<path id="arc06-item-23" d="M1279 361.5L1290 354.5L1279 347.5" stroke="#00796E" stroke-width="3.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="arc06-block5" inkscape:groupmode="layer" inkscape:label="03　정규화 조건과 문항 저장">
+<rect id="arc06-item-24" x="1300" y="248" width="560" height="213" rx="19" fill="#FFF" stroke="#D6E0EF" stroke-width="2"/>
+<text id="arc06-item-25" x="1326" y="289" text-anchor="start" fill="#00796E" font-weight="750" font-size="21" letter-spacing="-0.6">03　정규화</text>
+<text id="arc06-item-26" x="1326" y="336" text-anchor="start" fill="#152440" font-weight="750" font-size="31" letter-spacing="-0.6">조건과 문항 저장</text>
+<text id="arc06-item-27" x="1326" y="383" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">의미 중복 제거 · OR 보존</text>
+<text id="arc06-item-28" x="1326" y="420" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">공고 변경 시 개정 증가</text>
+</g>
+<rect id="arc06-item-29" x="60" y="493" width="1800" height="77" rx="14" fill="#DEF4F0" stroke="none" stroke-width="2"/>
+<text id="arc06-item-30" x="88" y="542" text-anchor="start" fill="#00796E" font-weight="750" font-size="25" letter-spacing="-0.6">기업별 보강</text>
+<text id="arc06-item-31" x="396" y="542" text-anchor="start" fill="#152440" font-weight="550" font-size="25" letter-spacing="-0.6">허용된 URL과 공시를 별도로 처리한다.  같은 회사의 공용 분석은 공유하고 개인 적합도는 분리한다.</text>
+<g id="arc06-block6" inkscape:groupmode="layer" inkscape:label="선택　OpenDART 공시와 사건 구분">
+<rect id="arc06-item-32" x="60" y="605" width="560" height="214" rx="19" fill="#FFF" stroke="#D6E0EF" stroke-width="2"/>
+<text id="arc06-item-33" x="86" y="646" text-anchor="start" fill="#00796E" font-weight="750" font-size="21" letter-spacing="-0.6">선택　OpenDART</text>
+<text id="arc06-item-34" x="86" y="693" text-anchor="start" fill="#152440" font-weight="750" font-size="31" letter-spacing="-0.6">공시와 사건 구분</text>
+<text id="arc06-item-35" x="86" y="740" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">접수번호 · 공시일 · 발생 정밀도</text>
+<text id="arc06-item-36" x="86" y="777" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">발생일 미상 제외 · 최근 3건</text>
+</g>
+<g id="arc06-block7" inkscape:groupmode="layer" inkscape:label="자료 확인　Jsoup 허용된 기업 자료">
+<rect id="arc06-item-37" x="680" y="605" width="560" height="214" rx="19" fill="#FFF" stroke="#D6E0EF" stroke-width="2"/>
+<text id="arc06-item-38" x="706" y="646" text-anchor="start" fill="#00796E" font-weight="750" font-size="21" letter-spacing="-0.6">자료 확인　Jsoup</text>
+<text id="arc06-item-39" x="706" y="693" text-anchor="start" fill="#152440" font-weight="750" font-size="31" letter-spacing="-0.6">허용된 기업 자료</text>
+<text id="arc06-item-40" x="706" y="740" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">허용 목록과 이용 범위 확인</text>
+<text id="arc06-item-41" x="706" y="777" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">동적 문서만 선택적 Playwright</text>
+</g>
+<g id="arc06-link8" inkscape:label="link8">
+<path id="arc06-item-42" d="M1247 712 L1290 712" stroke="#00796E" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 9"/>
+<path id="arc06-item-43" d="M1279 719L1290 712L1279 705" stroke="#00796E" stroke-width="3.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="arc06-block9" inkscape:groupmode="layer" inkscape:label="변경분만　AI 문화 근거 갱신">
+<rect id="arc06-item-44" x="1300" y="605" width="560" height="214" rx="19" fill="#FFF" stroke="#D6E0EF" stroke-width="2"/>
+<text id="arc06-item-45" x="1326" y="646" text-anchor="start" fill="#6A44BF" font-weight="750" font-size="21" letter-spacing="-0.6">변경분만　AI</text>
+<text id="arc06-item-46" x="1326" y="693" text-anchor="start" fill="#152440" font-weight="750" font-size="31" letter-spacing="-0.6">문화 근거 갱신</text>
+<text id="arc06-item-47" x="1326" y="740" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">회사 · 직무 · 팀 범위와 인용</text>
+<text id="arc06-item-48" x="1326" y="777" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">버전 변경 시 관련 비교 무효화</text>
+</g>
+<text id="arc06-item-49" x="66" y="895" text-anchor="start" fill="#354D6E" font-weight="650" font-size="26" letter-spacing="-0.6">수집 실패 → 유효한 직전 성공 유지　　　 사용권 철회 → 발췌 파기　　　 근거 부족 → 미확인 표시</text>
+<g id="arc06-legend" inkscape:groupmode="layer" inkscape:label="예외와 처리 원칙">
+<rect id="arc06-item-50" x="60" y="979" width="1800" height="70" rx="16" fill="#E8EEFF" stroke="none" stroke-width="2"/>
+<text id="arc06-item-51" x="90" y="1024" text-anchor="start" fill="#3053DA" font-weight="750" font-size="24" letter-spacing="-0.6">처리 원칙</text>
+<text id="arc06-item-52" x="250" y="1024" text-anchor="start" fill="#354D6E" font-weight="550" font-size="24" letter-spacing="-0.6">페이지가 빠지면 해당 배치 전체를 취소한다.  단건 식별 오류는 신규 제외 또는 기존 상태 미확인으로 처리한다.</text>
+</g>
+</svg>

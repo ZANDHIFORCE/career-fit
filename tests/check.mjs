@@ -3,7 +3,7 @@ import { AxeBuilder } from '@axe-core/playwright'
 import assert from 'node:assert/strict'
 import {readdir,readFile} from 'node:fs/promises'
 const base=process.env.CHECK_PAGES==='1'?'https://zandhiforce.github.io/career-fit/':'http://127.0.0.1:4326/career-fit/'
-const paths=['','screens/','screens/home/','screens/proof/#pin-2','screens/conflict/','database/?table=project_skill','engineering/','demo/']
+const paths=['','screens/','screens/home/','screens/proof/#pin-2','screens/conflict/','database/?table=project_skill','engineering/','engineering/arc-01/','demo/']
 const b=await chromium.launch({channel:'chrome'})
 const ctx=await b.newContext()
 const errors=[],requests=new Set()
@@ -17,7 +17,7 @@ p.on('pageerror',e=>errors.push(e.message))
 p.on('response',r=>{if(r.status()>=400)errors.push(r.url())})
 p.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,140))})
 p.on('dialog',d=>d.accept())
-p.setDefaultTimeout(4500)
+p.setDefaultTimeout(process.env.CHECK_PAGES==='1'?15000:4500)
 const loc=s=>p.locator(s).first(),click=s=>loc(s).click(),act=s=>click('[data-do="'+s+'"]')
 const go=async v=>{assert.equal((await p.goto(base+v)).status(),200);await p.evaluate(()=>document.fonts.ready);if(v.startsWith('database'))await loc('#graph svg').waitFor()}
 try{
@@ -36,7 +36,10 @@ try{
  if(diff>1)errors.push('overflow '+v+' '+width+' '+diff)
  }
  }
- for(const a of links){assert(a.startsWith(base));assert.equal((await ctx.request.get(a)).status(),200,a)}
+ const targets=Array.from(new Set([...links].map(a=>a.split('#')[0].split('?')[0])))
+ for(let i=0;i<targets.length;i+=5)await Promise.all(targets.slice(i,i+5).map(async a=>{
+  assert(a.startsWith(base));assert.equal((await ctx.request.get(a)).status(),200,a)
+ }))
  console.log('layouts',paths.length*8,'links',links.size)
  await go('screens/')
  const cards=p.locator('.gallery .card')
@@ -88,12 +91,52 @@ try{
  await go('database/');assert.equal(await p.locator('[data-table]').count(),37)
  await loc('#find').fill('project_skill');await p.keyboard.press('Enter')
  assert(p.url().includes('project_skill'));assert.equal(await p.locator('[data-fk].selected').count(),2)
+ const ready=()=>loc('#graph[aria-busy=false] svg').waitFor()
+ const areas=await p.locator('[data-area]').evaluateAll(as=>as.map(a=>a.dataset.area))
+ assert.equal(new Set(areas).size,12)
  for(const l of ['en','physical','ko']){
- await p.selectOption('#language',l);await p.waitForTimeout(200);assert.equal(await p.locator('[data-fk]').count(),51)
- await click('[data-area="05"]');await loc('#graph svg:not(:has([data-table]))').waitFor()
- await click('[data-area=ALL]');await loc('[data-table]').waitFor()
+  await p.selectOption('#language',l);await ready()
+  for(const area of areas){
+   await click('[data-area="'+area+'"]');await ready()
+   assert.equal(await loc('#drawing-source').evaluate(a=>a.href),base+'erd/'+area+'.'+l+'.svg')
+   assert.equal(await loc('#area-picker').inputValue(),area)
+   if(area==='ALL')assert.equal(await p.locator('[data-fk]').count(),51)
+   else assert(await p.locator('#detail button').count()>0)
+  }
  }
- console.log('pins, history, ERD OK')
+ await p.setViewportSize({width:375,height:840})
+ await p.selectOption('#area-picker','07');await ready();await p.selectOption('#language','physical');await ready()
+ await p.reload();await ready();assert.equal(await loc('#area-picker').inputValue(),'07')
+ await click('#detail button');await ready();assert.equal(await p.locator('[data-table].selected').count(),1)
+ await p.goBack();await ready();assert.equal(await loc('#area-picker').inputValue(),'07')
+ assert.equal(await loc('#language').inputValue(),'physical')
+ console.log('pins, history, all 36 ERDs OK')
+ await go('engineering/')
+ const diagrams=await p.locator('.figure').evaluateAll(as=>as.map(a=>a.id))
+ assert.equal(new Set(diagrams).size,19)
+ assert.equal(await p.locator('#decisions details').count(),8)
+ await p.evaluate(()=>Promise.all(Array.from(document.querySelectorAll('.figure img'),img=>{img.loading='eager';return img.decode()})))
+ await click('[data-kind="사용자 흐름"]');assert.equal(await p.locator('.figure:visible').count(),4)
+ await click('[data-kind=""]');await click('#arc-01');await loc('.diagram').waitFor()
+ assert.equal(await p.locator('.modules h3').count(),9)
+ await click('[rel=next]');await p.waitForURL('**/engineering/arc-02/')
+ const schema=JSON.parse(await readFile('src/data/schema.json','utf8'))
+ const screens=new Set(pages.map(item=>item.url))
+ for(const [i,id] of diagrams.entries()){
+  await go('engineering/'+id+'/')
+  await loc('.diagram').evaluate(img=>img.decode())
+  assert.equal(await loc('.diagram').evaluate(img=>img.src),base+'figures/'+id.toUpperCase()+'.svg')
+  assert.equal(await loc('.pager a:last-child[href*="pdf"]').evaluate(a=>a.href),base+'figures/'+(i<9?'architecture.pdf#page='+(i+1):'flows.pdf#page='+(i-8)))
+  assert(screens.has(await loc('.links a').evaluate(a=>a.href)))
+  assert(schema.names[await loc('.links a:last-child').evaluate(a=>new URL(a.href).searchParams.get('table'))])
+  assert.equal(await loc('.turn select').inputValue(),new URL(p.url()).pathname)
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),id+' overflow')
+ }
+ for(const file of ['figures/architecture.pdf','figures/flows.pdf']){
+  const res=await ctx.request.get(base+file)
+  assert(res.ok());assert((await res.body()).equals(await readFile('public/'+file)))
+ }
+ console.log('19 technical diagrams, references and both PDFs OK')
  await go('demo/');const state=()=>p.evaluate(()=>JSON.parse(sessionStorage.getItem('career-fit.preview.1')))
  assert.equal(await p.locator('input[type=file]').count(),0)
  await act('jobs')

@@ -1,0 +1,79 @@
+---
+import {ArrowRight,ArrowUpRight,FileText} from '@lucide/astro'
+import {figures,groups} from '../data/engineering'
+const base=import.meta.env.BASE_URL
+const decisions=[
+ ['프로젝트와 개인 업무','project_task','프로젝트에 업무를 여러 건 등록합니다. 같은 기술을 서로 다른 업무에 사용해도 연결을 따로 관리합니다. 마지막 업무를 삭제할 때는 프로젝트도 사라진다는 점을 확인받습니다.'],
+ ['숙련도·자격·성과','user_skill','기술을 쓴 기록과 최종 숙련도를 분리합니다. 단계는 1~4 또는 판단 보류로 기록합니다. 자격은 같은 유효 회차의 정보만 조합하고 팀 성과와 개인 역할을 구분합니다.'],
+ ['자료 등록과 분석','analysis_input','등록한 자료는 비공개로 보관합니다. 사용자가 분석을 시작하면 변경된 자료만 추출하고, 원문 위치와 수치를 확인한 결과를 검토본에 제안합니다.'],
+ ['일괄 반영과 복구','profile_review','저장 직전에 자료와 편집 버전을 다시 확인합니다. 충돌하면 최신값과 입력값을 비교할 수 있게 하고, 저장된 내용을 다시 보내기 전에 이전 요청의 처리 여부부터 확인합니다.'],
+ ['계정과 공고 저장','saved_posting','공고 탐색은 로그인 전에도 가능합니다. 개인 비교와 저장은 본인에게만 허용합니다. 로그인 뒤에는 원래 공고가 아직 열려 있는지 확인하고 저장 의사를 다시 묻습니다.'],
+ ['수집과 기업 식별','company','실제 공고와 예시 자료의 출처를 구분합니다. 기업명만으로 자료를 합치지 않고 공시 코드 또는 제공처가 확인한 식별자로 연결합니다.'],
+ ['추천과 결과 재사용','recommendation_run','희망 조건과 모든 필수조건을 확인한 뒤 후보를 비교합니다. 공고나 프로필에 변화가 없으면 유효한 결과를 다시 사용합니다. 입력이 바뀌면 게시 전에 최신 버전과 대조합니다.'],
+ ['알림과 계정 종료','kakao_delivery','확인된 채널과 유형별 동의를 기준으로 보냅니다. 카카오 발송에 실패해도 이메일로 자동 전환하지 않습니다. 탈퇴 후에는 계정 접근을 차단하고 외부 정리 작업만 이어갑니다.']
+]
+---
+<div class="lim catalog">
+ <div class="subhead">
+  <div><div class="eyebrow">CareerFit　/　v4.1</div>
+   <h1>기술 설계 <span>{figures.length}장</span></h1>
+   <p>시스템 구조부터 사용자 동선, 데이터 파기까지 도면별로 살펴보세요.</p>
+  </div>
+  <div class="inline books">
+   <a class="btn small secondary" href={base+'figures/architecture.pdf'} target="_blank" rel="noopener"><FileText size={16}/>아키텍처 9장 PDF<ArrowUpRight size={15}/></a>
+   <a class="btn small secondary" href={base+'figures/flows.pdf'} target="_blank" rel="noopener"><FileText size={16}/>동선과 처리 10장 PDF<ArrowUpRight size={15}/></a>
+  </div>
+ </div>
+ <div class="filter inline">
+  <div class="inline" role="group" aria-label="도면 분류">
+   {['전체',...groups].map((g,i)=><button class="tab" data-kind={i?g:''} aria-pressed={i===0?'true':'false'}>{g} <small>{i?figures.filter(f=>f.group===g).length:figures.length}</small></button>)}
+  </div>
+  <div class="inline shortcuts"><a href="#decisions">설계 결정 8개</a><a href="#recommendations">추천 설계 사례</a></div>
+ </div>
+ <div class="figures">
+ {figures.map((f,i)=><a class="panel figure" id={f.slug} href={base+'engineering/'+f.slug+'/'} data-type={f.group}>
+   <img src={base+'figures/'+f.id+'.svg'} alt="" loading={i<4?'eager':'lazy'} width="1920" height="1080"/>
+   <div><span>{f.id}</span><h2>{f.title}</h2><ArrowRight size={17}/></div>
+  </a>)}
+ </div>
+ <section id="decisions">
+  <div class="eyebrow">데이터와 처리 기준</div>
+  <h2>주요 설계 결정</h2>
+  <div class="choices">{decisions.map(([title,table,body],i)=><details>
+   <summary><span>D0{i+1}</span>{title}</summary>
+   <p>{body}</p>
+   <a class="textlink" href={base+'database/?table='+table}>{table} 관계 보기 <ArrowRight size={16}/></a>
+  </details>)}</div>
+ </section>
+</div>
+<script>
+ const filters=document.querySelectorAll<HTMLButtonElement>('[data-kind]')
+ const cards=document.querySelectorAll<HTMLElement>('.figure')
+ function show(group:string){
+  filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kind===group)))
+  cards.forEach(a=>a.hidden=!!group&&a.dataset.type!==group)
+ }
+ filters.forEach(b=>b.addEventListener('click',()=>show(b.dataset.kind||'')))
+ function restore(){
+  if([...cards].some(c=>c.hidden&&'#'+c.id===location.hash))show('')
+ }
+ window.addEventListener('hashchange',restore)
+</script>
+<style>
+.subhead,.filter{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.subhead p{font-size:15px}
+h1 span{color:var(--blue);font-size:.68em;margin-left:4px}.books a{padding-inline:13px;font-size:13px}
+.filter{border-block:1px solid var(--line);padding-block:14px;margin-bottom:24px}.filter .inline{gap:2px}.tab{font-size:14px;padding:9px 12px}.tab small{font-size:12px;margin-left:3px}
+.shortcuts a{font-size:14px;font-weight:600;color:var(--blue);padding:6px 9px}.shortcuts a:hover{text-decoration:underline}
+.figures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.figure{scroll-margin-top:20px}.figure:hover,.figure:target{border-color:#99afea;box-shadow:0 5px 18px #29488712}
+.figure img{width:100%;height:auto;background:var(--bg);padding:12px;border-bottom:1px solid var(--line)}
+.figure div,summary{display:flex;align-items:center;gap:10px;padding:16px}.figure span,summary span{color:var(--blue);font-weight:700;font-size:13px;white-space:nowrap}
+.figure h2{font-size:16px}.figure svg{margin-left:auto;color:var(--soft)}
+#decisions{margin:65px 0 0;padding-bottom:48px;border-bottom:1px solid var(--line)}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;margin-top:24px;align-items:start}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:650;list-style:none;padding:17px 4px}summary::-webkit-details-marker{display:none}
+summary:after{content:'+';margin-left:auto;color:var(--blue);font-size:19px}details[open] summary:after{content:'−'}
+details p{padding-inline:4px;line-height:1.8;font-size:15px}details a{margin:12px 4px 20px;font-size:14px}
+@media(max-width:1050px){.figures{grid-template-columns:repeat(2,minmax(0,1fr))}.filter{gap:8px}}
+@media(max-width:680px){.figures,.choices{grid-template-columns:100%}.books a{padding:0 9px;font-size:12px;gap:4px}.tab{padding:8px}.figure div{padding:14px}.figure h2{font-size:16px}.filter{margin-bottom:16px}#decisions{margin-top:38px}}
+</style>

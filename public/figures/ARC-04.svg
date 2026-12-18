@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" id="arc04-system" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc" font-family="Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif"><title id="title">ARC-04 검토본과 적용본의 전환</title><desc id="desc">대화 종료 시 저장 위치를 다시 확인한다.  초안의 예상 변화와 홈의 실제 결과는 분리한다.</desc>
+<rect id="arc04-item-1" x="0" y="0" width="1920" height="1080" rx="0" fill="#F7F9FD" stroke="none" stroke-width="2"/>
+<g id="arc04-heading" inkscape:groupmode="layer" inkscape:label="ARC-04 제목">
+<rect id="arc04-item-2" x="0" y="0" width="1920" height="146" rx="0" fill="#FFF" stroke="none" stroke-width="2"/>
+<path id="arc04-item-3" d="M0 146H1920" stroke="#D6E0EF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect id="arc04-item-4" x="60" y="52" width="142" height="51" rx="11" fill="#3053DA" stroke="none" stroke-width="2"/>
+<text id="arc04-item-5" x="131" y="87" text-anchor="middle" fill="#FFF" font-weight="800" font-size="26" letter-spacing="1">ARC-04</text>
+<text id="arc04-item-6" x="228" y="95" text-anchor="start" fill="#152440" font-weight="800" font-size="49" letter-spacing="-1.6">검토본과 적용본의 전환</text>
+<text id="arc04-item-7" x="1860" y="67" text-anchor="end" fill="#3053DA" font-weight="800" font-size="31" letter-spacing="-0.7">CareerFit</text>
+<text id="arc04-item-8" x="1860" y="106" text-anchor="end" fill="#51647E" font-weight="600" font-size="23" letter-spacing="-0.6">목표 설계  ·  구현 예정</text>
+</g>
+<text id="arc04-item-9" x="62" y="206" text-anchor="start" fill="#354D6E" font-weight="550" font-size="28" letter-spacing="-0.6">대화 종료 시 저장 위치를 다시 확인한다.  초안의 예상 변화와 홈의 실제 결과는 분리한다.</text>
+<g id="arc04-block1" inkscape:groupmode="layer" inkscape:label="홈 대화　 /　 검토 없음 종료 요청">
+<rect id="arc04-item-10" x="60" y="245" width="560" height="203" rx="19" fill="#FFF" stroke="#D6E0EF" stroke-width="2"/>
+<text id="arc04-item-11" x="86" y="286" text-anchor="start" fill="#3053DA" font-weight="750" font-size="21" letter-spacing="-0.6">홈 대화　 /　 검토 없음</text>
+<text id="arc04-item-12" x="86" y="333" text-anchor="start" fill="#152440" font-weight="750" font-size="31" letter-spacing="-0.6">종료 요청</text>
+<text id="arc04-item-13" x="86" y="380" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">문답과 기존 근거에서 추출</text>
+<text id="arc04-item-14" x="86" y="417" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">본인 · 편집 세대 재확인</text>
+</g>
+<g id="arc04-link2" inkscape:label="link2">
+<path id="arc04-item-15" d="M627 346.5 L670 346.5" stroke="#3053DA" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path id="arc04-item-16" d="M659 353.5L670 346.5L659 339.5" stroke="#3053DA" stroke-width="3.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="arc04-block3" inkscape:groupmode="layer" inkscape:label="변경 확정 적용본 직접 갱신">
+<rect id="arc04-item-17" x="680" y="245" width="560" height="203" rx="19" fill="#FFF" stroke="#D6E0EF" stroke-width="2"/>
+<text id="arc04-item-18" x="706" y="286" text-anchor="start" fill="#3053DA" font-weight="750" font-size="21" letter-spacing="-0.6">변경 확정</text>
+<text id="arc04-item-19" x="706" y="333" text-anchor="start" fill="#152440" font-weight="750" font-size="31" letter-spacing="-0.6">적용본 직접 갱신</text>
+<text id="arc04-item-20" x="706" y="380" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">종료와 원문 삭제를 함께 기록</text>
+<text id="arc04-item-21" x="706" y="417" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">추천 무효화 및 재계산 표시</text>
+</g>
+<g id="arc04-link4" inkscape:label="link4">
+<path id="arc04-item-22" d="M1247 346.5 L1290 346.5" stroke="#3053DA" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path id="arc04-item-23" d="M1279 353.5L1290 346.5L1279 339.5" stroke="#3053DA" stroke-width="3.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="arc04-block5" inkscape:groupmode="layer" inkscape:label="직전 홈 적용만 복구 가능">
+<rect id="arc04-item-24" x="1300" y="245" width="560" height="203" rx="19" fill="#FFF" stroke="#D6E0EF" stroke-width="2"/>
+<text id="arc04-item-25" x="1326" y="286" text-anchor="start" fill="#3053DA" font-weight="750" font-size="21" letter-spacing="-0.6">직전 홈 적용만</text>
+<text id="arc04-item-26" x="1326" y="333" text-anchor="start" fill="#152440" font-weight="750" font-size="31" letter-spacing="-0.6">복구 가능</text>
+<text id="arc04-item-27" x="1326" y="380" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">버전과 근거가 그대로라면</text>
+<text id="arc04-item-28" x="1326" y="417" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">역변경을 새 버전으로 반영</text>
+</g>
+<rect id="arc04-item-29" x="60" y="482" width="1800" height="77" rx="14" fill="#EEEAFB" stroke="none" stroke-width="2"/>
+<text id="arc04-item-30" x="88" y="531" text-anchor="start" fill="#6A44BF" font-weight="750" font-size="25" letter-spacing="-0.6">편집 경합</text>
+<text id="arc04-item-31" x="396" y="531" text-anchor="start" fill="#152440" font-weight="550" font-size="25" letter-spacing="-0.6">저장 대상이나 버전이 바뀌면 최신값 비교로 돌아간다.  미완료 대화는 마지막 활동 후 168시간 미만만 재개한다.</text>
+<g id="arc04-block6" inkscape:groupmode="layer" inkscape:label="분석 · 대화 · MY 활성 검토본">
+<rect id="arc04-item-32" x="60" y="593" width="560" height="203" rx="19" fill="#FFF" stroke="#D6E0EF" stroke-width="2"/>
+<text id="arc04-item-33" x="86" y="634" text-anchor="start" fill="#00796E" font-weight="750" font-size="21" letter-spacing="-0.6">분석 · 대화 · MY</text>
+<text id="arc04-item-34" x="86" y="681" text-anchor="start" fill="#152440" font-weight="750" font-size="31" letter-spacing="-0.6">활성 검토본</text>
+<text id="arc04-item-35" x="86" y="728" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">추가 질문 ↔ 정정</text>
+<text id="arc04-item-36" x="86" y="765" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">예상만 계산하고 실제 홈은 유지</text>
+</g>
+<g id="arc04-link7" inkscape:label="link7">
+<path id="arc04-item-37" d="M627 694.5 L670 694.5" stroke="#00796E" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path id="arc04-item-38" d="M659 701.5L670 694.5L659 687.5" stroke="#00796E" stroke-width="3.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="arc04-block8" inkscape:groupmode="layer" inkscape:label="저장 전 변경 요약">
+<rect id="arc04-item-39" x="680" y="593" width="560" height="203" rx="19" fill="#FFF" stroke="#D6E0EF" stroke-width="2"/>
+<text id="arc04-item-40" x="706" y="634" text-anchor="start" fill="#00796E" font-weight="750" font-size="21" letter-spacing="-0.6">저장 전</text>
+<text id="arc04-item-41" x="706" y="681" text-anchor="start" fill="#152440" font-weight="750" font-size="31" letter-spacing="-0.6">변경 요약</text>
+<text id="arc04-item-42" x="706" y="728" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">제외 · 미확정 · 직접값 충돌 보류</text>
+<text id="arc04-item-43" x="706" y="765" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">종속 항목도 함께 검사</text>
+</g>
+<g id="arc04-link9" inkscape:label="link9">
+<path id="arc04-item-44" d="M1247 694.5 L1290 694.5" stroke="#00796E" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path id="arc04-item-45" d="M1279 701.5L1290 694.5L1279 687.5" stroke="#00796E" stroke-width="3.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="arc04-block10" inkscape:groupmode="layer" inkscape:label="유효한 변경이 있을 때 한 번에 적용">
+<rect id="arc04-item-46" x="1300" y="593" width="560" height="203" rx="19" fill="#FFF" stroke="#D6E0EF" stroke-width="2"/>
+<text id="arc04-item-47" x="1326" y="634" text-anchor="start" fill="#00796E" font-weight="750" font-size="21" letter-spacing="-0.6">유효한 변경이 있을 때</text>
+<text id="arc04-item-48" x="1326" y="681" text-anchor="start" fill="#152440" font-weight="750" font-size="31" letter-spacing="-0.6">한 번에 적용</text>
+<text id="arc04-item-49" x="1326" y="728" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">사실과 근거를 함께 저장</text>
+<text id="arc04-item-50" x="1326" y="765" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">추천 갱신 후 실제 변화 표시</text>
+</g>
+<text id="arc04-item-51" x="65" y="874" text-anchor="start" fill="#354D6E" font-weight="650" font-size="26" letter-spacing="-0.6">폐기 → 기존 적용본 유지　　　 저장 실패 → 전체 취소 후 재시도　　　 확인 대기 → 최소 후보만 보존하고 문답 원문은 삭제</text>
+<g id="arc04-legend" inkscape:groupmode="layer" inkscape:label="예외와 처리 원칙">
+<rect id="arc04-item-52" x="60" y="979" width="1800" height="70" rx="16" fill="#E8EEFF" stroke="none" stroke-width="2"/>
+<text id="arc04-item-53" x="90" y="1024" text-anchor="start" fill="#3053DA" font-weight="750" font-size="24" letter-spacing="-0.6">처리 원칙</text>
+<text id="arc04-item-54" x="250" y="1024" text-anchor="start" fill="#354D6E" font-weight="550" font-size="24" letter-spacing="-0.6">자료 삭제는 즉시 양쪽에 반영한다.  인용과 이전 복구값도 정리하고 남은 독립 근거를 다시 검사한다.</text>
+</g>
+</svg>

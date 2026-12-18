@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" id="arc03-system" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc" font-family="Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif"><title id="title">ARC-03 자료 분석과 근거의 흐름</title><desc id="desc">자료 한 건씩 확인한 뒤 모든 입력이 유효할 때 하나의 결과를 만든다</desc>
+<rect id="arc03-item-1" x="0" y="0" width="1920" height="1080" rx="0" fill="#F7F9FD" stroke="none" stroke-width="2"/>
+<g id="arc03-heading" inkscape:groupmode="layer" inkscape:label="ARC-03 제목">
+<rect id="arc03-item-2" x="0" y="0" width="1920" height="146" rx="0" fill="#FFF" stroke="none" stroke-width="2"/>
+<path id="arc03-item-3" d="M0 146H1920" stroke="#D6E0EF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect id="arc03-item-4" x="60" y="52" width="142" height="51" rx="11" fill="#3053DA" stroke="none" stroke-width="2"/>
+<text id="arc03-item-5" x="131" y="87" text-anchor="middle" fill="#FFF" font-weight="800" font-size="26" letter-spacing="1">ARC-03</text>
+<text id="arc03-item-6" x="228" y="95" text-anchor="start" fill="#152440" font-weight="800" font-size="49" letter-spacing="-1.6">자료 분석과 근거의 흐름</text>
+<text id="arc03-item-7" x="1860" y="67" text-anchor="end" fill="#3053DA" font-weight="800" font-size="31" letter-spacing="-0.7">CareerFit</text>
+<text id="arc03-item-8" x="1860" y="106" text-anchor="end" fill="#51647E" font-weight="600" font-size="23" letter-spacing="-0.6">목표 설계  ·  구현 예정</text>
+</g>
+<text id="arc03-item-9" x="62" y="206" text-anchor="start" fill="#354D6E" font-weight="550" font-size="28" letter-spacing="-0.6">자료 한 건씩 확인한 뒤 모든 입력이 유효할 때 하나의 결과를 만든다</text>
+<g id="arc03-block1" inkscape:groupmode="layer" inkscape:label="01　M2 등록과 분석 분리">
+<rect id="arc03-item-10" x="60" y="252" width="560" height="212" rx="19" fill="#FFF" stroke="#D6E0EF" stroke-width="2"/>
+<text id="arc03-item-11" x="86" y="293" text-anchor="start" fill="#3053DA" font-weight="750" font-size="21" letter-spacing="-0.6">01　M2</text>
+<text id="arc03-item-12" x="86" y="340" text-anchor="start" fill="#152440" font-weight="750" font-size="31" letter-spacing="-0.6">등록과 분석 분리</text>
+<text id="arc03-item-13" x="86" y="387" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">비공개 파일 또는 공개 URL</text>
+<text id="arc03-item-14" x="86" y="424" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">소유권 · 동의 · 형식 확인</text>
+</g>
+<g id="arc03-link2" inkscape:label="link2">
+<path id="arc03-item-15" d="M627 358 L670 358" stroke="#3053DA" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path id="arc03-item-16" d="M659 365L670 358L659 351" stroke="#3053DA" stroke-width="3.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="arc03-block3" inkscape:groupmode="layer" inkscape:label="02　Spring 입력별 지문 대조">
+<rect id="arc03-item-17" x="680" y="252" width="560" height="212" rx="19" fill="#FFF" stroke="#D6E0EF" stroke-width="2"/>
+<text id="arc03-item-18" x="706" y="293" text-anchor="start" fill="#3053DA" font-weight="750" font-size="21" letter-spacing="-0.6">02　Spring</text>
+<text id="arc03-item-19" x="706" y="340" text-anchor="start" fill="#152440" font-weight="750" font-size="31" letter-spacing="-0.6">입력별 지문 대조</text>
+<text id="arc03-item-20" x="706" y="387" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">원문 · 추출기 · 모델 · 지시문</text>
+<text id="arc03-item-21" x="706" y="424" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">동일 소유와 출력 규격 확인</text>
+</g>
+<g id="arc03-link4" inkscape:label="link4">
+<path id="arc03-item-22" d="M1247 358 L1290 358" stroke="#3053DA" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path id="arc03-item-23" d="M1279 365L1290 358L1279 351" stroke="#3053DA" stroke-width="3.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="arc03-block5" inkscape:groupmode="layer" inkscape:label="03　분기 검증된 결과가 있나?">
+<rect id="arc03-item-24" x="1300" y="252" width="560" height="212" rx="19" fill="#FFF" stroke="#D6E0EF" stroke-width="2"/>
+<text id="arc03-item-25" x="1326" y="293" text-anchor="start" fill="#3053DA" font-weight="750" font-size="21" letter-spacing="-0.6">03　분기</text>
+<text id="arc03-item-26" x="1326" y="340" text-anchor="start" fill="#152440" font-weight="750" font-size="31" letter-spacing="-0.6">검증된 결과가 있나?</text>
+<text id="arc03-item-27" x="1326" y="387" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">예　기존 추출을 05로 전달</text>
+<text id="arc03-item-28" x="1326" y="424" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">아니요　변경분만 04로 전달</text>
+</g>
+<rect id="arc03-item-29" x="60" y="495" width="1800" height="77" rx="14" fill="#EEEAFB" stroke="none" stroke-width="2"/>
+<text id="arc03-item-30" x="88" y="544" text-anchor="start" fill="#6A44BF" font-weight="750" font-size="25" letter-spacing="-0.6">비동기 처리</text>
+<text id="arc03-item-31" x="396" y="544" text-anchor="start" fill="#152440" font-weight="550" font-size="25" letter-spacing="-0.6">실행 번호를 먼저 반환한다.  외부 응답을 기다리는 동안 데이터베이스 잠금을 해제한다.</text>
+<g id="arc03-block6" inkscape:groupmode="layer" inkscape:label="04　AI 사실 후보 구조화">
+<rect id="arc03-item-32" x="60" y="609" width="560" height="219" rx="19" fill="#FFF" stroke="#D6E0EF" stroke-width="2"/>
+<text id="arc03-item-33" x="86" y="650" text-anchor="start" fill="#6A44BF" font-weight="750" font-size="21" letter-spacing="-0.6">04　AI</text>
+<text id="arc03-item-34" x="86" y="697" text-anchor="start" fill="#152440" font-weight="750" font-size="31" letter-spacing="-0.6">사실 후보 구조화</text>
+<text id="arc03-item-35" x="86" y="744" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">허용 발췌와 참조 ID 사용</text>
+<text id="arc03-item-36" x="86" y="781" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">개인 역할과 팀 성과 분리</text>
+</g>
+<g id="arc03-link7" inkscape:label="link7">
+<path id="arc03-item-37" d="M627 718.5 L670 718.5" stroke="#6A44BF" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 9"/>
+<path id="arc03-item-38" d="M659 725.5L670 718.5L659 711.5" stroke="#6A44BF" stroke-width="3.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="arc03-block8" inkscape:groupmode="layer" inkscape:label="05　Spring 근거 검증과 계산">
+<rect id="arc03-item-39" x="680" y="609" width="560" height="219" rx="19" fill="#FFF" stroke="#D6E0EF" stroke-width="2"/>
+<text id="arc03-item-40" x="706" y="650" text-anchor="start" fill="#3053DA" font-weight="750" font-size="21" letter-spacing="-0.6">05　Spring</text>
+<text id="arc03-item-41" x="706" y="697" text-anchor="start" fill="#152440" font-weight="750" font-size="31" letter-spacing="-0.6">근거 검증과 계산</text>
+<text id="arc03-item-42" x="706" y="744" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">원문 위치 · 단위 · 수치 검사</text>
+<text id="arc03-item-43" x="706" y="781" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">프로젝트 통합과 변화율 계산</text>
+</g>
+<g id="arc03-link9" inkscape:label="link9">
+<path id="arc03-item-44" d="M1247 718.5 L1290 718.5" stroke="#6A44BF" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 9"/>
+<path id="arc03-item-45" d="M1279 725.5L1290 718.5L1279 711.5" stroke="#6A44BF" stroke-width="3.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="arc03-block10" inkscape:groupmode="layer" inkscape:label="06　M3 공유 검토본에 병합">
+<rect id="arc03-item-46" x="1300" y="609" width="560" height="219" rx="19" fill="#FFF" stroke="#D6E0EF" stroke-width="2"/>
+<text id="arc03-item-47" x="1326" y="650" text-anchor="start" fill="#00796E" font-weight="750" font-size="21" letter-spacing="-0.6">06　M3</text>
+<text id="arc03-item-48" x="1326" y="697" text-anchor="start" fill="#152440" font-weight="750" font-size="31" letter-spacing="-0.6">공유 검토본에 병합</text>
+<text id="arc03-item-49" x="1326" y="744" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">직접 수정값을 보호하고</text>
+<text id="arc03-item-50" x="1326" y="781" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">모호한 역할부터 한 가지씩 질문</text>
+</g>
+<text id="arc03-item-51" x="65" y="898" text-anchor="start" fill="#354D6E" font-weight="600" font-size="25" letter-spacing="-0.6">실패 경로　 /　 참조 오류 · 누락 · 시간 초과 → 원인 표시 → 해당 자료 수정 또는 재시도 → 새 실행 번호</text>
+<g id="arc03-legend" inkscape:groupmode="layer" inkscape:label="예외와 처리 원칙">
+<rect id="arc03-item-52" x="60" y="979" width="1800" height="70" rx="16" fill="#E8EEFF" stroke="none" stroke-width="2"/>
+<text id="arc03-item-53" x="90" y="1024" text-anchor="start" fill="#3053DA" font-weight="750" font-size="24" letter-spacing="-0.6">처리 원칙</text>
+<text id="arc03-item-54" x="250" y="1024" text-anchor="start" fill="#354D6E" font-weight="550" font-size="24" letter-spacing="-0.6">항목별 실패를 남기고 새 실행에서 실패한 부분만 재처리한다.  이전 적용본과 추천은 유지한다.</text>
+</g>
+</svg>

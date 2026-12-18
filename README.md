@@ -9,8 +9,8 @@
 - 홈페이지의 추천 근거 보기에서 필수조건 판정 화면으로 이동합니다.
 - 체험판에서는 ‘어떤 기술인가요?’를 누르고 예시 답변을 넣은 뒤 전송하고 대화를 마칩니다. 추천 전후 비교에서 달라진 조건을 확인할 수 있습니다.
 - [화면설계서 v4.1](https://zandhiforce.github.io/career-fit/screens/)에서 78쪽을 검색하고 349개 핀의 설명을 확인할 수 있습니다. [전체 PDF](https://zandhiforce.github.io/career-fit/screens/screens.pdf)도 제공합니다.
-- 데이터베이스에서 project_skill을 검색하면 복합 외래키 두 개와 연결된 테이블을 볼 수 있습니다.
-- 기술 설계에서 ARC-05와 SEQ-03, 인수 조건 T24와 T25를 읽을 수 있습니다.
+- [데이터베이스 설계](https://zandhiforce.github.io/career-fit/database/)에서 전체 관계도, 핵심 관계도, 목차와 9개 영역별 ERD를 한글·영문·물리 모델로 볼 수 있습니다. 테이블과 컬럼을 검색하고 외래키를 따라가 보세요.
+- [기술 설계](https://zandhiforce.github.io/career-fit/engineering/)에서 도면 19장과 설계 결정 8개, 추천 처리 사례와 인수 조건을 확인할 수 있습니다. [아키텍처 9장 PDF](https://zandhiforce.github.io/career-fit/figures/architecture.pdf)와 [동선과 처리 10장 PDF](https://zandhiforce.github.io/career-fit/figures/flows.pdf)도 제공합니다.
 
 ## 로컬 실행
 
@@ -29,4 +29,3 @@ npm run preview
 가상 자료, 브라우저의 규칙 기반 질문과 예시 비교를 사용합니다. 개인정보를 입력하지 마세요. 체험 상태는 해당 탭에 보관되며 초기화할 수 있습니다. 실제 서버와 AI를 사용하지 않습니다. 설계 문서에 소개한 인수 조건은 향후 서비스 구현 후 실행할 예정입니다.
 
 GitHub Pages에 게시한 검토본입니다. 호스팅 과정에서 GitHub가 보안 목적으로 접속 IP를 기록합니다. [GitHub Pages 안내](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)
-

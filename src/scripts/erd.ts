@@ -1,10 +1,12 @@
 import data from '../data/schema.json'
 const names:Record<string,string>=data.names
+const areas:Record<string,{title:string,tables:string[]}>=data.areas
 const graph=document.querySelector<HTMLElement>('#graph')!
 const detail=document.querySelector<HTMLElement>('#detail')!
 const find=document.querySelector<HTMLInputElement>('#find')!
 const table=document.querySelector<HTMLSelectElement>('#table')!
 const lang=document.querySelector<HTMLSelectElement>('#language')!
+const picker=document.querySelector<HTMLSelectElement>('#area-picker')!
 const tabs=[...document.querySelectorAll<HTMLButtonElement>('[data-area]')]
 let request=0,loaded=''
 const param=()=>new URLSearchParams(location.search)
@@ -49,14 +51,21 @@ function info(key:string){
 async function render(){
  const q=param(),requested=q.get('table')||''
  const key=Object.hasOwn(names,requested)?requested:''
- const area=q.get('area')==='05'?'05':'ALL'
+ const requestedArea=q.get('area')||'ALL'
+ const area=Object.hasOwn(areas,requestedArea)?requestedArea:'ALL'
  const view=q.get('view')||'ko'
  lang.value=['en','physical'].includes(view)?view:'ko'
+ picker.value=area
  tabs.forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.area===area)))
  table.value=key;find.value=''
  const filename=area+'.'+lang.value+'.svg'
+ document.querySelector('#drawing-title')!.textContent=(area==='ALL'?'':area+' · ')+areas[area].title
+ document.querySelector('#drawing-description')!.textContent=area==='ALL'?'37개 테이블과 51개 외래키의 전체 연결입니다.':area==='IDX'?'영역별 테이블 구성과 통합 뷰를 한눈에 확인합니다.':area==='00'?'주요 데이터 흐름을 요약한 핵심 관계도입니다.':areas[area].tables.length+'개 테이블의 컬럼, 자료형과 참조 관계를 확인합니다.'
+ document.querySelector<HTMLAnchorElement>('#drawing-source')!.href=import.meta.env.BASE_URL+'erd/'+filename
+
  const seq=++request
  if(loaded!==filename){
+ graph.setAttribute('aria-busy','true')
  try{
  const res=await fetch(import.meta.env.BASE_URL+'erd/'+filename)
  if(!res.ok)throw Error()
@@ -68,6 +77,8 @@ async function render(){
  graph.closest('.viewer')!.dispatchEvent(new Event('fit'))
  }catch{if(seq===request){loaded='';graph.textContent='도면을 불러오지 못했습니다. 새로고침해 주세요.'}}
  }
+ if(seq!==request)return
+ graph.setAttribute('aria-busy','false')
  const related=new Set([key])
  graph.querySelectorAll<SVGGElement>('[data-fk]').forEach(g=>{
  const {p,c}=g.dataset,on=!!key&&(p===key||c===key)
@@ -82,11 +93,14 @@ async function render(){
  })
  info(key)
  const side=detail.closest('aside')!;side.scrollTop=0
- if(area==='05'){
- detail.replaceChildren();add('h2','업무와 역량');add('p','상세도에서 각 업무의 소유자와 기술 연결을 확인하세요. 아래 항목을 선택하면 전체 관계도로 이동합니다.')
- for(const k of ['project','project_task','project_skill','user_skill']) link(k,names[k],k)
+ if(area!=='ALL'&&!key){
+ detail.replaceChildren();add('h2',areas[area].title)
+ add('p',area==='IDX'?'목차의 테이블을 아래에서 선택해 전체 관계와 컬럼을 살펴보세요.':'도면은 확대하거나 이동할 수 있습니다. 아래 테이블을 선택하면 전체 관계도에서 연결을 강조합니다.')
+ add('h3','포함 테이블 '+areas[area].tables.length)
+ for(const k of areas[area].tables)link(k,names[k],k)
  }
- document.querySelector('.under p')!.textContent=area==='05'?'상세도 안에서 스크롤해 업무와 기술 컬럼을 확인하세요.':'테이블을 선택하면 연결된 관계가 강조됩니다.'
+ document.querySelector('.under p')!.textContent=area==='ALL'?'테이블을 선택하면 연결된 관계가 강조됩니다.':'확대와 이동으로 상세 속성을 확인하세요. 테이블 검색은 모든 영역에서 가능합니다.'
+
 }
 find.oninput=()=>{
  const v=find.value.trim().toLowerCase()
@@ -99,8 +113,8 @@ find.oninput=()=>{
 find.onkeydown=e=>{if(e.key==='Enter')detail.querySelector('button')?.click()}
 table.onchange=()=>select(table.value)
 lang.onchange=()=>go({view:lang.value})
+picker.onchange=()=>go({area:picker.value,table:''})
 tabs.forEach(t=>t.onclick=()=>go({area:t.dataset.area!,table:''}))
-document.querySelector<HTMLButtonElement>('#reset')!.onclick=()=>select('')
+document.querySelector<HTMLButtonElement>('#reset')!.onclick=()=>go({table:''})
 window.addEventListener('popstate',render)
 render()
-

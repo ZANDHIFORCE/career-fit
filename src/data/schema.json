@@ -2890,5 +2890,194 @@
    "company_id",
    "RESTRICT"
   ]
- ]
+ ],
+ "areas": {
+  "00": {
+   "title": "핵심 관계",
+   "tables": [
+    "chat_session",
+    "project",
+    "project_task",
+    "project_skill",
+    "user_skill",
+    "skill",
+    "profile_review",
+    "user_material",
+    "app_user",
+    "posting_condition",
+    "analysis_input",
+    "analysis_run",
+    "recommendation_run",
+    "posting_match",
+    "job_posting",
+    "company"
+   ]
+  },
+  "ALL": {
+   "title": "전체 관계",
+   "tables": [
+    "chat_session",
+    "fact_evidence",
+    "project",
+    "project_task",
+    "project_skill",
+    "user_skill",
+    "skill",
+    "profile_review",
+    "user_material",
+    "app_user",
+    "user_profile",
+    "user_qualification",
+    "qualification",
+    "posting_condition",
+    "profile_assessment",
+    "analysis_input",
+    "analysis_run",
+    "recommendation_run",
+    "posting_match",
+    "condition_result",
+    "cleanup_task",
+    "kakao_setting",
+    "kakao_delivery",
+    "saved_posting",
+    "job_posting",
+    "posting_question",
+    "user_region",
+    "region",
+    "user_job_role",
+    "job_role",
+    "posting_job_role",
+    "posting_region",
+    "company_issue",
+    "company_report",
+    "collection_batch",
+    "company",
+    "company_culture_source"
+   ]
+  },
+  "IDX": {
+   "title": "테이블 목차",
+   "tables": [
+    "chat_session",
+    "fact_evidence",
+    "project",
+    "project_task",
+    "project_skill",
+    "user_skill",
+    "skill",
+    "profile_review",
+    "user_material",
+    "app_user",
+    "user_profile",
+    "user_qualification",
+    "qualification",
+    "posting_condition",
+    "profile_assessment",
+    "analysis_input",
+    "analysis_run",
+    "recommendation_run",
+    "posting_match",
+    "condition_result",
+    "cleanup_task",
+    "kakao_setting",
+    "kakao_delivery",
+    "saved_posting",
+    "job_posting",
+    "posting_question",
+    "user_region",
+    "region",
+    "user_job_role",
+    "job_role",
+    "posting_job_role",
+    "posting_region",
+    "company_issue",
+    "company_report",
+    "collection_batch",
+    "company",
+    "company_culture_source"
+   ]
+  },
+  "01": {
+   "title": "계정과 외부 정리",
+   "tables": [
+    "app_user",
+    "cleanup_task"
+   ]
+  },
+  "02": {
+   "title": "자료와 분석",
+   "tables": [
+    "user_material",
+    "analysis_run",
+    "analysis_input",
+    "profile_assessment"
+   ]
+  },
+  "03": {
+   "title": "대화와 검토",
+   "tables": [
+    "profile_review",
+    "chat_session",
+    "fact_evidence"
+   ]
+  },
+  "04": {
+   "title": "희망 조건과 사전",
+   "tables": [
+    "user_profile",
+    "job_role",
+    "region",
+    "skill",
+    "user_job_role",
+    "user_region",
+    "qualification"
+   ]
+  },
+  "05": {
+   "title": "업무와 역량",
+   "tables": [
+    "project",
+    "user_skill",
+    "project_task",
+    "project_skill",
+    "user_qualification"
+   ]
+  },
+  "06": {
+   "title": "수집과 기업",
+   "tables": [
+    "collection_batch",
+    "company",
+    "company_report",
+    "company_issue",
+    "company_culture_source"
+   ]
+  },
+  "07": {
+   "title": "공고와 조건",
+   "tables": [
+    "job_posting",
+    "posting_job_role",
+    "posting_region",
+    "posting_condition",
+    "posting_question"
+   ]
+  },
+  "08": {
+   "title": "통합 추천",
+   "tables": [
+    "recommendation_run",
+    "posting_match",
+    "condition_result"
+   ]
+  },
+  "09": {
+   "title": "저장과 알림",
+   "tables": [
+    "saved_posting",
+    "kakao_setting",
+    "kakao_delivery"
+   ]
+  }
+ }
 }

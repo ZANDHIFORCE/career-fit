@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" id="arc08-system" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc" font-family="Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif"><title id="title">ARC-08 인증과 계정 종료</title><desc id="desc">위에서 아래로 읽는다.  공개 접근과 로그인, 로그아웃과 탈퇴는 각각 독립된 요청이다.</desc>
+<rect id="arc08-item-1" x="0" y="0" width="1920" height="1080" rx="0" fill="#F7F9FD" stroke="none" stroke-width="2"/>
+<g id="arc08-heading" inkscape:groupmode="layer" inkscape:label="ARC-08 제목">
+<rect id="arc08-item-2" x="0" y="0" width="1920" height="146" rx="0" fill="#FFF" stroke="none" stroke-width="2"/>
+<path id="arc08-item-3" d="M0 146H1920" stroke="#D6E0EF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect id="arc08-item-4" x="60" y="52" width="142" height="51" rx="11" fill="#3053DA" stroke="none" stroke-width="2"/>
+<text id="arc08-item-5" x="131" y="87" text-anchor="middle" fill="#FFF" font-weight="800" font-size="26" letter-spacing="1">ARC-08</text>
+<text id="arc08-item-6" x="228" y="95" text-anchor="start" fill="#152440" font-weight="800" font-size="49" letter-spacing="-1.6">인증과 계정 종료</text>
+<text id="arc08-item-7" x="1860" y="67" text-anchor="end" fill="#3053DA" font-weight="800" font-size="31" letter-spacing="-0.7">CareerFit</text>
+<text id="arc08-item-8" x="1860" y="106" text-anchor="end" fill="#51647E" font-weight="600" font-size="23" letter-spacing="-0.6">목표 설계  ·  구현 예정</text>
+</g>
+<text id="arc08-item-9" x="62" y="206" text-anchor="start" fill="#354D6E" font-weight="550" font-size="28" letter-spacing="-0.6">위에서 아래로 읽는다.  공개 접근과 로그인, 로그아웃과 탈퇴는 각각 독립된 요청이다.</text>
+<rect id="arc08-item-10" x="62" y="243" width="328" height="66" rx="14" fill="#FFF" stroke="#D6E0EF" stroke-width="2"/>
+<text id="arc08-item-11" x="226" y="286" text-anchor="middle" fill="#152440" font-weight="750" font-size="27" letter-spacing="-0.6">사용자 · Vue</text>
+<path id="arc08-item-12" d="M226 311V928" stroke="#B6C5DE" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 7"/>
+<rect id="arc08-item-13" x="551" y="243" width="328" height="66" rx="14" fill="#3053DA" stroke="#3053DA" stroke-width="2"/>
+<text id="arc08-item-14" x="715" y="286" text-anchor="middle" fill="#FFF" font-weight="750" font-size="27" letter-spacing="-0.6">M1 인증</text>
+<path id="arc08-item-15" d="M715 311V928" stroke="#B6C5DE" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 7"/>
+<rect id="arc08-item-16" x="1041" y="243" width="328" height="66" rx="14" fill="#FFF" stroke="#D6E0EF" stroke-width="2"/>
+<text id="arc08-item-17" x="1205" y="286" text-anchor="middle" fill="#152440" font-weight="750" font-size="27" letter-spacing="-0.6">세션 · 데이터</text>
+<path id="arc08-item-18" d="M1205 311V928" stroke="#B6C5DE" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 7"/>
+<rect id="arc08-item-19" x="1530" y="243" width="328" height="66" rx="14" fill="#FFF" stroke="#D6E0EF" stroke-width="2"/>
+<text id="arc08-item-20" x="1694" y="286" text-anchor="middle" fill="#152440" font-weight="750" font-size="27" letter-spacing="-0.6">외부 정리</text>
+<path id="arc08-item-21" d="M1694 311V928" stroke="#B6C5DE" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 7"/>
+<g id="arc08-step0" inkscape:groupmode="layer" inkscape:label="단계 1">
+<g id="arc08-link1" inkscape:label="link1">
+<path id="arc08-item-22" d="M226 367 L715 367" stroke="#3053DA" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path id="arc08-item-23" d="M704 374L715 367L704 360" stroke="#3053DA" stroke-width="3.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<rect id="arc08-item-24" x="302.5" y="326" width="336" height="36" rx="5" fill="#F7F9FD" stroke="none" stroke-width="2"/>
+<text id="arc08-item-25" x="470.5" y="354" text-anchor="middle" fill="#3053DA" font-weight="650" font-size="22" letter-spacing="-0.6">1   공개 목록 또는 보호 요청</text>
+</g>
+<g id="arc08-step1" inkscape:groupmode="layer" inkscape:label="단계 2">
+<g id="arc08-link2" inkscape:label="link2">
+<path id="arc08-item-26" d="M715 435 L226 435" stroke="#354D6E" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 9"/>
+<path id="arc08-item-27" d="M237 428L226 435L237 442" stroke="#354D6E" stroke-width="3.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<rect id="arc08-item-28" x="204" y="394" width="533" height="36" rx="5" fill="#F7F9FD" stroke="none" stroke-width="2"/>
+<text id="arc08-item-29" x="470.5" y="422" text-anchor="middle" fill="#354D6E" font-weight="650" font-size="22" letter-spacing="-0.6">2   공개 정보만 제공 · 보호 경로는 인증 필요</text>
+</g>
+<g id="arc08-step2" inkscape:groupmode="layer" inkscape:label="단계 3">
+<g id="arc08-link3" inkscape:label="link3">
+<path id="arc08-item-30" d="M226 503 L715 503" stroke="#3053DA" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path id="arc08-item-31" d="M704 510L715 503L704 496" stroke="#3053DA" stroke-width="3.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<rect id="arc08-item-32" x="314.5" y="462" width="312" height="36" rx="5" fill="#F7F9FD" stroke="none" stroke-width="2"/>
+<text id="arc08-item-33" x="470.5" y="490" text-anchor="middle" fill="#3053DA" font-weight="650" font-size="22" letter-spacing="-0.6">3   이메일과 비밀번호 제출</text>
+</g>
+<g id="arc08-step3" inkscape:groupmode="layer" inkscape:label="단계 4">
+<g id="arc08-link4" inkscape:label="link4">
+<path id="arc08-item-34" d="M715 571 L1205 571" stroke="#3053DA" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path id="arc08-item-35" d="M1194 578L1205 571L1194 564" stroke="#3053DA" stroke-width="3.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<rect id="arc08-item-36" x="803.5" y="530" width="313" height="36" rx="5" fill="#F7F9FD" stroke="none" stroke-width="2"/>
+<text id="arc08-item-37" x="960" y="558" text-anchor="middle" fill="#3053DA" font-weight="650" font-size="22" letter-spacing="-0.6">4   활성 확인 · 세션 교체</text>
+</g>
+<g id="arc08-step4" inkscape:groupmode="layer" inkscape:label="단계 5">
+<g id="arc08-link5" inkscape:label="link5">
+<path id="arc08-item-38" d="M1205 639 L226 639" stroke="#354D6E" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 9"/>
+<path id="arc08-item-39" d="M237 632L226 639L237 646" stroke="#354D6E" stroke-width="3.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<rect id="arc08-item-40" x="489" y="598" width="453" height="36" rx="5" fill="#F7F9FD" stroke="none" stroke-width="2"/>
+<text id="arc08-item-41" x="715.5" y="626" text-anchor="middle" fill="#354D6E" font-weight="650" font-size="22" letter-spacing="-0.6">5   본인 권한으로 복귀 · 만료되면 401</text>
+</g>
+<g id="arc08-step5" inkscape:groupmode="layer" inkscape:label="단계 6">
+<g id="arc08-link6" inkscape:label="link6">
+<path id="arc08-item-42" d="M226 707 L715 707" stroke="#3053DA" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path id="arc08-item-43" d="M704 714L715 707L704 700" stroke="#3053DA" stroke-width="3.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<rect id="arc08-item-44" x="308.5" y="666" width="324" height="36" rx="5" fill="#F7F9FD" stroke="none" stroke-width="2"/>
+<text id="arc08-item-45" x="470.5" y="694" text-anchor="middle" fill="#3053DA" font-weight="650" font-size="22" letter-spacing="-0.6">6   로그아웃 또는 탈퇴 확인</text>
+</g>
+<g id="arc08-step6" inkscape:groupmode="layer" inkscape:label="단계 7">
+<g id="arc08-link7" inkscape:label="link7">
+<path id="arc08-item-46" d="M715 775 L1205 775" stroke="#3053DA" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path id="arc08-item-47" d="M1194 782L1205 775L1194 768" stroke="#3053DA" stroke-width="3.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<rect id="arc08-item-48" x="775" y="734" width="370" height="36" rx="5" fill="#F7F9FD" stroke="none" stroke-width="2"/>
+<text id="arc08-item-49" x="960" y="762" text-anchor="middle" fill="#3053DA" font-weight="650" font-size="22" letter-spacing="-0.6">7   로그아웃은 현재 세션만 종료</text>
+</g>
+<g id="arc08-step7" inkscape:groupmode="layer" inkscape:label="단계 8">
+<g id="arc08-link8" inkscape:label="link8">
+<path id="arc08-item-50" d="M715 843 L1205 843" stroke="#3053DA" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path id="arc08-item-51" d="M1194 850L1205 843L1194 836" stroke="#3053DA" stroke-width="3.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<rect id="arc08-item-52" x="629.5" y="802" width="661" height="36" rx="5" fill="#F7F9FD" stroke="none" stroke-width="2"/>
+<text id="arc08-item-53" x="960" y="830" text-anchor="middle" fill="#3053DA" font-weight="650" font-size="22" letter-spacing="-0.6">8   탈퇴는 재인증 후 전체 차단 · 예약 취소 · 회원 삭제</text>
+</g>
+<g id="arc08-step8" inkscape:groupmode="layer" inkscape:label="단계 9">
+<g id="arc08-link9" inkscape:label="link9">
+<path id="arc08-item-54" d="M1205 911 L1694 911" stroke="#00796E" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 9"/>
+<path id="arc08-item-55" d="M1683 918L1694 911L1683 904" stroke="#00796E" stroke-width="3.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<rect id="arc08-item-56" x="1275.5" y="870" width="348" height="36" rx="5" fill="#F7F9FD" stroke="none" stroke-width="2"/>
+<text id="arc08-item-57" x="1449.5" y="898" text-anchor="middle" fill="#00796E" font-weight="650" font-size="22" letter-spacing="-0.6">9   커밋 후 파일 · 연결 정리</text>
+</g>
+<text id="arc08-item-58" x="71" y="956" text-anchor="start" fill="#51647E" font-weight="600" font-size="20" letter-spacing="-0.6">실선  요청 · 저장　　　 파선  응답　　　 점선  예약 · 비동기 작업</text>
+<g id="arc08-legend" inkscape:groupmode="layer" inkscape:label="예외와 처리 원칙">
+<rect id="arc08-item-59" x="60" y="979" width="1800" height="70" rx="16" fill="#E8EEFF" stroke="none" stroke-width="2"/>
+<text id="arc08-item-60" x="90" y="1024" text-anchor="start" fill="#3053DA" font-weight="750" font-size="24" letter-spacing="-0.6">처리 원칙</text>
+<text id="arc08-item-61" x="250" y="1024" text-anchor="start" fill="#354D6E" font-weight="550" font-size="24" letter-spacing="-0.6">본인 확인 실패나 탈퇴 취소 시 변경은 없다.  탈퇴 뒤 도착한 응답은 계정을 다시 만들 수 없다.</text>
+</g>
+</svg>

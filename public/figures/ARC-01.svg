@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" id="arc01-system" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc" font-family="Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif"><title id="title">ARC-01 커리어핏 전체 시스템 구조</title><desc id="desc">사용자는 Vue를 통해 단일 Spring Boot 서버에 요청합니다. 서버는 MySQL과 비공개 원본을 관리하고, AI 분석과 추천 비교를 수행하며, 외부 공고 수집 및 동의한 알림 발송을 예약 실행합니다. 목표 설계이며 구현 전입니다.</desc>
+<rect id="arc01-item-1" x="0" y="0" width="1920" height="1080" rx="0" fill="#F7F9FD" stroke="none" stroke-width="2"/>
+<g id="arc01-heading" inkscape:groupmode="layer" inkscape:label="ARC-01 제목">
+<rect id="arc01-item-2" x="0" y="0" width="1920" height="146" rx="0" fill="#FFF" stroke="none" stroke-width="2"/>
+<path id="arc01-item-3" d="M0 146H1920" stroke="#D6E0EF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect id="arc01-item-4" x="60" y="52" width="142" height="51" rx="11" fill="#3053DA" stroke="none" stroke-width="2"/>
+<text id="arc01-item-5" x="131" y="87" text-anchor="middle" fill="#FFF" font-weight="800" font-size="26" letter-spacing="1">ARC-01</text>
+<text id="arc01-item-6" x="228" y="95" text-anchor="start" fill="#152440" font-weight="800" font-size="49" letter-spacing="-1.6">커리어핏 전체 시스템 구조</text>
+<text id="arc01-item-7" x="1860" y="67" text-anchor="end" fill="#3053DA" font-weight="800" font-size="31" letter-spacing="-0.7">CareerFit</text>
+<text id="arc01-item-8" x="1860" y="106" text-anchor="end" fill="#51647E" font-weight="600" font-size="23" letter-spacing="-0.6">목표 설계  ·  구현 예정</text>
+</g>
+<g id="arc01-client" inkscape:groupmode="layer" inkscape:label="01 사용자와 브라우저">
+<rect id="arc01-item-9" x="60" y="202" width="330" height="138" rx="20" fill="#FFF" stroke="#D6E0EF" stroke-width="2"/>
+<circle id="arc01-item-10" cx="135" cy="271" r="42" fill="#EAF0FF"/>
+<g id="arc01-item-11" inkscape:label="user" transform="translate(112 248) scale(1.4375)">
+<path id="arc01-item-12" d="M16 4a5.5 5.5 0 1 1 0 11a5.5 5.5 0 1 1 0-11" stroke="#3053DA" stroke-width="2.25" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path id="arc01-item-13" d="M5 28v-2c0-5 4-7 11-7s11 2 11 7v2" stroke="#3053DA" stroke-width="2.25" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text id="arc01-item-14" x="201" y="264" text-anchor="start" fill="#152440" font-weight="750" font-size="32" letter-spacing="-0.6">사용자</text>
+<text id="arc01-item-15" x="201" y="302" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">웹 브라우저</text>
+<g id="arc01-interact" inkscape:label="interact">
+<path id="arc01-item-16" d="M225 354 L225 424" stroke="#354D6E" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path id="arc01-item-17" d="M232 413L225 424L218 413" stroke="#354D6E" stroke-width="3.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path id="arc01-item-18" d="M232 365L225 354L218 365" stroke="#354D6E" stroke-width="3.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<rect id="arc01-item-19" x="60" y="438" width="330" height="338" rx="20" fill="#FFF" stroke="#D6E0EF" stroke-width="2"/>
+<g id="arc01-item-20" inkscape:label="monitor" transform="translate(90 473) scale(1.40625)">
+<path id="arc01-item-21" d="M5 5h22q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V7q0-2 2-2Z" stroke="#3053DA" stroke-width="2.25" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path id="arc01-item-22" d="M16 23v5 M10 28h12 M3 10h26" stroke="#3053DA" stroke-width="2.25" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text id="arc01-item-23" x="151" y="510" text-anchor="start" fill="#152440" font-weight="800" font-size="39" letter-spacing="-0.6">Vue</text>
+<text id="arc01-item-24" x="246" y="507" text-anchor="start" fill="#51647E" font-weight="600" font-size="25" letter-spacing="-0.6">화면</text>
+<path id="arc01-item-25" d="M88 542H362" stroke="#D6E0EF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<g id="arc01-item-26" inkscape:label="doc" transform="translate(91 571) scale(0.96875)">
+<path id="arc01-item-27" d="M6 3h13l7 7v19H6Z M18 3v8h8 M11 17h10 M11 22h7" stroke="#3053DA" stroke-width="2.25" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text id="arc01-item-28" x="139" y="597" text-anchor="start" fill="#152440" font-weight="600" font-size="25" letter-spacing="-0.6">자료 등록 · AI 대화</text>
+<g id="arc01-item-29" inkscape:label="search" transform="translate(91 633) scale(0.96875)">
+<path id="arc01-item-30" d="M3 14a10 10 0 1 0 20 0a10 10 0 1 0-20 0 M21 21l8 8" stroke="#3053DA" stroke-width="2.25" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text id="arc01-item-31" x="139" y="659" text-anchor="start" fill="#152440" font-weight="600" font-size="25" letter-spacing="-0.6">추천 · 공고 탐색</text>
+<g id="arc01-item-32" inkscape:label="bookmark" transform="translate(91 695) scale(0.96875)">
+<path id="arc01-item-33" d="M7 3h18v26l-9-6-9 6Z" stroke="#3053DA" stroke-width="2.25" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text id="arc01-item-34" x="139" y="721" text-anchor="start" fill="#152440" font-weight="600" font-size="25" letter-spacing="-0.6">저장 · MY 관리</text>
+</g>
+<g id="arc01-server" inkscape:groupmode="layer" inkscape:label="02 Spring Boot 단일 앱">
+<rect id="arc01-item-35" x="566" y="195" width="780" height="590" rx="25" fill="#FFF" stroke="#3053DA" stroke-width="3"/>
+<path id="arc01-item-36" d="M591 195H1321Q1346 195 1346 220V293H566V220Q566 195 591 195Z" stroke="#3053DA" stroke-width="1" fill="#3053DA" stroke-linecap="round" stroke-linejoin="round" />
+<g id="arc01-item-37" inkscape:label="server" transform="translate(602 219) scale(1.46875)">
+<path id="arc01-item-38" d="M5 4h22q2 0 2 2v7q0 2-2 2H5q-2 0-2-2V6q0-2 2-2Z" stroke="#FFF" stroke-width="2.25" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path id="arc01-item-39" d="M5 18h22q2 0 2 2v7q0 2-2 2H5q-2 0-2-2v-7q0-2 2-2Z" stroke="#FFF" stroke-width="2.25" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path id="arc01-item-40" d="M8 9.5h.1 M8 23.5h.1 M19 9.5h5 M19 23.5h5" stroke="#FFF" stroke-width="2.25" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text id="arc01-item-41" x="670" y="258" text-anchor="start" fill="#FFF" font-weight="800" font-size="41" letter-spacing="-0.6">Spring Boot</text>
+<text id="arc01-item-42" x="1309" y="255" text-anchor="end" fill="#FFF" font-weight="600" font-size="25" letter-spacing="-0.6">Java  ·  단일 애플리케이션</text>
+<rect id="arc01-item-43" x="568" y="293" width="776" height="66" rx="0" fill="#EAF0FF" stroke="none" stroke-width="2"/>
+<g id="arc01-item-44" inkscape:label="shield" transform="translate(604 309) scale(1)">
+<path id="arc01-item-45" d="M16 2l12 5v8c0 6-4 11-12 15C8 26 4 21 4 15V7Z M10 15l4 4 8-8" stroke="#3053DA" stroke-width="2.25" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text id="arc01-item-46" x="653" y="335" text-anchor="start" fill="#2449BE" font-weight="650" font-size="25" letter-spacing="-0.6">세션 인증  ·  본인 권한  ·  입력과 버전 검증</text>
+<g id="arc01-module-1" inkscape:label="분석">
+<rect id="arc01-item-47" x="603" y="401" width="55" height="54" rx="15" fill="#EFF3FF" stroke="none" stroke-width="2"/>
+<text id="arc01-item-48" x="630.5" y="438" text-anchor="middle" fill="#3053DA" font-weight="800" font-size="24" letter-spacing="-0.6">01</text>
+<text id="arc01-item-49" x="685" y="419" text-anchor="start" fill="#152440" font-weight="750" font-size="31" letter-spacing="-0.6">자료 분석과 역량 관리</text>
+<rect id="arc01-item-50" x="1155" y="385" width="152" height="38" rx="10" fill="#F1EDFF" stroke="none" stroke-width="2"/>
+<text id="arc01-item-51" x="1231" y="412" text-anchor="middle" fill="#6A44BF" font-weight="700" font-size="21" letter-spacing="-0.6">비동기 분석</text>
+<text id="arc01-item-52" x="685" y="462" text-anchor="start" fill="#51647E" font-weight="500" font-size="25" letter-spacing="-0.6">응답 검증 · 업무와 숙련도 확인 · 검토본 관리</text>
+</g>
+<g id="arc01-module-2" inkscape:label="추천">
+<path id="arc01-item-53" d="M599 499H1313" stroke="#D6E0EF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect id="arc01-item-54" x="603" y="541" width="55" height="54" rx="15" fill="#EFF3FF" stroke="none" stroke-width="2"/>
+<text id="arc01-item-55" x="630.5" y="578" text-anchor="middle" fill="#3053DA" font-weight="800" font-size="24" letter-spacing="-0.6">02</text>
+<text id="arc01-item-56" x="685" y="559" text-anchor="start" fill="#152440" font-weight="750" font-size="31" letter-spacing="-0.6">공고와 맞춤 추천</text>
+<rect id="arc01-item-57" x="1155" y="525" width="152" height="38" rx="10" fill="#E5F6F2" stroke="none" stroke-width="2"/>
+<text id="arc01-item-58" x="1231" y="552" text-anchor="middle" fill="#00796E" font-weight="700" font-size="21" letter-spacing="-0.6">수집 배치</text>
+<text id="arc01-item-59" x="685" y="602" text-anchor="start" fill="#51647E" font-weight="500" font-size="25" letter-spacing="-0.6">필수 전부 충족 → 상위 N개 비교 → 재검사 후 0~3건</text>
+</g>
+<g id="arc01-module-3" inkscape:label="알림">
+<path id="arc01-item-60" d="M599 639H1313" stroke="#D6E0EF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect id="arc01-item-61" x="603" y="681" width="55" height="54" rx="15" fill="#EFF3FF" stroke="none" stroke-width="2"/>
+<text id="arc01-item-62" x="630.5" y="718" text-anchor="middle" fill="#3053DA" font-weight="800" font-size="24" letter-spacing="-0.6">03</text>
+<text id="arc01-item-63" x="685" y="699" text-anchor="start" fill="#152440" font-weight="750" font-size="31" letter-spacing="-0.6">저장과 알림</text>
+<rect id="arc01-item-64" x="1155" y="665" width="152" height="38" rx="10" fill="#E5F6F2" stroke="none" stroke-width="2"/>
+<text id="arc01-item-65" x="1231" y="692" text-anchor="middle" fill="#00796E" font-weight="700" font-size="21" letter-spacing="-0.6">발송 배치</text>
+<text id="arc01-item-66" x="685" y="742" text-anchor="start" fill="#51647E" font-weight="500" font-size="25" letter-spacing="-0.6">적용본 기준 · 동의와 자격을 발송 직전 재검사</text>
+</g>
+</g>
+<g id="arc01-rest" inkscape:groupmode="layer" inkscape:label="Vue와 서버의 동기 통신">
+<text id="arc01-item-67" x="478" y="473" text-anchor="middle" fill="#3053DA" font-weight="700" font-size="23" letter-spacing="-0.6">API 요청</text>
+<g id="arc01-request" inkscape:label="request">
+<path id="arc01-item-68" d="M402 496 L553 496" stroke="#3053DA" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path id="arc01-item-69" d="M542 503L553 496L542 489" stroke="#3053DA" stroke-width="3.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="arc01-response" inkscape:label="response">
+<path id="arc01-item-70" d="M553 563 L402 563" stroke="#3053DA" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path id="arc01-item-71" d="M413 556L402 563L413 570" stroke="#3053DA" stroke-width="3.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text id="arc01-item-72" x="478" y="606" text-anchor="middle" fill="#3053DA" font-weight="700" font-size="23" letter-spacing="-0.6">결과 · 상태</text>
+</g>
+<g id="arc01-external" inkscape:groupmode="layer" inkscape:label="03 외부 연결">
+<text id="arc01-item-73" x="1522" y="260" text-anchor="start" fill="#152440" font-weight="750" font-size="31" letter-spacing="-0.6">외부 연동</text>
+<g id="arc01-provider-ai" inkscape:label="AI API">
+<rect id="arc01-item-74" x="1522" y="305" width="338" height="170" rx="19" fill="#FFF" stroke="#D6E0EF" stroke-width="2"/>
+<g id="arc01-item-75" inkscape:label="ai" transform="translate(1549 329) scale(1.15625)">
+<path id="arc01-item-76" d="M14 3C12 13 11 14 2 16c9 2 10 3 12 13 2-10 3-11 12-13C17 14 16 13 14 3Z" stroke="#6A44BF" stroke-width="2.25" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path id="arc01-item-77" d="M25 2v8 M21 6h8 M26 23v6 M23 26h6" stroke="#6A44BF" stroke-width="2.25" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text id="arc01-item-78" x="1600" y="360" text-anchor="start" fill="#152440" font-weight="750" font-size="29" letter-spacing="-0.6">AI API</text>
+<text id="arc01-item-79" x="1551" y="409" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">자료 분석 · 후속 질문</text>
+<text id="arc01-item-80" x="1551" y="447" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">직무와 문화 근거 비교</text>
+</g>
+<g id="arc01-provider-work" inkscape:label="채용 · 기업 정보">
+<rect id="arc01-item-81" x="1522" y="487" width="338" height="170" rx="19" fill="#FFF" stroke="#D6E0EF" stroke-width="2"/>
+<g id="arc01-item-82" inkscape:label="work" transform="translate(1549 511) scale(1.15625)">
+<path id="arc01-item-83" d="M4 9h24q2 0 2 2v15q0 2-2 2H4q-2 0-2-2V11q0-2 2-2Z M10 9V6q0-2 2-2h8q2 0 2 2v3 M2 16q14 6 28 0 M16 17v5" stroke="#00796E" stroke-width="2.25" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text id="arc01-item-84" x="1600" y="542" text-anchor="start" fill="#152440" font-weight="750" font-size="29" letter-spacing="-0.6">채용 · 기업 정보</text>
+<text id="arc01-item-85" x="1551" y="591" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">공고 API 우선</text>
+<text id="arc01-item-86" x="1551" y="629" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">OpenDART 선택 연동</text>
+</g>
+<g id="arc01-provider-bell" inkscape:label="알림 채널">
+<rect id="arc01-item-87" x="1522" y="669" width="338" height="170" rx="19" fill="#FFF" stroke="#D6E0EF" stroke-width="2"/>
+<g id="arc01-item-88" inkscape:label="bell" transform="translate(1549 693) scale(1.15625)">
+<path id="arc01-item-89" d="M4 24h24c-3-3-3-6-3-10 0-6-4-9-9-9s-9 3-9 9c0 4 0 7-3 10Z M16 5V2 M13 28q3 4 6 0" stroke="#00796E" stroke-width="2.25" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text id="arc01-item-90" x="1600" y="724" text-anchor="start" fill="#152440" font-weight="750" font-size="29" letter-spacing="-0.6">알림 채널</text>
+<text id="arc01-item-91" x="1551" y="773" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">카카오톡 우선</text>
+<text id="arc01-item-92" x="1551" y="811" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">이메일 대체 시 재동의</text>
+</g>
+</g>
+<g id="arc01-provider-links" inkscape:groupmode="layer" inkscape:label="외부 연동 데이터 방향">
+<text id="arc01-item-93" x="1434" y="351" text-anchor="middle" fill="#6A44BF" font-weight="700" font-size="23" letter-spacing="-0.6">분석 요청</text>
+<g id="arc01-ai-input" inkscape:label="ai-input">
+<path id="arc01-item-94" d="M1358 373 L1510 373" stroke="#6A44BF" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 9"/>
+<path id="arc01-item-95" d="M1499 380L1510 373L1499 366" stroke="#6A44BF" stroke-width="3.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="arc01-ai-output" inkscape:label="ai-output">
+<path id="arc01-item-96" d="M1510 416 L1358 416" stroke="#6A44BF" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 9"/>
+<path id="arc01-item-97" d="M1369 409L1358 416L1369 423" stroke="#6A44BF" stroke-width="3.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text id="arc01-item-98" x="1434" y="455" text-anchor="middle" fill="#6A44BF" font-weight="650" font-size="22" letter-spacing="-0.6">구조화 응답</text>
+<text id="arc01-item-99" x="1434" y="549" text-anchor="middle" fill="#00796E" font-weight="700" font-size="23" letter-spacing="-0.6">정기 수집</text>
+<g id="arc01-ingest" inkscape:label="ingest">
+<path id="arc01-item-100" d="M1510 572 L1358 572" stroke="#00796E" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 9"/>
+<path id="arc01-item-101" d="M1369 565L1358 572L1369 579" stroke="#00796E" stroke-width="3.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text id="arc01-item-102" x="1434" y="719" text-anchor="middle" fill="#00796E" font-weight="700" font-size="23" letter-spacing="-0.6">예약 발송</text>
+<g id="arc01-delivery" inkscape:label="delivery">
+<path id="arc01-item-103" d="M1358 742 L1510 742" stroke="#00796E" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 9"/>
+<path id="arc01-item-104" d="M1499 749L1510 742L1499 735" stroke="#00796E" stroke-width="3.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+</g>
+<g id="arc01-data" inkscape:groupmode="layer" inkscape:label="04 서버 전용 저장 영역">
+<g id="arc01-db-io" inkscape:label="db-io">
+<path id="arc01-item-105" d="M749 799 L749 852" stroke="#354D6E" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path id="arc01-item-106" d="M756 841L749 852L742 841" stroke="#354D6E" stroke-width="3.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path id="arc01-item-107" d="M756 810L749 799L742 810" stroke="#354D6E" stroke-width="3.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="arc01-file-io" inkscape:label="file-io">
+<path id="arc01-item-108" d="M1167 799 L1167 852" stroke="#354D6E" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path id="arc01-item-109" d="M1174 841L1167 852L1160 841" stroke="#354D6E" stroke-width="3.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path id="arc01-item-110" d="M1174 810L1167 799L1160 810" stroke="#354D6E" stroke-width="3.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<rect id="arc01-item-111" x="433" y="866" width="577" height="135" rx="20" fill="#FFF" stroke="#D6E0EF" stroke-width="2"/>
+<rect id="arc01-item-112" x="1030" y="866" width="458" height="135" rx="20" fill="#FFF" stroke="#D6E0EF" stroke-width="2"/>
+<g id="arc01-item-113" inkscape:label="db" transform="translate(468 905) scale(1.65625)">
+<path id="arc01-item-114" d="M4 8a12 5 0 1 1 24 0a12 5 0 1 1-24 0 M4 8v16a12 5 0 0 0 24 0V8 M4 16a12 5 0 0 0 24 0" stroke="#354D6E" stroke-width="2.25" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text id="arc01-item-115" x="548" y="923" text-anchor="start" fill="#152440" font-weight="750" font-size="31" letter-spacing="-0.6">MySQL 8.4</text>
+<text id="arc01-item-116" x="548" y="967" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">테이블 37개 · 통합 추천 뷰 1개</text>
+<g id="arc01-item-117" inkscape:label="lock" transform="translate(1061 905) scale(1.59375)">
+<path id="arc01-item-118" d="M7 13h18q2 0 2 2v12q0 2-2 2H7q-2 0-2-2V15q0-2 2-2Z M10 13V9a6 6 0 0 1 12 0v4 M16 19v4" stroke="#354D6E" stroke-width="2.25" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text id="arc01-item-119" x="1133" y="923" text-anchor="start" fill="#152440" font-weight="750" font-size="30" letter-spacing="-0.6">비공개 파일 저장소</text>
+<text id="arc01-item-120" x="1133" y="967" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">권한 확인 후 원본 접근</text>
+</g>
+<g id="arc01-legend" inkscape:groupmode="layer" inkscape:label="처리 방식 범례">
+<path id="arc01-item-121" d="M65 874h67" stroke="#3053DA" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text id="arc01-item-122" x="152" y="882" text-anchor="start" fill="#354D6E" font-weight="600" font-size="23" letter-spacing="-0.6">동기 요청 · 응답</text>
+<path id="arc01-item-123" d="M65 925h67" stroke="#6A44BF" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 9"/>
+<text id="arc01-item-124" x="152" y="933" text-anchor="start" fill="#354D6E" font-weight="600" font-size="23" letter-spacing="-0.6">비동기 AI 작업</text>
+<path id="arc01-item-125" d="M65 976h67" stroke="#00796E" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 9"/>
+<text id="arc01-item-126" x="152" y="984" text-anchor="start" fill="#354D6E" font-weight="600" font-size="23" letter-spacing="-0.6">정기 배치</text>
+<text id="arc01-item-127" x="1525" y="896" text-anchor="start" fill="#152440" font-weight="700" font-size="24" letter-spacing="-0.6">테스트 환경</text>
+<text id="arc01-item-128" x="1525" y="940" text-anchor="start" fill="#51647E" font-weight="500" font-size="23" letter-spacing="-0.6">예시 자료와 대역 응답을</text>
+<text id="arc01-item-129" x="1525" y="978" text-anchor="start" fill="#51647E" font-weight="500" font-size="23" letter-spacing="-0.6">실제 응답과 구분해 표시</text>
+</g>
+</svg>

@@ -1,0 +1,82 @@
+---
+import Site from '../../layouts/Site.astro'
+import Viewer from '../../components/Viewer.astro'
+import {figures,groups} from '../../data/engineering'
+import {ArrowRight,ArrowUpRight,ChevronLeft,ChevronRight,LayoutGrid,FileText} from '@lucide/astro'
+export function getStaticPaths(){
+ return figures.map((f,i)=>({params:{diagram:f.slug},props:{f,i}}))
+}
+const {f,i}=Astro.props
+const base=import.meta.env.BASE_URL,root=base+'engineering/'
+const prev=figures[i-1],next=figures[i+1]
+const src=base+'figures/'+f.id+'.svg'
+const modules=[
+ ['계정','본인 확인과 세션 관리, 탈퇴 시 접근 차단과 외부 정리를 담당합니다.','app_user'],
+ ['자료·분석','입력의 소유권과 변경 여부를 검사하고 검증한 후보를 검토 단계로 넘깁니다.','analysis_input'],
+ ['대화·검토','대화로 확인한 변경을 모으고 적용본과 비교해 반영을 요청합니다.','profile_review'],
+ ['역량·희망 조건','업무, 기술, 자격과 희망 조건을 관리하고 적용 버전을 제공합니다.','project_task'],
+ ['수집·공고','기업과 공고를 정규화하고 모집 상태와 개정 정보를 전달합니다.','job_posting'],
+ ['공고 저장','본인의 관심 공고를 관리하고 저장 해제 시 마감 알림 취소를 요청합니다.','saved_posting'],
+ ['통합 추천','필수조건을 판정하고 입력 버전을 재확인한 뒤 유효한 순위만 공개합니다.','recommendation_run'],
+ ['알림','수신 대상과 동의를 재확인하고 예약 및 발송 결과를 관리합니다.','kakao_delivery'],
+ ['공통 사전','직무, 지역, 기술, 자격을 여러 모듈에서 같은 식별자로 참조하도록 관리합니다.','skill']
+]
+---
+<Site title={f.id+' · '+f.title} current={3}>
+ <div class="lim reader">
+  <div class="pager">
+   <a class="textlink" href={root+'#'+f.slug}><LayoutGrid size={17}/>전체 목차</a>
+   <div class="turn">
+    {prev?<a rel="prev" href={root+prev.slug+'/'} aria-label={'이전 도면 · '+prev.title}><ChevronLeft size={19}/></a>:<span><ChevronLeft size={19}/></span>}
+    <select aria-label="도면 이동">
+     {groups.map(g=><optgroup label={g}>{figures.filter(a=>a.group===g).map(a=><option value={root+a.slug+'/'} selected={a.id===f.id}>{a.id}　{a.title}</option>)}</optgroup>)}
+    </select>
+    {next?<a rel="next" href={root+next.slug+'/'} aria-label={'다음 도면 · '+next.title}><ChevronRight size={19}/></a>:<span><ChevronRight size={19}/></span>}
+   </div>
+   <a href={base+'figures/'+f.pdf} target="_blank" rel="noopener"><FileText size={16}/>PDF 보기</a>
+  </div>
+  <div class="subhead">
+   <div class="eyebrow">{f.group}　/　{f.id}</div><h1>{f.title}</h1>
+  </div>
+  <div class="work">
+   <Viewer label={f.id+' · '+(i+1)+' / '+figures.length}><img class="diagram" src={src} draggable="false" width="1920" height="1080" alt={f.title+' 설계도'}/></Viewer>
+   <aside class="panel">
+    <h2>도면 해설</h2><p>{f.summary}</p>
+    <a class="textlink" target="_blank" rel="noopener" href={src}>원본 SVG 보기 <ArrowUpRight size={16}/></a>
+    <div class="links">
+     <a href={base+'screens/'+f.screen+'/'}><small>관련 화면</small>{f.screenLabel} <ArrowRight size={15}/></a>
+     <a href={base+'database/?table='+f.table}><small>테이블 관계도</small>{f.tableLabel} <ArrowRight size={15}/></a>
+    </div>
+   </aside>
+  </div>
+  {i<2&&<section>
+    <h2>모듈별 책임과 대표 테이블</h2>
+    <div class="modules">{modules.map(([title,body,table],j)=><div>
+     <h3><span>M{j+1}</span> {title}</h3><p>{body}</p>
+     <a class="textlink" href={base+'database/?table='+table}>{table}<ArrowRight size={16}/></a>
+    </div>)}</div>
+  </section>}
+ </div>
+ <script>
+  const picker=document.querySelector<HTMLSelectElement>('.turn select')!
+  picker.onchange=()=>location.assign(picker.value)
+  window.addEventListener('pageshow',()=>{picker.value=location.pathname})
+ </script>
+</Site>
+<style>
+.reader{padding-block:24px 65px}.subhead{padding-top:26px}.diagram{width:100%;height:auto}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 308px;gap:24px;align-items:start}
+.pager{display:grid;align-items:center;gap:8px;grid-template-columns:1fr minmax(0,436px) 1fr;font-size:14px;font-weight:600}
+.turn,.pager a,.turn span{display:flex;align-items:center;gap:7px}
+.pager>a:last-child{justify-self:end}.turn a,.turn span,.turn select{border:1px solid var(--line);border-radius:8px;height:40px;justify-content:center}
+.turn a,.turn span{flex:none;width:40px}.turn span{color:#aab6c9}.turn select{background:white;min-width:0;flex:1;padding:0 8px;text-overflow:ellipsis}
+.turn a:hover{background:var(--pale)}
+aside{padding:21px;font-size:15px}aside h2{font-size:19px}
+p{margin:12px 0 16px;line-height:1.8}aside a,.modules a{font-size:14px}
+.links{display:grid;gap:16px;border-top:1px solid var(--line);padding-top:18px;margin-top:22px;font-weight:650}
+.links small{display:block;color:var(--soft);font-weight:500;font-size:13px;margin-bottom:3px}
+section{margin-top:54px}h2{font-size:26px}.modules{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:22px}
+.modules div{border-top:1px solid var(--line);padding-top:18px}.modules p{font-size:15px}h3{font-size:17px}h3 span{color:var(--blue);margin-right:6px}
+@media(max-width:920px){.work{grid-template-columns:100%}.modules{grid-template-columns:repeat(2,1fr)}.links{grid-template-columns:1fr 1fr}}
+@media(max-width:740px){.pager{grid-template-columns:1fr 1fr;gap:15px}.turn{grid-column:1/-1;grid-row:2}.subhead{padding-block:18px}.eyebrow{margin-bottom:5px}.modules,.links{grid-template-columns:100%}.work{gap:16px}}
+</style>
