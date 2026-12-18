@@ -1,0 +1,236 @@
+{
+ "SCR-AUTH-01": {
+  "name": "가입과 로그인",
+  "labels": {
+   "SCR-AUTH-01.invalid": "입력 오류",
+   "SCR-AUTH-01.expired": "인증 만료",
+   "SCR-AUTH-01.signup": "회원가입",
+   "SCR-AUTH-01.signin": "로그인",
+   "SCR-AUTH-01.confirmSave": "공고 저장 재확인"
+  },
+  "notes": {
+   "SCR-AUTH-01.invalid": "가입 양식과 로그인 오류를 구분하고 비밀번호는 다시 입력합니다.",
+   "SCR-AUTH-01.expired": "개인 정보를 감추고 로그인하면 확인된 서비스 화면으로 돌아갑니다."
+  }
+ },
+ "SCR-AUTH-02": {
+  "name": "계정 관리",
+  "labels": {
+   "SCR-AUTH-02.logout": "로그아웃",
+   "SCR-AUTH-02.cancel": "탈퇴 취소",
+   "SCR-AUTH-02.denied": "재인증 실패",
+   "SCR-AUTH-02.cleanup": "자료 정리",
+   "SCR-AUTH-02.withdraw": "회원 탈퇴"
+  },
+  "notes": {
+   "SCR-AUTH-02.cancel": "취소해도 기존 계정 설정을 유지합니다."
+  }
+ },
+ "SCR-HOME-01": {
+  "name": "맞춤 추천",
+  "labels": {
+   "SCR-HOME-01.ready": "추천 결과",
+   "SCR-HOME-01.new": "가입 직후",
+   "SCR-HOME-01.pending": "추천 계산 중",
+   "SCR-HOME-01.failed": "계산 실패",
+   "SCR-HOME-01.zero": "추천 없음",
+   "SCR-HOME-01.changed": "추천 변화",
+   "SCR-HOME-01.insufficient": "근거 부족",
+   "SCR-HOME-01.counts": "공고 수에 따른 배치",
+   "SCR-HOME-01.criteria": "추천 기준",
+   "SCR-HOME-01.proof": "필수조건 근거",
+   "SCR-HOME-01.resumeReview": "검토 이어가기"
+  },
+  "notes": {
+   "SCR-HOME-01.insufficient": "희망 조건만 있다면 직접 맡은 업무를 입력하도록 안내합니다.",
+   "SCR-HOME-01.resumeReview": "현재 프로필은 유지한 채 검토를 이어가거나 폐기할 수 있습니다."
+  }
+ },
+ "SCR-JOB-01": {
+  "name": "공고 검색",
+  "labels": {
+   "SCR-JOB-01.list": "공고 목록",
+   "SCR-JOB-01.refresh": "목록 갱신",
+   "SCR-JOB-01.empty": "검색 결과 없음",
+   "SCR-JOB-01.error": "조회 오류",
+   "SCR-JOB-01.filters": "검색 조건"
+  },
+  "notes": {
+   "SCR-JOB-01.refresh": "이전 검색 결과가 늦게 도착해도 현재 목록과 위치를 유지합니다."
+  }
+ },
+ "SCR-JOB-02": {
+  "name": "공고 상세",
+  "labels": {
+   "SCR-JOB-02.info": "모집 정보",
+   "SCR-JOB-02.fit": "적합성 비교",
+   "SCR-JOB-02.company": "기업 정보",
+   "SCR-JOB-02.closed": "모집 마감",
+   "SCR-JOB-02.missing": "정보 부족",
+   "SCR-JOB-02.gone": "삭제된 공고",
+   "SCR-JOB-02.failed": "상세 조회 실패",
+   "SCR-JOB-02.anonymous": "로그인 전",
+   "SCR-JOB-02.evidence": "비교 근거"
+  },
+  "notes": {
+   "SCR-JOB-02.failed": "불러오지 못한 기업 정보만 다시 요청합니다."
+  }
+ },
+ "SCR-SAVE-01": {
+  "name": "저장 공고",
+  "labels": {
+   "SCR-SAVE-01.list": "저장 목록",
+   "SCR-SAVE-01.empty": "저장 목록 비어 있음",
+   "SCR-SAVE-01.closed": "모집 마감",
+   "SCR-SAVE-01.failed": "저장 실패",
+   "SCR-SAVE-01.toggle": "저장과 해제"
+  },
+  "notes": {
+   "SCR-SAVE-01.toggle": "저장을 해제하면 마감 알림을 취소하고 편집 중인 내용은 남겨 둡니다."
+  }
+ },
+ "SCR-ANA-01": {
+  "name": "분석 자료",
+  "labels": {
+   "SCR-ANA-01.empty": "자료 없음",
+   "SCR-ANA-01.invalid": "잘못된 자료",
+   "SCR-ANA-01.select": "자료 선택",
+   "SCR-ANA-01.delete": "자료 삭제"
+  },
+  "notes": {
+   "SCR-ANA-01.empty": "자료를 등록하거나 마이페이지에서 직접 입력할 수 있습니다."
+  }
+ },
+ "SCR-ANA-02": {
+  "name": "분석 진행",
+  "labels": {
+   "SCR-ANA-02.running": "분석 중",
+   "SCR-ANA-02.delayed": "처리 지연",
+   "SCR-ANA-02.failed": "분석 실패",
+   "SCR-ANA-02.cancelled": "취소 완료"
+  },
+  "notes": {
+   "SCR-ANA-02.delayed": "화면을 닫아도 분석은 계속되며 나중에 진행 상황을 확인할 수 있습니다."
+  }
+ },
+ "SCR-ANA-03": {
+  "name": "분석 결과",
+  "labels": {
+   "SCR-ANA-03.result": "분석 결과",
+   "SCR-ANA-03.unknown": "근거 미확인",
+   "SCR-ANA-03.invalid": "잘못된 근거",
+   "SCR-ANA-03.edit": "결과 편집",
+   "SCR-ANA-03.metrics": "정량 성과"
+  },
+  "notes": {
+   "SCR-ANA-03.unknown": "근거가 부족하면 단계를 정하지 않고 추가 질문을 제안합니다.",
+   "SCR-ANA-03.invalid": "출처를 확인할 수 없는 분석 결과는 표시하지 않고 실패를 안내합니다.",
+   "SCR-ANA-03.edit": "편집한 내용은 최종 반영 전까지 검토본에만 남습니다."
+  }
+ },
+ "SCR-QUESTION-01": {
+  "name": "추가 질문",
+  "labels": {
+   "SCR-QUESTION-01.chat": "질문과 답변",
+   "SCR-QUESTION-01.coach": "홈 코치",
+   "SCR-QUESTION-01.skip": "질문 건너뛰기",
+   "SCR-QUESTION-01.none": "기록 없음",
+   "SCR-QUESTION-01.invalid": "전송 불가",
+   "SCR-QUESTION-01.stale": "변경된 근거",
+   "SCR-QUESTION-01.edit": "답변 정정",
+   "SCR-QUESTION-01.retry": "전송 재시도",
+   "SCR-QUESTION-01.paused": "이어가기",
+   "SCR-QUESTION-01.expired": "대화 만료",
+   "SCR-QUESTION-01.finished": "대화 종료"
+  },
+  "notes": {
+   "SCR-QUESTION-01.none": "측정 기록이 없거나 모른다고 답하면 수치를 비워 둡니다.",
+   "SCR-QUESTION-01.invalid": "빈 답변은 보내지 않고 전송에 실패하면 작성한 문장을 남겨 둡니다."
+  }
+ },
+ "SCR-REV-01": {
+  "name": "결과 검토",
+  "labels": {
+   "SCR-REV-01.summary": "변경 요약",
+   "SCR-REV-01.empty": "변경 없음",
+   "SCR-REV-01.discard": "검토본 폐기",
+   "SCR-REV-01.conflict": "저장 충돌",
+   "SCR-REV-01.failed": "저장 실패",
+   "SCR-REV-01.complete": "반영 완료",
+   "SCR-REV-01.item": "항목별 검토",
+   "SCR-REV-01.preview": "예상 변화",
+   "SCR-REV-01.undo": "되돌리기",
+   "SCR-REV-01.unchanged": "순위 유지"
+  },
+  "notes": {}
+ },
+ "SCR-MY-01": {
+  "name": "기본 정보",
+  "labels": {
+   "SCR-MY-01.blank": "정보 없음",
+   "SCR-MY-01.invalid": "형식 오류",
+   "SCR-MY-01.conflict": "동시 수정",
+   "SCR-MY-01.save": "프로필 저장",
+   "SCR-MY-01.salary": "연봉 조건"
+  },
+  "notes": {
+   "SCR-MY-01.blank": "선택을 해제한 항목과 아직 입력하지 않은 항목을 구분합니다.",
+   "SCR-MY-01.invalid": "연봉의 입력 단위를 알려 주고 신입과 경력 미입력을 구분합니다.",
+   "SCR-MY-01.conflict": "내가 입력한 값을 유지한 채 다른 창의 저장 내용과 비교합니다."
+  }
+ },
+ "SCR-MY-02": {
+  "name": "프로젝트와 업무",
+  "labels": {
+   "SCR-MY-02.empty": "등록된 업무 없음",
+   "SCR-MY-02.invalid": "입력 오류",
+   "SCR-MY-02.cancel": "편집 취소",
+   "SCR-MY-02.edit": "업무 편집",
+   "SCR-MY-02.project": "프로젝트 편집",
+   "SCR-MY-02.task": "개인 업무"
+  },
+  "notes": {
+   "SCR-MY-02.empty": "등록한 업무가 없다면 첫 프로젝트를 추가하도록 안내합니다.",
+   "SCR-MY-02.invalid": "제목이 빠지거나 종료일이 시작일보다 이르면 수정을 요청합니다.",
+   "SCR-MY-02.cancel": "편집을 취소하면 수정하기 전 값으로 돌아갑니다."
+  }
+ },
+ "SCR-MY-03": {
+  "name": "기술 숙련도",
+  "labels": {
+   "SCR-MY-03.unknown": "판단 보류",
+   "SCR-MY-03.affected": "연결 변경",
+   "SCR-MY-03.edit": "단계 수정"
+  },
+  "notes": {}
+ },
+ "SCR-MY-04": {
+  "name": "자격과 어학",
+  "labels": {
+   "SCR-MY-04.empty": "기록 없음",
+   "SCR-MY-04.duplicate": "회차 중복",
+   "SCR-MY-04.expired": "유효기간 만료",
+   "SCR-MY-04.edit": "기록 수정"
+  },
+  "notes": {
+   "SCR-MY-04.empty": "자격증과 어학 성적은 각각 등록할 수 있습니다.",
+   "SCR-MY-04.duplicate": "취득일이 같거나 둘 다 미상이라면 기존 기록을 보여 줍니다.",
+   "SCR-MY-04.expired": "만료일까지 유효하며 다음 날에는 추천 조건을 다시 확인합니다."
+  }
+ },
+ "SCR-NTF-01": {
+  "name": "알림 수신",
+  "labels": {
+   "SCR-NTF-01.off": "수신 중지",
+   "SCR-NTF-01.failed": "발송 실패",
+   "SCR-NTF-01.preview": "메시지 미리보기",
+   "SCR-NTF-01.empty": "추천 대상 없음",
+   "SCR-NTF-01.deadline": "마감 알림",
+   "SCR-NTF-01.connect": "계정 연결",
+   "SCR-NTF-01.email": "이메일 확인"
+  },
+  "notes": {
+   "SCR-NTF-01.empty": "보낼 수 있는 유효한 추천이 없으면 알림을 건너뜁니다."
+  }
+ }
+}

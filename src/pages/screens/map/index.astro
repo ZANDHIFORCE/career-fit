@@ -1,0 +1,46 @@
+---
+import Site from '../../../layouts/Site.astro'
+import guide from '../../../data/guide.json'
+import labels from '../../../data/state-labels.json'
+import screens from '../../../data/screens.json'
+import {ArrowRight} from '@lucide/astro'
+const base=import.meta.env.BASE_URL
+const byKey=new Map(screens.map(s=>[s.key,s]))
+const sections=Object.entries(labels)
+---
+<Site title="서비스 화면 지도" current={1}>
+<div class="lim map">
+ <div class="subhead"><div class="eyebrow">화면설계서　/　16개 화면 · 99개 상태</div><h1>서비스 화면 지도</h1>
+ <p>같은 화면이 조건에 따라 어떻게 달라지는지 살펴보세요. 74개 상태는 화면과 동작으로, 25개는 공통 화면과 설명으로 확인할 수 있습니다.</p>
+ <div class="inline"><a class="textlink" href={base+'screens/'}>전체 78쪽 보기 <ArrowRight size={16}/></a><a class="textlink" href={base+'journey/'}>동선 따라가기 <ArrowRight size={16}/></a></div></div>
+ <div class="layout">
+ <aside><label for="section">화면 바로가기</label><select id="section">{sections.map(([id,s])=><option value={id}>{s.name}</option>)}</select>
+ <div>{sections.map(([id,s])=><a href={'#'+id}>{s.name}<small>{Object.keys(s.labels).length}</small></a>)}</div></aside>
+ <div>{sections.map(([id,group])=>{
+  const states=Object.entries(group.labels).map(([code,name])=>({code,name,note:(group.notes as Record<string,string>)[code],...guide.states[code as keyof typeof guide.states]}))
+  return <section id={id}><div class="title"><h2>{group.name}</h2><span>{id}</span></div>
+  <ul>{states.map(({code,name,keys,common,note})=><li id={code}>
+   <div><b>{name}</b>{common&&<small>공통 화면 설명</small>}</div>
+   <div class="pages">{keys.map(k=>{const s=byKey.get(k)!; return <a href={base+'screens/'+k+'/'}><strong>{s.page}</strong>{s.name}</a>})}{note&&<p>{note}</p>}</div>
+  </li>)}</ul></section>
+ })}</div></div>
+</div>
+<script>
+ const select=document.querySelector<HTMLSelectElement>('#section')!
+ select.onchange=()=>location.hash=select.value
+ function mark(){
+  const name=location.hash.slice(1).split('.')[0]
+  const match=[...select.options].find(o=>o.value===name)
+  select.value=match?.value||select.options[0].value
+  document.querySelectorAll<HTMLAnchorElement>('aside a').forEach(a=>{
+   if(a.hash==='#'+select.value)a.setAttribute('aria-current','location')
+   else a.removeAttribute('aria-current')
+  })
+ }
+ mark();window.addEventListener('hashchange',mark)
+</script>
+</Site>
+<style>
+.map{padding-bottom:80px}.inline{margin-top:17px;gap:20px;font-size:15px}.layout{display:grid;grid-template-columns:218px minmax(0,1fr);gap:6%;align-items:start}aside{position:sticky;top:98px;max-height:calc(100dvh - 120px);overflow:auto;padding:4px}aside a{display:flex;justify-content:space-between;padding:8px 12px;border-radius:7px;color:#42536c;font-size:15px;font-weight:600}aside a[aria-current]{background:var(--pale);color:var(--blue)}label,select{display:none}.title{display:flex;align-items:center;gap:12px}.title span{font-size:13px;color:var(--soft)}h2{font-size:23px}ul{list-style:none;padding:0;margin:14px 0 42px;border-top:2px solid var(--ink)}li{display:grid;grid-template-columns:200px 1fr;gap:14px;border-bottom:1px solid var(--line);padding:16px 8px;font-size:15px}li:target{background:var(--pale)}li small{display:block;color:var(--soft)}.pages{display:flex;flex-wrap:wrap;gap:8px 20px}.pages p{flex-basis:100%;font-size:14px}.pages a{display:flex;gap:7px}.pages strong{color:var(--blue)}
+@media(max-width:860px){.layout{display:block}aside{position:static;display:flex;align-items:center;gap:14px;margin-bottom:22px}aside div{display:none}label,select{display:block;font-size:14px}select{min-width:0;flex:1;padding:9px;background:white;border:1px solid var(--line);border-radius:8px}li{grid-template-columns:1fr;gap:7px}li small{display:inline;margin-left:10px}.pages{font-size:14px}.title{flex-wrap:wrap}}
+</style>

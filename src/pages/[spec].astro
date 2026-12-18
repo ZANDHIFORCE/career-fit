@@ -42,13 +42,14 @@ const extra=req?[['policies','제품 정책',policies.length],['decisions','설�
 const pages=(f:typeof features[number])=>f.screens.sort()
 for(const f of features)if(!needs[f.id]||[...f.rules,...f.diagrams].some(k=>!labels[k])||pages(f).some(k=>!byPage[k]))throw Error(f.id)
 ---
-<Site title={title} current={4}>
+<Site title={title} current={6}>
 <div class="lim specs">
  <div class="subhead">
   <div class="eyebrow">CareerFit　/　v4.1</div>
   <div class="heading"><h1>{title}</h1><button class="btn small secondary" id="print"><Printer size={16}/> 인쇄</button></div>
   <p>{api?'사용자가 요청할 수 있는 동작 45개를 기능별로 정리했습니다. 항목을 열어 관련 기능과 화면을 확인하세요.':req?'기능 41개에 필요한 동작을 정리했습니다. 제품 정책 4개, 설계 결정 8개와 인수 조건 68건을 함께 확인하세요.':'기능 41개의 처리 기준과 관련 데이터를 확인하고 관련 화면과 기술 설계로 이동하세요.'}</p>
  </div>
+ <a class="textlink" href={base+'project/criteria/'}>기능과 인수 조건 빠른 검색 <ArrowRight size={16}/></a>
  <div class="menu">
   <div class="switch"><a href={base+'requirements/'} aria-current={req?'page':undefined}>요구사항 명세서</a><a href={base+'functions/'} aria-current={!req&&!api?'page':undefined}>기능명세서</a><a href={base+'api/'} aria-current={api?'page':undefined}>API 개요</a></div>
   <label><Search size={18}/><input id="query" type="search" placeholder="번호, 기능명, 본문 검색" aria-label={title+' 검색'}/></label>
@@ -84,6 +85,7 @@ for(const f of features)if(!needs[f.id]||[...f.rules,...f.diagrams].some(k=>!lab
        {!req&&<>
         {linked(f.id).length>0&&<><dt>관련 동작</dt><dd class="inline">{linked(f.id).map(a=><a href={base+'api/#'+a.id}>{a.title}</a>)}</dd></>}
         <dt>데이터 관계</dt><dd class="inline">{f.tables.map(t=><a href={base+'database/?table='+t}>{t}</a>)}</dd>
+        <dt>관련 화면 상태</dt><dd class="inline">{f.states.map(k=><a href={base+'screens/map/#'+k}>{k}</a>)}</dd>
         <dt>모듈과 도면</dt><dd class="inline">{f.module}{f.diagrams.map(d=><a href={base+'engineering/'+d.toLowerCase()+'/'}>{d} {labels[d]}</a>)}</dd>
        </>}
        <dt>관련 기준</dt><dd class="inline">{f.rules.map(k=><a href={requirements+k}>{k} {labels[k]}</a>)}</dd>

@@ -3,15 +3,17 @@ import Site from '../../layouts/Site.astro'
 import Viewer from '../../components/Viewer.astro'
 import {Search,ArrowRight} from '@lucide/astro'
 import db from '../../data/schema.json'
-const areas=['ALL','00','IDX','01','02','03','04','05','06','07','08','09'] as const
+import diagrams from '../../data/diagrams.json'
+const areas=diagrams.order as (keyof typeof db.areas)[]
 ---
 <Site title="데이터베이스" current={2}>
 <div class="lim">
  <div class="subhead"><div class="eyebrow">데이터베이스　/　MySQL 8.4 설계</div><h1>테이블 관계도</h1><p>테이블 37개 · 컬럼 356개 · 외래키 51개</p></div>
  <div class="bar inline"><h2>도면 12종 · 표기 3가지</h2>
- <label class="language-label">표기 방식 <select aria-label="표기 방식" id="language"><option value="ko">한글</option><option value="en">English</option><option value="physical">물리 모델</option></select></label></div>
+ <label class="language-label">표기 방식 <select aria-label="표기 방식" id="language">{Object.entries(diagrams.views).map(([id,title])=><option value={id}>{title}</option>)}</select></label></div>
  <div role="group" class="area-grid" aria-label="ERD 도면 선택">{areas.map(id=><button class="area-card" data-area={id} aria-pressed="false"><span>{id}</span><strong>{db.areas[id].title}</strong></button>)}</div>
  <select id="area-picker" aria-label="ERD 도면 선택">{areas.map(id=><option value={id}>{id} · {db.areas[id].title}</option>)}</select>
+ <p id="route-status" hidden role="status"></p>
  <div class="drawing-head"><div><h2 id="drawing-title">전체 관계</h2><p id="drawing-description">37개 테이블의 모든 연결을 확인합니다.</p></div><a id="drawing-source" class="textlink" href={import.meta.env.BASE_URL+'erd/ALL.ko.svg'} target="_blank" rel="noopener">도면 원본 보기 ↗</a></div>
  <div class="work">
  <div class="canvas"><Viewer label="ERD"><div id="graph" aria-busy="true"></div></Viewer>

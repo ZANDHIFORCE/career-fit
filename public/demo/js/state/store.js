@@ -5,19 +5,58 @@ function initial(empty=false){
  const live={name:'샘플',role:'백엔드',regions:['서울','경기'],min:4000,years:0,docs,manual:[],removed:[],excluded:[],answers:{},tasks:{},levels:{}}
  return {version:2,live,sources:clone(docs),draft:null,step:0,result:recommend(live),saved:[],diff:[],previous:[],signed:true,account:{target:'',consent:false}}
 }
+// Validate references before any stored values reach the views.
+function validSession(data){
+ const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x)
+ const text=x=>typeof x==='string'
+ const list=(xs,test)=>Array.isArray(xs)&&xs.every(test)
+ const strings=xs=>list(xs,text)
+ const distinct=xs=>new Set(xs).size===xs.length
+ const job=id=>Number.isInteger(id)&&jobs[id]?.id===id
+ const ids=xs=>list(xs,job)&&distinct(xs)
+ const sources=[...initial().sources,{id:'paper',type:'논문',name:'거래 내역 검증 연구 예시'}]
+ const docs=(xs,of)=>list(xs,x=>of.some(d=>d.id===x?.id&&d.type===x.type&&d.name===x.name))&&distinct(xs.map(x=>x.id))
+ function profile(p){
+  if(!object(p)||!text(p.name)||!rolesList.includes(p.role)||!list(p.regions,x=>regionsList.includes(x))||!p.regions.length||
+     !Number.isFinite(p.min)||!Number.isFinite(p.years)||!docs(p.docs,data.sources)||
+     ![p.cert,p.language].every(x=>x==null||strings(x))||
+     !list(p.manual,x=>x?.manual===true&&text(x.id)&&/^[a-f0-9-]{36}$/i.test(x.id)&&text(x.task)&&text(x.name)&&object(x.skills))||
+     !list(p.removed,id=>samples.some(x=>x.id===id))||!distinct(p.removed)||
+     ![p.answers,p.tasks,p.levels].every(object))return false
+  const activeIds=active(p).map(x=>x.id)
+  if(!distinct(activeIds)||!list(p.excluded,id=>activeIds.includes(id))||
+     !Object.entries(p.tasks).every(([id,x])=>activeIds.includes(id)&&object(x)&&(x.skills==null||strings(x.skills))&&(x.task==null||text(x.task)))||
+     !Object.entries(p.answers).every(([id,x])=>activeIds.includes(id)&&object(x)&&(x.messages==null||strings(x.messages))&&
+      (!x.assessment||[1,2,3,4].includes(x.assessment.level)&&strings(x.assessment.quotes||x.messages)))||
+     !Object.values(p.levels).every(x=>[1,2,3,4].includes(x?.value)&&text(x.basis)))return false
+  evidence(p)
+  return true
+ }
+ const results=xs=>list(xs,r=>job(r?.id)&&text(r.reason)&&r.groups?.length===3&&
+  list(r.groups,g=>Number.isInteger(g?.count)&&[0,1,2,3].includes(g.status)&&
+   list(g.items,x=>text(x?.key)&&[0,1,2,3].includes(x.status)&&(x.ref==null||strings(x.ref)))))&&distinct(xs.map(r=>r.id))
+ const receipt=data.receipt
+ return docs(data.sources,sources)&&profile(data.live)&&[data.draft,data.undo].every(p=>p==null||profile(p))&&
+  ids(data.saved)&&results(data.result)&&typeof data.signed==='boolean'&&[0,1,2,3,4].includes(data.step)&&
+  ['','테스트 계정 A','테스트 계정 B'].includes(data.account?.target)&&typeof data.account.consent==='boolean'&&
+  (data.version===1||ids(data.previous)&&list(data.diff,x=>Array.isArray(x)&&(x[0]===null||job(x[0]))&&text(x[1])))&&
+  (receipt==null||results(receipt.before)&&strings(receipt.addedSkills)&&
+   list(receipt.changes,g=>text(g?.title)&&list(g.rows,r=>text(r?.label))))
+}
 function read(){
  try{
   const data=JSON.parse(sessionStorage.getItem(key))
-  if([1,2].includes(data?.version)&&Array.isArray(data.result)&&Array.isArray(data.saved)&&data.live&&data.sources){
-   evidence(data.live)
-   if(data.draft)evidence(data.draft)
+  if([1,2].includes(data?.version)&&validSession(data)){
+   const next=recommend(data.live)
    if(data.version===1){
     data.previous=data.result.map(r=>r.id)
-    const next=recommend(data.live)
     data.diff=changes(data.result,next)
-    data.result=next
     data.version=2
+    data.result=next
     try{sessionStorage.setItem(key,JSON.stringify(data))}catch{}
+   }else{
+    if(JSON.stringify(data.result.map(r=>r.id))!==JSON.stringify(next.map(r=>r.id)))return initial()
+    data.result=next
    }
    return data
   }

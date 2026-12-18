@@ -1,0 +1,2268 @@
+{
+ "flows": [
+  {
+   "id": "proof",
+   "title": "추천 근거",
+   "keys": [
+    "home",
+    "proof",
+    "home"
+   ],
+   "actions": [
+    "필수 100%",
+    "닫기"
+   ]
+  },
+  {
+   "id": "save",
+   "title": "로그인과 저장",
+   "keys": [
+    "jobs",
+    "anonymous",
+    "normal",
+    "intent",
+    "saved",
+    "closed",
+    "savedEmpty"
+   ],
+   "actions": [
+    "공고 선택",
+    "로그인 후 저장",
+    "로그인",
+    "공고 저장",
+    "마감 후 열기",
+    "마지막 저장 해제"
+   ]
+  },
+  {
+   "id": "analysis",
+   "title": "분석과 정정",
+   "keys": [
+    "analysis",
+    "running",
+    "retry",
+    "running",
+    "result",
+    "metrics",
+    "measure",
+    "chat",
+    "correct",
+    "follow",
+    "summary",
+    "review",
+    "conflict",
+    "item",
+    "review",
+    "refresh",
+    "done"
+   ],
+   "actions": [
+    "분석 시작",
+    "실패 예시",
+    "새 요청으로 재시도",
+    "분석 성공",
+    "정량 근거",
+    "측정 조건",
+    "추가 질문",
+    "원답 수정",
+    "수정한 답변 보내기",
+    "답변 후 대화 마치기",
+    "전체 변경 비교",
+    "다른 창이 먼저 저장",
+    "내 입력으로 재검토",
+    "검토본에 저장",
+    "최종 저장",
+    "새 추천 게시"
+   ]
+  },
+  {
+   "id": "edit",
+   "title": "업무와 검토본",
+   "keys": [
+    "my1",
+    "erase",
+    "my1",
+    "project",
+    "duty",
+    "linkSkill",
+    "duty",
+    "review",
+    "preview",
+    "review",
+    "refresh",
+    "refreshFail",
+    "refresh",
+    "actual"
+   ],
+   "actions": [
+    "업무 삭제 확인",
+    "삭제 취소",
+    "프로젝트 편집",
+    "업무 추가",
+    "기술 연결",
+    "연결 확인",
+    "검토본에 저장 후 비교",
+    "예상 변화",
+    "변경 요약으로",
+    "최종 저장",
+    "계산 실패 예시",
+    "추천만 다시 계산",
+    "순위 동일"
+   ]
+  },
+  {
+   "id": "alerts",
+   "title": "알림 동의",
+   "keys": [
+    "my4",
+    "message",
+    "consent",
+    "my4",
+    "email",
+    "channel",
+    "delivery",
+    "my4"
+   ],
+   "actions": [
+    "메시지 예시",
+    "수신 설정",
+    "카카오 동의 저장",
+    "이메일로 변경",
+    "인증하고 동의 확인",
+    "저장 후 발송 장애 예시",
+    "연결 상태 확인"
+   ]
+  }
+ ],
+ "mobile": [
+  {
+   "id": "M01",
+   "key": "home",
+   "title": "추천 공고 2건",
+   "action": "필수 근거 보기",
+   "to": "proof",
+   "note": "한 줄에 한 공고씩 배치한다. 비교 표시는 선택해도 마감과 저장 상태를 가리지 않는다."
+  },
+  {
+   "id": "M02",
+   "key": "proof",
+   "title": "필수조건 근거",
+   "action": "닫기",
+   "to": "home",
+   "note": "비교 팝업은 하단에서 연다. 닫으면 원래 카드와 선택한 판정으로 포커스를 돌린다."
+  },
+  {
+   "id": "M03",
+   "key": "analysis",
+   "title": "AI 역량 분석",
+   "action": "분석 후 질문",
+   "to": "chat",
+   "note": "파일과 주소 입력은 한 열로 쌓고 선택 수와 시작 버튼을 함께 둔다. 업로드만으로 분석하지 않는다."
+  },
+  {
+   "id": "M04",
+   "key": "chat",
+   "title": "AI 추가 질문",
+   "action": "대화 마치기",
+   "to": "review",
+   "note": "키보드 위에 입력창을 둔다. 작성·수정·전송 중에는 종료할 수 없다."
+  },
+  {
+   "id": "M05",
+   "key": "review",
+   "title": "변경 요약",
+   "action": "저장 충돌 예시",
+   "to": "conflict",
+   "note": "긴 비교는 적용값과 변경값을 수직으로 묶는다. 항목 제외와 폐기를 분리한다."
+  },
+  {
+   "id": "M06",
+   "key": "conflict",
+   "title": "다른 창에서 변경했어요",
+   "action": "내 입력으로 검토",
+   "to": "review",
+   "note": "양쪽의 출처를 항상 표시한다. 값을 골라도 최종 반영 전까지 기존 적용본은 유지한다."
+  },
+  {
+   "id": "M07",
+   "key": "duty",
+   "title": "담당 업무 편집",
+   "action": "검토본에 저장",
+   "to": "review",
+   "note": "기술 후보는 두 줄로 접고 전체를 검색한다. 마지막 업무를 삭제할 때는 프로젝트도 함께 삭제됨을 알린다."
+  },
+  {
+   "id": "M08",
+   "key": "anonymous",
+   "title": "채용 공고",
+   "action": "로그인 후 확인",
+   "to": "intent",
+   "note": "공개 정보만 표시한다. 긴 본문은 구간 링크로 이동하고 로그인 전 위치를 보존한다."
+  },
+  {
+   "id": "M09",
+   "key": "intent",
+   "title": "공고를 저장할까요?",
+   "action": "저장 후 알림 설정",
+   "to": "consent",
+   "note": "마감이면 저장 동작을 숨긴다. 로그인 성공만으로 저장하거나 알림에 동의하지 않는다."
+  },
+  {
+   "id": "M10",
+   "key": "consent",
+   "title": "알림 수신 설정",
+   "action": "동의 저장 후 홈",
+   "to": "home",
+   "note": "항목 전체를 눌러 전환한다. 상태를 글자로도 표시하고 철회는 재인증으로 막지 않는다."
+  }
+ ],
+ "states": {
+  "SCR-AUTH-01.invalid": {
+   "common": true,
+   "keys": [
+    "login",
+    "signin"
+   ]
+  },
+  "SCR-AUTH-01.expired": {
+   "common": true,
+   "keys": [
+    "signin",
+    "normal"
+   ]
+  },
+  "SCR-AUTH-01.signup": {
+   "common": false,
+   "keys": [
+    "login"
+   ]
+  },
+  "SCR-AUTH-01.signin": {
+   "common": false,
+   "keys": [
+    "normal"
+   ]
+  },
+  "SCR-AUTH-01.confirmSave": {
+   "common": false,
+   "keys": [
+    "intent"
+   ]
+  },
+  "SCR-AUTH-02.logout": {
+   "common": false,
+   "keys": [
+    "signout"
+   ]
+  },
+  "SCR-AUTH-02.cancel": {
+   "common": true,
+   "keys": [
+    "exit",
+    "denied"
+   ]
+  },
+  "SCR-AUTH-02.denied": {
+   "common": false,
+   "keys": [
+    "denied"
+   ]
+  },
+  "SCR-AUTH-02.cleanup": {
+   "common": false,
+   "keys": [
+    "cleanup"
+   ]
+  },
+  "SCR-AUTH-02.withdraw": {
+   "common": false,
+   "keys": [
+    "exit",
+    "cleanup"
+   ]
+  },
+  "SCR-HOME-01.ready": {
+   "common": false,
+   "keys": [
+    "home"
+   ]
+  },
+  "SCR-HOME-01.new": {
+   "common": false,
+   "keys": [
+    "start"
+   ]
+  },
+  "SCR-HOME-01.pending": {
+   "common": false,
+   "keys": [
+    "refresh"
+   ]
+  },
+  "SCR-HOME-01.failed": {
+   "common": false,
+   "keys": [
+    "refreshFail"
+   ]
+  },
+  "SCR-HOME-01.zero": {
+   "common": false,
+   "keys": [
+    "empty"
+   ]
+  },
+  "SCR-HOME-01.changed": {
+   "common": false,
+   "keys": [
+    "delta",
+    "done"
+   ]
+  },
+  "SCR-HOME-01.insufficient": {
+   "common": true,
+   "keys": [
+    "start",
+    "empty"
+   ]
+  },
+  "SCR-HOME-01.counts": {
+   "common": false,
+   "keys": [
+    "count1",
+    "home",
+    "count3",
+    "empty"
+   ]
+  },
+  "SCR-HOME-01.criteria": {
+   "common": false,
+   "keys": [
+    "criteria"
+   ]
+  },
+  "SCR-HOME-01.proof": {
+   "common": false,
+   "keys": [
+    "proof"
+   ]
+  },
+  "SCR-HOME-01.resumeReview": {
+   "common": true,
+   "keys": [
+    "review",
+    "coach"
+   ]
+  },
+  "SCR-JOB-01.list": {
+   "common": false,
+   "keys": [
+    "jobs"
+   ]
+  },
+  "SCR-JOB-01.refresh": {
+   "common": true,
+   "keys": [
+    "jobs",
+    "filter"
+   ]
+  },
+  "SCR-JOB-01.empty": {
+   "common": false,
+   "keys": [
+    "noJobs"
+   ]
+  },
+  "SCR-JOB-01.error": {
+   "common": false,
+   "keys": [
+    "jobError"
+   ]
+  },
+  "SCR-JOB-01.filters": {
+   "common": false,
+   "keys": [
+    "filter"
+   ]
+  },
+  "SCR-JOB-02.info": {
+   "common": false,
+   "keys": [
+    "job"
+   ]
+  },
+  "SCR-JOB-02.fit": {
+   "common": false,
+   "keys": [
+    "fit"
+   ]
+  },
+  "SCR-JOB-02.company": {
+   "common": false,
+   "keys": [
+    "company"
+   ]
+  },
+  "SCR-JOB-02.closed": {
+   "common": false,
+   "keys": [
+    "closed"
+   ]
+  },
+  "SCR-JOB-02.missing": {
+   "common": false,
+   "keys": [
+    "culture"
+   ]
+  },
+  "SCR-JOB-02.gone": {
+   "common": false,
+   "keys": [
+    "gone"
+   ]
+  },
+  "SCR-JOB-02.failed": {
+   "common": true,
+   "keys": [
+    "jobError",
+    "job"
+   ]
+  },
+  "SCR-JOB-02.anonymous": {
+   "common": false,
+   "keys": [
+    "anonymous"
+   ]
+  },
+  "SCR-JOB-02.evidence": {
+   "common": false,
+   "keys": [
+    "proof",
+    "fit"
+   ]
+  },
+  "SCR-SAVE-01.list": {
+   "common": false,
+   "keys": [
+    "saved"
+   ]
+  },
+  "SCR-SAVE-01.empty": {
+   "common": false,
+   "keys": [
+    "savedEmpty"
+   ]
+  },
+  "SCR-SAVE-01.closed": {
+   "common": false,
+   "keys": [
+    "closed"
+   ]
+  },
+  "SCR-SAVE-01.failed": {
+   "common": false,
+   "keys": [
+    "fetchFail"
+   ]
+  },
+  "SCR-SAVE-01.toggle": {
+   "common": true,
+   "keys": [
+    "intent",
+    "saved"
+   ]
+  },
+  "SCR-ANA-01.empty": {
+   "common": true,
+   "keys": [
+    "analysis"
+   ]
+  },
+  "SCR-ANA-01.invalid": {
+   "common": false,
+   "keys": [
+    "invalid"
+   ]
+  },
+  "SCR-ANA-01.select": {
+   "common": false,
+   "keys": [
+    "analysis"
+   ]
+  },
+  "SCR-ANA-01.delete": {
+   "common": false,
+   "keys": [
+    "remove"
+   ]
+  },
+  "SCR-ANA-02.running": {
+   "common": false,
+   "keys": [
+    "running"
+   ]
+  },
+  "SCR-ANA-02.delayed": {
+   "common": true,
+   "keys": [
+    "running"
+   ]
+  },
+  "SCR-ANA-02.failed": {
+   "common": false,
+   "keys": [
+    "retry"
+   ]
+  },
+  "SCR-ANA-02.cancelled": {
+   "common": false,
+   "keys": [
+    "cancel"
+   ]
+  },
+  "SCR-ANA-03.result": {
+   "common": false,
+   "keys": [
+    "result"
+   ]
+  },
+  "SCR-ANA-03.unknown": {
+   "common": true,
+   "keys": [
+    "result",
+    "measure"
+   ]
+  },
+  "SCR-ANA-03.invalid": {
+   "common": true,
+   "keys": [
+    "retry",
+    "result"
+   ]
+  },
+  "SCR-ANA-03.edit": {
+   "common": true,
+   "keys": [
+    "item",
+    "duty"
+   ]
+  },
+  "SCR-ANA-03.metrics": {
+   "common": false,
+   "keys": [
+    "measure",
+    "metrics"
+   ]
+  },
+  "SCR-QUESTION-01.chat": {
+   "common": false,
+   "keys": [
+    "chat"
+   ]
+  },
+  "SCR-QUESTION-01.coach": {
+   "common": false,
+   "keys": [
+    "coach"
+   ]
+  },
+  "SCR-QUESTION-01.skip": {
+   "common": false,
+   "keys": [
+    "skip"
+   ]
+  },
+  "SCR-QUESTION-01.none": {
+   "common": true,
+   "keys": [
+    "skip",
+    "hold"
+   ]
+  },
+  "SCR-QUESTION-01.invalid": {
+   "common": true,
+   "keys": [
+    "chat",
+    "sendFail"
+   ]
+  },
+  "SCR-QUESTION-01.stale": {
+   "common": false,
+   "keys": [
+    "follow"
+   ]
+  },
+  "SCR-QUESTION-01.edit": {
+   "common": false,
+   "keys": [
+    "correct"
+   ]
+  },
+  "SCR-QUESTION-01.retry": {
+   "common": false,
+   "keys": [
+    "sendFail"
+   ]
+  },
+  "SCR-QUESTION-01.paused": {
+   "common": false,
+   "keys": [
+    "resume"
+   ]
+  },
+  "SCR-QUESTION-01.expired": {
+   "common": false,
+   "keys": [
+    "expiredChat"
+   ]
+  },
+  "SCR-QUESTION-01.finished": {
+   "common": false,
+   "keys": [
+    "summary"
+   ]
+  },
+  "SCR-REV-01.summary": {
+   "common": false,
+   "keys": [
+    "review"
+   ]
+  },
+  "SCR-REV-01.empty": {
+   "common": false,
+   "keys": [
+    "hold"
+   ]
+  },
+  "SCR-REV-01.discard": {
+   "common": false,
+   "keys": [
+    "discard"
+   ]
+  },
+  "SCR-REV-01.conflict": {
+   "common": false,
+   "keys": [
+    "conflict"
+   ]
+  },
+  "SCR-REV-01.failed": {
+   "common": false,
+   "keys": [
+    "failedSave"
+   ]
+  },
+  "SCR-REV-01.complete": {
+   "common": false,
+   "keys": [
+    "done"
+   ]
+  },
+  "SCR-REV-01.item": {
+   "common": false,
+   "keys": [
+    "item"
+   ]
+  },
+  "SCR-REV-01.preview": {
+   "common": false,
+   "keys": [
+    "preview"
+   ]
+  },
+  "SCR-REV-01.undo": {
+   "common": false,
+   "keys": [
+    "undo"
+   ]
+  },
+  "SCR-REV-01.unchanged": {
+   "common": false,
+   "keys": [
+    "actual"
+   ]
+  },
+  "SCR-MY-01.blank": {
+   "common": true,
+   "keys": [
+    "my0"
+   ]
+  },
+  "SCR-MY-01.invalid": {
+   "common": true,
+   "keys": [
+    "my0",
+    "salary"
+   ]
+  },
+  "SCR-MY-01.conflict": {
+   "common": true,
+   "keys": [
+    "conflict",
+    "my0"
+   ]
+  },
+  "SCR-MY-01.save": {
+   "common": false,
+   "keys": [
+    "my0"
+   ]
+  },
+  "SCR-MY-01.salary": {
+   "common": false,
+   "keys": [
+    "salary"
+   ]
+  },
+  "SCR-MY-02.empty": {
+   "common": true,
+   "keys": [
+    "my1"
+   ]
+  },
+  "SCR-MY-02.invalid": {
+   "common": true,
+   "keys": [
+    "project",
+    "duty"
+   ]
+  },
+  "SCR-MY-02.cancel": {
+   "common": true,
+   "keys": [
+    "duty",
+    "my1"
+   ]
+  },
+  "SCR-MY-02.edit": {
+   "common": false,
+   "keys": [
+    "duty"
+   ]
+  },
+  "SCR-MY-02.project": {
+   "common": false,
+   "keys": [
+    "project"
+   ]
+  },
+  "SCR-MY-02.task": {
+   "common": false,
+   "keys": [
+    "linkSkill",
+    "erase"
+   ]
+  },
+  "SCR-MY-03.unknown": {
+   "common": false,
+   "keys": [
+    "my2"
+   ]
+  },
+  "SCR-MY-03.affected": {
+   "common": false,
+   "keys": [
+    "deleteSkill"
+   ]
+  },
+  "SCR-MY-03.edit": {
+   "common": false,
+   "keys": [
+    "level"
+   ]
+  },
+  "SCR-MY-04.empty": {
+   "common": true,
+   "keys": [
+    "my3"
+   ]
+  },
+  "SCR-MY-04.duplicate": {
+   "common": true,
+   "keys": [
+    "attempt"
+   ]
+  },
+  "SCR-MY-04.expired": {
+   "common": true,
+   "keys": [
+    "attempt"
+   ]
+  },
+  "SCR-MY-04.edit": {
+   "common": false,
+   "keys": [
+    "attempt"
+   ]
+  },
+  "SCR-NTF-01.off": {
+   "common": false,
+   "keys": [
+    "my4"
+   ]
+  },
+  "SCR-NTF-01.failed": {
+   "common": false,
+   "keys": [
+    "delivery"
+   ]
+  },
+  "SCR-NTF-01.preview": {
+   "common": false,
+   "keys": [
+    "message"
+   ]
+  },
+  "SCR-NTF-01.empty": {
+   "common": true,
+   "keys": [
+    "message",
+    "empty"
+   ]
+  },
+  "SCR-NTF-01.deadline": {
+   "common": false,
+   "keys": [
+    "message",
+    "closed"
+   ]
+  },
+  "SCR-NTF-01.connect": {
+   "common": false,
+   "keys": [
+    "consent"
+   ]
+  },
+  "SCR-NTF-01.email": {
+   "common": false,
+   "keys": [
+    "email"
+   ]
+  }
+ },
+ "columns": {
+  "app_user.id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "app_user.email": [
+   "VARCHAR(254)",
+   false
+  ],
+  "app_user.password_hash": [
+   "VARCHAR(255)",
+   false
+  ],
+  "app_user.role": [
+   "ENUM",
+   false
+  ],
+  "app_user.enabled": [
+   "BOOLEAN",
+   false
+  ],
+  "app_user.created_at": [
+   "DATETIME(6)",
+   false
+  ],
+  "app_user.updated_at": [
+   "DATETIME(6)",
+   false
+  ],
+  "app_user.profile_version": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "app_user.edit_generation": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "app_user.material_version": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "app_user.recompute_pending": [
+   "BOOLEAN",
+   false
+  ],
+  "app_user.last_edit_key": [
+   "BINARY(32)",
+   true
+  ],
+  "app_user.last_edit_digest": [
+   "BINARY(32)",
+   true
+  ],
+  "user_profile.user_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "user_profile.display_name": [
+   "VARCHAR(100)",
+   true
+  ],
+  "user_profile.bio": [
+   "VARCHAR(500)",
+   true
+  ],
+  "user_profile.profile_image_url": [
+   "VARCHAR(2048)",
+   true
+  ],
+  "user_profile.public_github_url": [
+   "VARCHAR(2048)",
+   true
+  ],
+  "user_profile.desired_salary_krw": [
+   "BIGINT UNSIGNED",
+   true
+  ],
+  "user_profile.created_at": [
+   "DATETIME(6)",
+   false
+  ],
+  "user_profile.updated_at": [
+   "DATETIME(6)",
+   false
+  ],
+  "user_profile.experience_months": [
+   "SMALLINT UNSIGNED",
+   true
+  ],
+  "user_profile.include_unknown_salary": [
+   "BOOLEAN",
+   false
+  ],
+  "user_profile.work_style": [
+   "TEXT",
+   true
+  ],
+  "user_profile.strengths": [
+   "TEXT",
+   true
+  ],
+  "user_profile.improvements": [
+   "TEXT",
+   true
+  ],
+  "user_material.id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "user_material.user_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "user_material.kind": [
+   "ENUM",
+   false
+  ],
+  "user_material.source_url": [
+   "VARCHAR(2048)",
+   true
+  ],
+  "user_material.file_key": [
+   "VARCHAR(512)",
+   true
+  ],
+  "user_material.original_name": [
+   "VARCHAR(255)",
+   true
+  ],
+  "user_material.content_sha256": [
+   "BINARY(32)",
+   true
+  ],
+  "user_material.created_at": [
+   "DATETIME(6)",
+   false
+  ],
+  "user_material.ownership_checked_at": [
+   "DATETIME(6)",
+   true
+  ],
+  "user_material.processing_consent_at": [
+   "DATETIME(6)",
+   true
+  ],
+  "user_material.material_revision": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "analysis_run.id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "analysis_run.user_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "analysis_run.state": [
+   "ENUM",
+   false
+  ],
+  "analysis_run.model_version": [
+   "VARCHAR(100)",
+   false
+  ],
+  "analysis_run.started_at": [
+   "DATETIME(6)",
+   false
+  ],
+  "analysis_run.finished_at": [
+   "DATETIME(6)",
+   true
+  ],
+  "analysis_run.error_message": [
+   "VARCHAR(500)",
+   true
+  ],
+  "analysis_run.request_key": [
+   "BINARY(32)",
+   false
+  ],
+  "analysis_run.request_digest": [
+   "BINARY(32)",
+   false
+  ],
+  "analysis_run.source_epoch": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "analysis_run.edit_generation": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "analysis_run.prompt_version": [
+   "VARCHAR(100)",
+   false
+  ],
+  "analysis_run.schema_version": [
+   "VARCHAR(40)",
+   false
+  ],
+  "analysis_run.failure_code": [
+   "VARCHAR(60)",
+   true
+  ],
+  "analysis_run.redacted_at": [
+   "DATETIME(6)",
+   true
+  ],
+  "analysis_run.usage_stats": [
+   "JSON",
+   true
+  ],
+  "analysis_input.user_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "analysis_input.run_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "analysis_input.material_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "analysis_input.source_revision": [
+   "VARCHAR(255)",
+   true
+  ],
+  "analysis_input.input_fingerprint": [
+   "BINARY(32)",
+   true
+  ],
+  "analysis_input.extracted_items": [
+   "JSON",
+   true
+  ],
+  "analysis_input.failure_code": [
+   "VARCHAR(60)",
+   true
+  ],
+  "profile_assessment.run_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "profile_assessment.personality": [
+   "MEDIUMTEXT",
+   false
+  ],
+  "profile_assessment.strengths": [
+   "MEDIUMTEXT",
+   false
+  ],
+  "profile_assessment.improvements": [
+   "MEDIUMTEXT",
+   false
+  ],
+  "profile_assessment.extracted_profile": [
+   "JSON",
+   false
+  ],
+  "profile_assessment.applied_at": [
+   "DATETIME(6)",
+   true
+  ],
+  "profile_assessment.created_at": [
+   "DATETIME(6)",
+   false
+  ],
+  "job_role.id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "job_role.name": [
+   "VARCHAR(120)",
+   false
+  ],
+  "region.id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "region.name": [
+   "VARCHAR(120)",
+   false
+  ],
+  "skill.id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "skill.name": [
+   "VARCHAR(120)",
+   false
+  ],
+  "user_job_role.user_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "user_job_role.role_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "user_region.user_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "user_region.region_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "project.id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "project.user_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "project.title": [
+   "VARCHAR(200)",
+   false
+  ],
+  "project.description": [
+   "TEXT",
+   true
+  ],
+  "project.started_on": [
+   "DATE",
+   true
+  ],
+  "project.ended_on": [
+   "DATE",
+   true
+  ],
+  "project.origin": [
+   "ENUM",
+   false
+  ],
+  "project.created_at": [
+   "DATETIME(6)",
+   false
+  ],
+  "project.updated_at": [
+   "DATETIME(6)",
+   false
+  ],
+  "user_skill.user_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "user_skill.skill_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "user_skill.proficiency": [
+   "TINYINT UNSIGNED",
+   true
+  ],
+  "user_skill.origin": [
+   "ENUM",
+   false
+  ],
+  "user_skill.created_at": [
+   "DATETIME(6)",
+   false
+  ],
+  "user_skill.updated_at": [
+   "DATETIME(6)",
+   false
+  ],
+  "user_skill.suggested_level": [
+   "TINYINT UNSIGNED",
+   true
+  ],
+  "user_skill.legacy_proficiency": [
+   "TINYINT UNSIGNED",
+   true
+  ],
+  "user_skill.basis_hash": [
+   "BINARY(32)",
+   true
+  ],
+  "user_skill.needs_review": [
+   "BOOLEAN",
+   false
+  ],
+  "user_skill.decision_reason": [
+   "TEXT",
+   true
+  ],
+  "project_task.id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "project_task.user_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "project_task.project_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "project_task.title": [
+   "VARCHAR(200)",
+   false
+  ],
+  "project_task.description": [
+   "TEXT",
+   true
+  ],
+  "project_task.personal_role": [
+   "TEXT",
+   true
+  ],
+  "project_task.started_on": [
+   "DATE",
+   true
+  ],
+  "project_task.ended_on": [
+   "DATE",
+   true
+  ],
+  "project_task.metrics": [
+   "JSON",
+   true
+  ],
+  "project_task.included": [
+   "BOOLEAN",
+   false
+  ],
+  "project_task.origin": [
+   "ENUM",
+   false
+  ],
+  "project_task.updated_at": [
+   "DATETIME(6)",
+   false
+  ],
+  "project_skill.user_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "project_skill.task_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "project_skill.skill_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "project_skill.usage_detail": [
+   "TEXT",
+   true
+  ],
+  "qualification.id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "qualification.kind": [
+   "ENUM",
+   false
+  ],
+  "qualification.name": [
+   "VARCHAR(120)",
+   false
+  ],
+  "qualification.issuer": [
+   "VARCHAR(120)",
+   true
+  ],
+  "user_qualification.id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "user_qualification.user_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "user_qualification.qualification_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "user_qualification.score": [
+   "DECIMAL(10,2)",
+   true
+  ],
+  "user_qualification.grade": [
+   "VARCHAR(50)",
+   true
+  ],
+  "user_qualification.acquired_on": [
+   "DATE",
+   true
+  ],
+  "user_qualification.expires_on": [
+   "DATE",
+   true
+  ],
+  "user_qualification.origin": [
+   "ENUM",
+   false
+  ],
+  "user_qualification.created_at": [
+   "DATETIME(6)",
+   false
+  ],
+  "user_qualification.updated_at": [
+   "DATETIME(6)",
+   false
+  ],
+  "collection_batch.id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "collection_batch.source": [
+   "ENUM",
+   false
+  ],
+  "collection_batch.provider": [
+   "VARCHAR(60)",
+   false
+  ],
+  "collection_batch.state": [
+   "ENUM",
+   false
+  ],
+  "collection_batch.started_at": [
+   "DATETIME(6)",
+   false
+  ],
+  "collection_batch.finished_at": [
+   "DATETIME(6)",
+   true
+  ],
+  "collection_batch.error_message": [
+   "VARCHAR(500)",
+   true
+  ],
+  "collection_batch.data_mode": [
+   "ENUM",
+   false
+  ],
+  "collection_batch.counters": [
+   "JSON",
+   true
+  ],
+  "company.id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "company.name": [
+   "VARCHAR(200)",
+   false
+  ],
+  "company.dart_corp_code": [
+   "CHAR(8)",
+   true
+  ],
+  "company.talent_profile": [
+   "TEXT",
+   true
+  ],
+  "company.culture_fit": [
+   "MEDIUMTEXT",
+   true
+  ],
+  "company.culture_model": [
+   "VARCHAR(100)",
+   true
+  ],
+  "company.culture_updated_at": [
+   "DATETIME(6)",
+   true
+  ],
+  "company.created_at": [
+   "DATETIME(6)",
+   false
+  ],
+  "company.updated_at": [
+   "DATETIME(6)",
+   false
+  ],
+  "company.description": [
+   "TEXT",
+   true
+  ],
+  "company.provider": [
+   "VARCHAR(60)",
+   true
+  ],
+  "company.provider_company_id": [
+   "VARCHAR(160)",
+   true
+  ],
+  "company.culture_version": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "company.culture_status": [
+   "ENUM",
+   false
+  ],
+  "company_report.id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "company_report.company_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "company_report.batch_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "company_report.batch_source": [
+   "ENUM",
+   false
+  ],
+  "company_report.provider": [
+   "VARCHAR(60)",
+   false
+  ],
+  "company_report.receipt_no": [
+   "VARCHAR(30)",
+   false
+  ],
+  "company_report.title": [
+   "VARCHAR(300)",
+   false
+  ],
+  "company_report.filed_on": [
+   "DATE",
+   false
+  ],
+  "company_report.source_url": [
+   "VARCHAR(2048)",
+   false
+  ],
+  "company_issue.id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "company_issue.company_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "company_issue.report_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "company_issue.issue_no": [
+   "INT UNSIGNED",
+   false
+  ],
+  "company_issue.title": [
+   "VARCHAR(300)",
+   false
+  ],
+  "company_issue.occurred_at": [
+   "DATETIME(6)",
+   false
+  ],
+  "company_issue.ended_at": [
+   "DATETIME(6)",
+   true
+  ],
+  "company_issue.ai_content": [
+   "MEDIUMTEXT",
+   false
+  ],
+  "company_issue.model_version": [
+   "VARCHAR(100)",
+   false
+  ],
+  "company_issue.created_at": [
+   "DATETIME(6)",
+   false
+  ],
+  "company_issue.excerpt": [
+   "TEXT",
+   true
+  ],
+  "company_issue.source_locator": [
+   "VARCHAR(255)",
+   true
+  ],
+  "company_issue.ai_interpretation": [
+   "TEXT",
+   true
+  ],
+  "company_issue.start_precision": [
+   "ENUM",
+   false
+  ],
+  "company_issue.end_precision": [
+   "ENUM",
+   true
+  ],
+  "job_posting.id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "job_posting.company_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "job_posting.batch_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "job_posting.batch_source": [
+   "ENUM",
+   false
+  ],
+  "job_posting.provider": [
+   "VARCHAR(60)",
+   false
+  ],
+  "job_posting.external_id": [
+   "VARCHAR(160)",
+   false
+  ],
+  "job_posting.title": [
+   "VARCHAR(300)",
+   false
+  ],
+  "job_posting.source_url": [
+   "VARCHAR(2048)",
+   false
+  ],
+  "job_posting.talent_profile": [
+   "TEXT",
+   true
+  ],
+  "job_posting.salary_min_krw": [
+   "BIGINT UNSIGNED",
+   true
+  ],
+  "job_posting.salary_max_krw": [
+   "BIGINT UNSIGNED",
+   true
+  ],
+  "job_posting.state": [
+   "ENUM",
+   false
+  ],
+  "job_posting.opens_at": [
+   "DATETIME(6)",
+   true
+  ],
+  "job_posting.closes_at": [
+   "DATETIME(6)",
+   true
+  ],
+  "job_posting.revision": [
+   "INT UNSIGNED",
+   false
+  ],
+  "job_posting.created_at": [
+   "DATETIME(6)",
+   false
+  ],
+  "job_posting.updated_at": [
+   "DATETIME(6)",
+   false
+  ],
+  "job_posting.duties": [
+   "TEXT",
+   true
+  ],
+  "job_posting.experience_kind": [
+   "ENUM",
+   false
+  ],
+  "job_posting.min_months": [
+   "SMALLINT UNSIGNED",
+   true
+  ],
+  "job_posting.max_months": [
+   "SMALLINT UNSIGNED",
+   true
+  ],
+  "job_posting.posted_at": [
+   "DATETIME(6)",
+   true
+  ],
+  "job_posting.verified_at": [
+   "DATETIME(6)",
+   false
+  ],
+  "job_posting.required_complete": [
+   "BOOLEAN",
+   false
+  ],
+  "job_posting.source_hash": [
+   "BINARY(32)",
+   false
+  ],
+  "posting_job_role.posting_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "posting_job_role.role_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "posting_region.posting_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "posting_region.region_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "posting_condition.id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "posting_condition.posting_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "posting_condition.importance": [
+   "ENUM",
+   false
+  ],
+  "posting_condition.kind": [
+   "ENUM",
+   false
+  ],
+  "posting_condition.skill_id": [
+   "BIGINT UNSIGNED",
+   true
+  ],
+  "posting_condition.min_proficiency": [
+   "TINYINT UNSIGNED",
+   true
+  ],
+  "posting_condition.qualification_id": [
+   "BIGINT UNSIGNED",
+   true
+  ],
+  "posting_condition.min_score": [
+   "DECIMAL(10,2)",
+   true
+  ],
+  "posting_condition.required_grade": [
+   "VARCHAR(50)",
+   true
+  ],
+  "posting_condition.description": [
+   "TEXT",
+   false
+  ],
+  "posting_condition.legacy_min_level": [
+   "TINYINT UNSIGNED",
+   true
+  ],
+  "posting_condition.level_pending": [
+   "BOOLEAN",
+   false
+  ],
+  "posting_condition.alternatives": [
+   "JSON",
+   true
+  ],
+  "posting_condition.meaning_hash": [
+   "BINARY(32)",
+   false
+  ],
+  "posting_question.posting_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "posting_question.question_no": [
+   "INT UNSIGNED",
+   false
+  ],
+  "posting_question.question_text": [
+   "TEXT",
+   false
+  ],
+  "posting_question.max_chars": [
+   "INT UNSIGNED",
+   true
+  ],
+  "saved_posting.user_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "saved_posting.posting_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "saved_posting.saved_at": [
+   "DATETIME(6)",
+   false
+  ],
+  "recommendation_run.id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "recommendation_run.user_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "recommendation_run.analysis_id": [
+   "BIGINT UNSIGNED",
+   true
+  ],
+  "recommendation_run.method": [
+   "ENUM",
+   false
+  ],
+  "recommendation_run.policy_version": [
+   "VARCHAR(100)",
+   false
+  ],
+  "recommendation_run.invalidated_at": [
+   "DATETIME(6)",
+   true
+  ],
+  "recommendation_run.model_version": [
+   "VARCHAR(100)",
+   true
+  ],
+  "recommendation_run.state": [
+   "ENUM",
+   false
+  ],
+  "recommendation_run.started_at": [
+   "DATETIME(6)",
+   false
+  ],
+  "recommendation_run.finished_at": [
+   "DATETIME(6)",
+   true
+  ],
+  "recommendation_run.profile_version": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "recommendation_run.input_hash": [
+   "BINARY(32)",
+   false
+  ],
+  "recommendation_run.candidate_scope": [
+   "JSON",
+   false
+  ],
+  "recommendation_run.previous_success_id": [
+   "BIGINT UNSIGNED",
+   true
+  ],
+  "recommendation_run.summary_json": [
+   "JSON",
+   true
+  ],
+  "recommendation_run.next_boundary_at": [
+   "DATETIME(6)",
+   true
+  ],
+  "recommendation_run.prompt_version": [
+   "VARCHAR(100)",
+   false
+  ],
+  "recommendation_run.failure_code": [
+   "VARCHAR(60)",
+   true
+  ],
+  "recommendation_run.usage_stats": [
+   "JSON",
+   true
+  ],
+  "posting_match.run_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "posting_match.posting_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "posting_match.posting_revision": [
+   "INT UNSIGNED",
+   false
+  ],
+  "posting_match.structured_score": [
+   "DECIMAL(5,2)",
+   false
+  ],
+  "posting_match.culture_score": [
+   "DECIMAL(5,2)",
+   true
+  ],
+  "posting_match.final_score": [
+   "DECIMAL(5,2)",
+   false
+  ],
+  "posting_match.score_detail": [
+   "JSON",
+   false
+  ],
+  "posting_match.ai_reason": [
+   "TEXT",
+   true
+  ],
+  "posting_match.published_rank": [
+   "TINYINT UNSIGNED",
+   true
+  ],
+  "posting_match.job_ai_state": [
+   "ENUM",
+   false
+  ],
+  "posting_match.culture_state": [
+   "ENUM",
+   false
+  ],
+  "posting_match.culture_version": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "posting_match.comparison_hash": [
+   "BINARY(32)",
+   false
+  ],
+  "condition_result.run_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "condition_result.posting_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "condition_result.condition_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "condition_result.verdict": [
+   "ENUM",
+   false
+  ],
+  "condition_result.reason": [
+   "TEXT",
+   true
+  ],
+  "kakao_setting.user_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "kakao_setting.recipient_ref": [
+   "VARCHAR(255)",
+   true
+  ],
+  "kakao_setting.consented_at": [
+   "DATETIME(6)",
+   true
+  ],
+  "kakao_setting.revoked_at": [
+   "DATETIME(6)",
+   true
+  ],
+  "kakao_setting.notify_recommendation": [
+   "BOOLEAN",
+   false
+  ],
+  "kakao_setting.notify_deadline": [
+   "BOOLEAN",
+   false
+  ],
+  "kakao_setting.consent_version": [
+   "INT UNSIGNED",
+   false
+  ],
+  "kakao_setting.updated_at": [
+   "DATETIME(6)",
+   false
+  ],
+  "kakao_setting.channel": [
+   "ENUM",
+   false
+  ],
+  "kakao_setting.verified_at": [
+   "DATETIME(6)",
+   true
+  ],
+  "kakao_setting.recommendation_consent_at": [
+   "DATETIME(6)",
+   true
+  ],
+  "kakao_setting.deadline_consent_at": [
+   "DATETIME(6)",
+   true
+  ],
+  "kakao_delivery.id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "kakao_delivery.user_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "kakao_delivery.posting_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "kakao_delivery.event_type": [
+   "ENUM",
+   false
+  ],
+  "kakao_delivery.event_key": [
+   "VARCHAR(120)",
+   false
+  ],
+  "kakao_delivery.consent_version": [
+   "INT UNSIGNED",
+   false
+  ],
+  "kakao_delivery.scheduled_at": [
+   "DATETIME(6)",
+   false
+  ],
+  "kakao_delivery.state": [
+   "ENUM",
+   false
+  ],
+  "kakao_delivery.attempt_count": [
+   "INT UNSIGNED",
+   false
+  ],
+  "kakao_delivery.sent_at": [
+   "DATETIME(6)",
+   true
+  ],
+  "kakao_delivery.provider_message_id": [
+   "VARCHAR(160)",
+   true
+  ],
+  "kakao_delivery.error_message": [
+   "VARCHAR(500)",
+   true
+  ],
+  "kakao_delivery.channel": [
+   "ENUM",
+   false
+  ],
+  "kakao_delivery.claimed_at": [
+   "DATETIME(6)",
+   true
+  ],
+  "kakao_delivery.provider_request_key": [
+   "BINARY(32)",
+   false
+  ],
+  "kakao_delivery.posting_revision": [
+   "INT UNSIGNED",
+   false
+  ],
+  "profile_review.id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "profile_review.user_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "profile_review.analysis_id": [
+   "BIGINT UNSIGNED",
+   true
+  ],
+  "profile_review.state": [
+   "ENUM",
+   false
+  ],
+  "profile_review.active_slot": [
+   "TINYINT",
+   true
+  ],
+  "profile_review.base_version": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "profile_review.edit_version": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "profile_review.source_epoch": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "profile_review.changes_json": [
+   "JSON",
+   true
+  ],
+  "profile_review.pending_items": [
+   "JSON",
+   true
+  ],
+  "profile_review.apply_key": [
+   "BINARY(32)",
+   true
+  ],
+  "profile_review.apply_digest": [
+   "BINARY(32)",
+   true
+  ],
+  "profile_review.result_version": [
+   "BIGINT UNSIGNED",
+   true
+  ],
+  "profile_review.updated_at": [
+   "DATETIME(6)",
+   false
+  ],
+  "chat_session.id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "chat_session.user_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "chat_session.review_id": [
+   "BIGINT UNSIGNED",
+   true
+  ],
+  "chat_session.entry_point": [
+   "ENUM",
+   false
+  ],
+  "chat_session.state": [
+   "ENUM",
+   false
+  ],
+  "chat_session.turn_version": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "chat_session.context_versions": [
+   "JSON",
+   false
+  ],
+  "chat_session.turns_json": [
+   "JSON",
+   true
+  ],
+  "chat_session.last_activity_at": [
+   "DATETIME(6)",
+   false
+  ],
+  "chat_session.finish_key": [
+   "BINARY(32)",
+   true
+  ],
+  "chat_session.finish_digest": [
+   "BINARY(32)",
+   true
+  ],
+  "chat_session.receipt": [
+   "JSON",
+   true
+  ],
+  "chat_session.undo_delta": [
+   "JSON",
+   true
+  ],
+  "chat_session.finished_at": [
+   "DATETIME(6)",
+   true
+  ],
+  "fact_evidence.id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "fact_evidence.user_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "fact_evidence.target_kind": [
+   "ENUM",
+   false
+  ],
+  "fact_evidence.target_key": [
+   "VARCHAR(128)",
+   false
+  ],
+  "fact_evidence.field_name": [
+   "VARCHAR(80)",
+   false
+  ],
+  "fact_evidence.group_key": [
+   "BINARY(16)",
+   false
+  ],
+  "fact_evidence.source_kind": [
+   "ENUM",
+   false
+  ],
+  "fact_evidence.source_key": [
+   "BINARY(32)",
+   false
+  ],
+  "fact_evidence.material_id": [
+   "BIGINT UNSIGNED",
+   true
+  ],
+  "fact_evidence.session_id": [
+   "BIGINT UNSIGNED",
+   true
+  ],
+  "fact_evidence.project_id": [
+   "BIGINT UNSIGNED",
+   true
+  ],
+  "fact_evidence.locator": [
+   "VARCHAR(320)",
+   true
+  ],
+  "fact_evidence.excerpt": [
+   "TEXT",
+   true
+  ],
+  "fact_evidence.basis_json": [
+   "JSON",
+   true
+  ],
+  "fact_evidence.confirmed_at": [
+   "DATETIME(6)",
+   true
+  ],
+  "cleanup_task.id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "cleanup_task.kind": [
+   "ENUM",
+   false
+  ],
+  "cleanup_task.operation_key": [
+   "BINARY(32)",
+   false
+  ],
+  "cleanup_task.protected_ref": [
+   "VARBINARY(2048)",
+   true
+  ],
+  "cleanup_task.state": [
+   "ENUM",
+   false
+  ],
+  "cleanup_task.attempt_count": [
+   "INT UNSIGNED",
+   false
+  ],
+  "cleanup_task.next_attempt_at": [
+   "DATETIME(6)",
+   true
+  ],
+  "cleanup_task.claimed_at": [
+   "DATETIME(6)",
+   true
+  ],
+  "cleanup_task.completed_at": [
+   "DATETIME(6)",
+   true
+  ],
+  "cleanup_task.error_code": [
+   "VARCHAR(60)",
+   true
+  ],
+  "company_culture_source.id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "company_culture_source.company_id": [
+   "BIGINT UNSIGNED",
+   false
+  ],
+  "company_culture_source.source_key": [
+   "BINARY(32)",
+   false
+  ],
+  "company_culture_source.scope_kind": [
+   "ENUM",
+   false
+  ],
+  "company_culture_source.scope_label": [
+   "VARCHAR(160)",
+   false
+  ],
+  "company_culture_source.revision": [
+   "INT UNSIGNED",
+   false
+  ],
+  "company_culture_source.source_url": [
+   "VARCHAR(2048)",
+   true
+  ],
+  "company_culture_source.source_title": [
+   "VARCHAR(300)",
+   false
+  ],
+  "company_culture_source.content_hash": [
+   "BINARY(32)",
+   false
+  ],
+  "company_culture_source.permitted_excerpt": [
+   "TEXT",
+   true
+  ],
+  "company_culture_source.rights_note": [
+   "VARCHAR(255)",
+   false
+  ],
+  "company_culture_source.data_mode": [
+   "ENUM",
+   false
+  ],
+  "company_culture_source.state": [
+   "ENUM",
+   false
+  ],
+  "company_culture_source.verified_at": [
+   "DATETIME(6)",
+   false
+  ]
+ }
+}

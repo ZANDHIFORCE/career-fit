@@ -1,0 +1,27 @@
+{
+ "views": {
+  "ko": "한글",
+  "en": "English",
+  "physical": "물리 모델"
+ },
+ "order": [
+  "ALL",
+  "00",
+  "IDX",
+  "01",
+  "02",
+  "03",
+  "04",
+  "05",
+  "06",
+  "07",
+  "08",
+  "09"
+ ],
+ "featured": [
+  "project_skill",
+  "posting_condition",
+  "condition_result",
+  "fact_evidence"
+ ]
+}

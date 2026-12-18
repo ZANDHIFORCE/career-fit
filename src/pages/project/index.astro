@@ -1,0 +1,49 @@
+---
+import Site from '../../layouts/Site.astro'
+import {ArrowRight, ArrowUpRight, Check, Minus} from '@lucide/astro'
+const base=import.meta.env.BASE_URL
+const milestones=[
+ ['개인 업무 중심의 출발','팀에서 사용한 기술 목록만으로 담당 업무를 알 수 없었습니다. 프로젝트 안에 개인 업무를 나누고, 실제로 사용한 기술을 각 업무에 연결했습니다.'],
+ ['대화형 프로토타입','분석이 놓친 역할을 질문으로 확인하고, 답변을 정정한 뒤 추천의 변화를 비교할 수 있는 가상 체험을 만들었습니다.'],
+ ['화면과 데이터 설계 통합','화면의 상태와 예외를 데이터 관계, 처리 순서, 구현 후 확인할 인수 조건에 연결했습니다.'],
+ ['v4.1 · 비교와 수정','컬처핏의 미확인과 불일치를 구별했습니다. 기술 후보를 전체 검색하고 업무나 프로젝트를 지우기 전에 영향 범위를 확인하도록 다듬었습니다.']
+]
+---
+<Site current={4} title="프로젝트 정보">
+<div class="lim project">
+ <div class="subhead"><div class="eyebrow">프로젝트 정보　/　CareerFit v4.1</div><h1>커리어핏은 어디까지 만들었나요?</h1>
+ <p>2인 팀이 구직자의 개인 업무와 채용 조건을 연결하는 서비스를 설계했습니다. 지금은 가상 데이터로 추천 과정을 체험하고, 판단 기준을 설계서에서 확인할 수 있습니다.</p></div>
+ <div class="summary">
+  <div><h2><Check size={19}/> 지금 확인할 수 있는 것</h2><p>가상 프로필 편집, 추가 질문, 검토본 반영, 추천 비교, 저장 공고, 알림 설정 예시가 브라우저에서 동작합니다.</p><a class="textlink" href={base+'demo/'}>서비스 체험하기 <ArrowRight size={17}/></a></div>
+  <div><h2><Minus size={19}/> 구현 후 검증할 것</h2><p>서버와 데이터베이스, 실제 AI 분석, 외부 공고 수집과 메시지 전송은 구현 전입니다. 인수 조건 68건은 작성했고 아직 실행하지 않았습니다.</p><a class="textlink" href={base+'project/criteria/'}>기능 41개와 인수 조건 보기 <ArrowRight size={17}/></a></div>
+ </div>
+ <section><h2>어떻게 발전했나요?</h2>
+ <ol>{milestones.map(([title,body])=><li><h3>{title}</h3><p>{body}</p></li>)}</ol></section>
+ <section><h2>팀과 기술 구성</h2><div>
+  <h3>두 사람이 맡은 설계</h3><p>한 명은 서비스 화면과 사용자 흐름을 프로토타입으로 만들고, 다른 한 명은 데이터 관계도 초안을 만들고 수정했습니다. 실제 서비스 개발의 담당 범위는 아직 정하지 않았습니다.</p>
+  <h3>이 홈페이지와 체험판</h3><p>Astro와 TypeScript로 설계 페이지를 만들고, 가상 체험은 브라우저의 JavaScript로 구현했습니다. 체험 데이터는 현재 탭에만 보관합니다. 실제 이력서나 개인 정보를 입력하지 마세요.</p>
+  <h3>계획한 서비스 구조</h3><p>Vue 화면과 Spring Boot 애플리케이션, MySQL 8.4를 사용할 계획입니다. 프로필, 공고, 추천, 알림을 담당하는 모듈별로 데이터를 변경할 권한을 나눕니다.</p>
+  <a class="textlink" href={base+'engineering/arc-02/'}>모듈별 데이터 소유권 <ArrowRight size={17}/></a></div>
+ </section>
+ <section id="sample"><h2>예시 숫자가 다른 이유</h2><div>
+ <h3>설계 시안은 8개 기업, 체험판은 처음에 7개 기업</h3>
+ <p>설계 시안은 기술을 우대하는 기업 8곳을 보여 줍니다. 체험판은 희망 최저 연봉이 설정돼 있어 연봉을 공개하지 않은 공고를 기본으로 제외합니다. 마이페이지에서 미공개 연봉을 포함하면 비교 대상이 달라집니다.</p>
+ <p>시안의 공고와 기술 조합은 각 상황을 설명하기 위한 가상 예시입니다. 실제 채용 시장의 통계나 추천 성능을 나타내지 않습니다.</p>
+ <div class="inline"><a class="textlink" href={base+'screens/home/'}>추천 홈 시안</a><a class="textlink" href={base+'demo/#my'}>체험판 희망 조건</a></div>
+ </div></section>
+ <section><h2>첫 구현에서 확인할 것</h2><div>
+  <h3>분석을 거치지 않아도 추천할 수 있을까?</h3>
+  <p>희망 조건만 있는 상태에서 시작합니다. 본인이 직접 맡은 업무와 기술을 추가한 뒤, 필수조건 두 개를 모두 충족하는 공고를 비교합니다. 이어서 판정 하나를 누락시켜 같은 공고가 추천에서 빠지는지 확인할 예정입니다.</p>
+  <div class="inline"><a class="textlink" href={base+'project/criteria/#T24'}>T24 직접 입력</a><a class="textlink" href={base+'project/criteria/#T25'}>T25 판정 누락</a><a class="textlink" href={base+'engineering/#eligibility'}>판정 설계 <ArrowRight size={17}/></a></div>
+ </div></section>
+ <section><h2>검증 범위와 공개 자료</h2><div>
+ <p>정적 페이지의 연결과 반응형 화면, 가상 체험의 상태 변화는 Chrome에서 확인합니다. 실제 동시 저장, 접근 권한, 외부 장애 복구와 추천 품질은 서비스 구현 후 검증할 항목입니다.</p>
+ <a class="textlink" href="https://github.com/ZANDHIFORCE/career-fit" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">홈페이지 공개 저장소 <ArrowUpRight size={16}/></a>
+ </div></section>
+</div>
+</Site>
+<style>
+.project{max-width:1060px;padding:12px 0 52px}.subhead p{max-width:740px;font-size:18px;line-height:1.85}.summary{display:grid;grid-template-columns:1fr 1fr;border-radius:18px;background:var(--bg);padding:30px 0;margin:8px 0 48px}.summary div{padding:0 32px}.summary div+div{border-left:1px solid #d4ddec}.summary h2{font-size:20px;display:flex;align-items:center;gap:8px;color:var(--green)}.summary div+div h2{color:#62489b}
+.summary p,section p{margin:9px 0 15px;line-height:1.85;color:#445771}.textlink{font-size:15px}.inline{gap:18px}section{display:grid;grid-template-columns:31% 1fr;gap:6%;padding:46px 0;border-top:1px solid var(--line)}section h2{font-size:25px}section h3{font-size:19px}section p+h3{margin-top:26px}section div>p:first-child{margin-top:0}ol{margin:0;padding:0;list-style:none}li{padding:0 0 28px 28px;border-left:1px solid #ccdaf9;position:relative}li:last-child{border:0;padding-bottom:0}li:before{content:'';position:absolute;top:7px;left:-5px;width:10px;height:10px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 5px var(--pale)}li p{margin-bottom:0}
+@media(max-width:760px){.summary,section{grid-template-columns:1fr;gap:24px}.summary{padding:22px;margin:0 0 30px}.summary div{padding:0}.summary div+div{border:0;border-top:1px solid var(--line);padding-top:22px}.subhead p{font-size:16px}section{padding:32px 0}ol{margin-left:6px}}
+</style>

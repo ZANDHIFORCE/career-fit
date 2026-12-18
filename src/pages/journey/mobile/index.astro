@@ -1,0 +1,106 @@
+---
+import Site from '../../../layouts/Site.astro'
+import {ArrowRight, Monitor, Bookmark, Check, Sparkles} from '@lucide/astro'
+import guide from '../../../data/guide.json'
+const base=import.meta.env.BASE_URL
+const examples=guide.mobile
+const captions=['추천 기준','레이어노트 · 2개 중 2개 충족','자료를 선택하세요','모아마켓 · 개인 역할','검토 중 · 아직 적용하지 않았어요','다시 검토할 값을 골라 주세요','모아마켓 · 검토본','레이어노트 · D-6','로그인 완료 · 공고 상태 확인','카카오톡 · 대상 확인 완료']
+---
+<Site current={5} title="모바일 화면 시안">
+<div class="lim mobile">
+ <div class="subhead"><div class="eyebrow">사용자 동선　/　모바일 10개</div><h1>작은 화면에서의 선택</h1>
+  <p>예시 화면의 파란 버튼으로 다음 장면을 열어 보세요. 실제 정보는 저장하지 않습니다.</p></div>
+ <p hidden id="missing" role="status">해당 모바일 시안을 찾을 수 없어 첫 화면을 표시합니다.</p>
+ <div class="layout">
+ <div class="options"><label for="choose">모바일 화면 선택</label>
+ <select id="choose">{examples.map(m=><option value={m.id}>{m.id} · {m.title}</option>)}</select>
+ <div class="list">{examples.map(m=><a href={'#'+m.id} data-id={m.id}><small>{m.id}</small>{m.title}</a>)}</div>
+ </div>
+ <div class="stage">
+ {examples.map(({id,key,title,to,action},i)=><article data-phone={id} hidden={i!==0}>
+  <div class="top"><img src={base+'brand.svg'} alt="" width="21" height="21"/>커리어핏<small>채용 공고　AI 분석　MY</small></div>
+  <div class="screen"><h2>{title}</h2><p>{captions[i]}</p>
+  {key==='home'&&<><div class="hint"><Sparkles size={15}/> AI 코치　8개 기업이 우대하는 기술을 발견했어요.</div>
+   <div class="item"><small>레이어노트　·　D-6</small><Bookmark size={17}/><h3>협업 SaaS 백엔드 엔지니어</h3>성남시 · 신입 · 4,200~5,000만 원<p>문서별 접근 권한을 구현한 경험이 있어요.</p>
+   <div class="signals">{['필수','우대','컬처핏'].map((t,n)=><div>{t}<b>{n===2?'일부':'100%'}</b></div>)}</div></div>
+   <div class="item">플로우페이 · 결제 플랫폼 개발자<em>D-3</em></div></>}
+  {key==='proof'&&<><div class="item">Java를 사용한 개발<em>충족</em><p>모아마켓에서 주문 API의 예외를 처리했어요.</p></div>
+   <div class="item">Spring Boot 활용<em>충족</em><p>주문 권한 검사를 서비스에 적용했어요.</p></div><div class="hint">직접 확인한 본인 업무 2건에서 찾았어요.</div></>}
+  {key==='analysis'&&<>{['이력서.pdf','모아마켓 · 공개 저장소','기타 자료 추가'].map((t,i)=><div class="item">{t}<em>{i<2?'✓ 선택':'＋'}</em></div>)}<div class="hint">두 자료의 본인 업무와 기술을 함께 찾아요.</div><p><Check size={15}/> 선택한 자료를 분석하는 데 동의했어요.</p></>}
+  {key==='chat'&&<><div class="hint">주문 조회를 개선하는 과정에서 어떤 일을 맡았나요?</div><div class="mine">저는 응답 시간을 측정했어요.</div><div class="hint">전후에 사용한 측정 조건을 알려 주세요.</div><p>답변 수정　 잘 모르겠어요　 건너뛰기</p><div class="item">자유롭게 답해 주세요</div></>}
+  {key==='review'&&<><div class="item">✓ 상품 조회 성능 측정<em>수정</em></div><div class="hint">AI 제안 · 측정 조건 기록</div><div class="warn">팀 성과 75% 감소 · 보류</div><p>저장 전 예상 2건 · 실제 추천과 달라질 수 있어요.</p></>}
+  {key==='conflict'&&<><div class="item"><b>최신값</b><br/>서버 응답 시간 측정</div><div class="hint"><b>내 입력</b><br/>부하 테스트로 응답 시간 측정</div><div class="warn">측정 조건이 없는 팀 성과는 보류합니다.</div><p>변경 내용은 아직 저장되지 않았어요.</p></>}
+  {key==='duty'&&<><div class="inline"><b>주문 API 개발</b><a class="textlink" href={base+'screens/erase/'}>삭제 확인</a></div>
+   <p>나의 역할 · 접근 권한 검사 구현</p>
+   <div class="item">Java　 Spring Boot　 MySQL　 REST API<details><summary>2개 더보기</summary>Redis　 JPA</details></div>
+   <input type="search" id="skill" placeholder="기술 검색" aria-label="기술 후보 검색" autocomplete="off"/>
+   <div id="matches" tabindex="0" aria-label="기술 후보 목록" role="region"></div><button aria-controls="matches" aria-expanded="false" class="textlink" id="unfold"></button>
+   <p>활용 근거 · 권한에 따라 요청을 검증했어요.</p></>}
+  {key==='anonymous'&&<><h3>협업 SaaS 백엔드 엔지니어</h3><p>경기 성남시 · 신입 · 4,200~5,000만 원</p><div class="item">공유 문서 저장과 권한 API 개발</div><div class="item">필수 기술　Java, Spring Boot</div><div class="item">기업 정보 · 공시 출처</div><div class="hint">로그인하면 공고를 저장할 수 있어요.</div></>}
+  {key==='intent'&&<><div class="item">레이어노트<em>모집 중</em><h3>협업 SaaS 백엔드 엔지니어</h3><p>아직 저장하지 않았어요.</p></div><div class="item">마감 알림<em>꺼짐</em></div><div class="hint">알림은 계정 설정에서 따로 동의해 주세요.</div></>}
+  {key==='consent'&&<><div class="item">오늘의 추천 · 오전 9시<em>켜짐 ●</em></div><div class="item">저장 공고 마감<em>꺼짐 ○</em></div><div class="item">발송 예시 보기</div><p>모두 끄면 동의를 철회합니다.</p><div class="hint">대상을 변경할 때는 다시 확인해야 해요.</div></>}
+  </div>
+  <a class="btn small" data-next href={'#'+examples.find(m=>m.key===to)!.id}>{action}<ArrowRight size={16}/></a>
+ </article>)}
+ </div>
+ <div class="context" aria-live="polite">
+ {examples.map((m,i)=><div data-context={m.id} hidden={i!==0}>
+  <div class="eyebrow">{m.id}　/　모바일 설계</div><h2 tabindex="-1">{m.title}</h2><p>{m.note}</p>
+  <a class="textlink" href={base+'screens/'+m.key+'/'}><Monitor size={17}/>PC 화면과 기준 보기</a>
+  <a class="textlink" href={base+'journey/?flow='+guide.flows.find(f=>f.keys.includes(m.key))!.id+'&step='+(guide.flows.find(f=>f.keys.includes(m.key))!.keys.indexOf(m.key)+1)}>동선에서 보기 <ArrowRight size={16}/></a>
+ </div>)}
+ </div>
+ </div>
+</div>
+<script>
+ const choose=document.querySelector<HTMLSelectElement>('#choose')!
+ const search=document.querySelector<HTMLInputElement>('#skill')!
+ const matches=document.getElementById('matches')!,more=document.getElementById('unfold')!
+ const options=['Docker','Kafka','Git','React','AWS','Python','Go','Vue','Node.js','Kotlin','C++','TypeScript']
+ function show(){
+  const list=options.filter(s=>s.toLowerCase().includes(search.value.trim().toLowerCase()))
+  matches.replaceChildren(...list.map(k=>{const b=document.createElement('span');b.textContent=k;return b}))
+  if(!list.length)matches.textContent='검색 결과가 없어요.'
+  matches.scrollTop=0
+  const expanded=matches.classList.contains('open')
+  more.hidden=!expanded&&matches.scrollHeight<=matches.clientHeight+1
+  more.textContent=expanded?'접기 ↑':'기술 '+list.length+'개 모두 보기 ↓'
+  more.setAttribute('aria-expanded',String(expanded))
+ }
+ search.oninput=()=>{matches.classList.remove('open');show()}
+ more.onclick=()=>{matches.classList.toggle('open');show()}
+ function render(){
+  choose.value=location.hash.slice(1)
+  document.getElementById('missing')!.hidden=!location.hash||!!choose.value
+  if(!choose.value)choose.selectedIndex=0
+  document.querySelectorAll<HTMLElement>('[data-phone],[data-context]').forEach(a=>a.hidden=(a.dataset.phone||a.dataset.context)!==choose.value)
+  document.querySelectorAll<HTMLAnchorElement>('.list a').forEach(a=>{
+   if(a.dataset.id===choose.value)a.setAttribute('aria-current','page')
+   else a.removeAttribute('aria-current')
+  })
+  document.title=choose.selectedOptions[0].textContent+' · CareerFit'
+  show()
+ }
+ choose.onchange=()=>{location.hash=choose.value}
+ window.addEventListener('hashchange',()=>{
+  render()
+  if(innerWidth<961)document.querySelector('.stage')!.scrollIntoView({block:'start'})
+  const title=document.querySelector<HTMLElement>('article:not([hidden]) h2')!
+  title.tabIndex=-1;title.focus({preventScroll:true})
+ })
+ window.addEventListener('resize',show);window.addEventListener('pageshow',render);render()
+</script>
+</Site>
+<style>
+[hidden]{display:none!important}.mobile{padding-bottom:64px}.layout{display:grid;grid-template-columns:225px minmax(0,1fr) minmax(210px,26%);gap:32px;align-items:start}
+.list{display:grid;border-top:1px solid var(--line);padding-top:10px}.list a{display:flex;gap:14px;align-items:center;font-size:15px;padding:11px 12px;border-radius:8px;font-weight:600}.list small{color:var(--soft)}.list a[aria-current]{background:var(--pale);color:var(--blue)}.options :is(label,select){display:none}
+.stage{background:var(--bg);border-radius:18px;padding:26px 10px;border:1px solid var(--line)}article{max-width:360px;min-height:546px;margin:auto;border:1px solid #d7dfec;border-radius:23px;background:white;box-shadow:0 7px 24px #1633700d;display:flex;flex-direction:column;font-size:14px}
+.top{display:flex;align-items:center;gap:6px;font-size:17px;font-weight:800;padding:16px;border-bottom:1px solid var(--line)}.top small{margin-left:auto;font-size:12px;font-weight:500}
+.screen{padding:21px 18px 8px}.screen h2{font-size:22px}.screen p{margin:6px 0 15px;font-size:13px}.screen h3{font-size:17px;margin:6px 0}.screen .inline{justify-content:space-between}
+.item,.hint,.mine,.warn{border-radius:11px;padding:13px;margin:12px 0}.hint{color:#2346b4;background:var(--pale)}.item{border:1px solid var(--line)}.item p{margin:6px 0 0}.item svg,em{float:right}em{color:var(--green);font-style:normal;font-weight:700}.warn{color:#814815;background:#fff4dd}.mine{background:var(--blue);color:white;width:fit-content;margin-left:auto}
+.signals{display:flex;justify-content:space-around;margin-top:16px;text-align:center;font-size:12px}.signals b{display:grid;place-items:center;width:46px;height:46px;border:3px solid #098569;border-radius:50%;color:var(--green);margin-top:4px}.signals div:last-child b{background:#d8f5e9;border-color:#d8f5e9}
+article .btn{margin:auto 16px 16px}.context{padding-top:26px}.context h2{font-size:24px}.context p{margin:12px 0 24px}.context a{display:flex;margin:10px 0;font-size:15px}
+select,input{width:100%;background:white;border:1px solid #b5c3d9;padding:9px;border-radius:8px}summary{color:var(--blue);cursor:pointer}#matches{display:flex;flex-wrap:wrap;gap:6px;max-height:64px;overflow:auto;margin:10px 0}#matches.open{max-height:none}#matches :global(span){font-size:13px;background:#eef2fa;border-radius:6px;padding:3px 8px;height:28px}
+@media(max-width:960px){.layout{grid-template-columns:minmax(0,1.4fr) 1fr;gap:16px}.options{grid-column:1/-1}.options :is(label,select){display:block}.options label{font-size:14px;font-weight:600;margin-bottom:6px}.list{display:none}}
+@media(max-width:670px){.layout{grid-template-columns:100%}.stage{padding:12px 6px}.context{padding-top:4px}.screen{padding:16px 12px 6px}article{min-height:470px}.top{padding:13px}.top small{font-size:11px}}
+</style>

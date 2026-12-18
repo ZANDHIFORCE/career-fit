@@ -1,12 +1,16 @@
 ---
 import Site from '../../layouts/Site.astro'
 import Viewer from '../../components/Viewer.astro'
+import guide from '../../data/guide.json'
+import {catalog} from '../../data/catalog'
 import screens from '../../data/screens.json'
 import {ArrowRight,ArrowUpRight,ChevronLeft,ChevronRight,LayoutGrid,FileText} from '@lucide/astro'
 export function getStaticPaths(){return screens.map((s,index)=>({params:{key:s.key},props:{s,index}}))}
 const {s,index}=Astro.props,base=import.meta.env.BASE_URL
 const root=base+'screens/',prev=screens[index-1],next=screens[index+1]
-const related=[...new Set(s.notes.map(n=>n.target))].map(k=>screens.find(a=>a.key===k)).filter(a=>!!a)
+const {page,notes,features,links,articlesForPage}=catalog(s)
+const mobile=guide.mobile.find(m=>m.key===s.key)
+const flows=guide.flows.filter(f=>f.keys.includes(s.key))
 ---
 <Site title={s.page+' · '+s.name} current={1}>
 <div class="lim">
@@ -17,17 +21,28 @@ const related=[...new Set(s.notes.map(n=>n.target))].map(k=>screens.find(a=>a.ke
  <select aria-label="쪽 이동">{screens.map(a=><option value={root+a.key+'/'} selected={a.key===s.key}>{a.page}　{a.name} · {a.state}</option>)}</select>
  {next?<a href={root+next.key+'/'} rel="next" aria-label={'다음 쪽 · '+next.name}><ChevronRight size={19}/></a>:<span><ChevronRight size={19}/></span>}
  </div>
- <a href={root+'screens.pdf#page='+(index+1)} target="_blank" rel="noopener"><FileText size={16}/>PDF 보기</a>
+ <a href={root+'screens.pdf#page='+page.pdf} target="_blank" rel="noopener"><FileText size={16}/>PDF 보기</a>
 </div>
 <div class="subhead"><div class="eyebrow">{s.group}　/　{s.page} · 전체 {screens.length}쪽</div><h1>{s.name}</h1><p>{s.goal}</p></div>
 <div class="work">
  <Viewer label={s.page+' · '+s.state}><div class="shot"><img src={root+s.key+'.webp'} alt={s.name+' 가상 서비스 화면'} width={s.width} height={s.height} draggable="false"/>
- {s.notes.map((n,i)=><button class="pin" style={`left:${n.x}%;top:${n.y}%`} aria-label={`${i+1} · ${n.title}`}>{i+1}</button>)}</div></Viewer>
+ {notes.map(n=><button class="pin" data-id={n.id} data-pin={n.number} style={`left:${n.x}%;top:${n.y}%`} aria-label={`${n.number} · ${n.title}`}>{n.number}</button>)}</div></Viewer>
  <aside class="panel"><h2>동작과 기준 <small>{s.notes.length}</small></h2>
- {s.notes.map((n,i)=><div class="note"><button aria-expanded="false" aria-controls={'body-'+i}><span>{i+1}</span>{n.title}</button><p id={'body-'+i} hidden>{n.body}</p></div>)}
+ <p hidden id="pin-error" role="status" class="caption">이 핀은 찾을 수 없습니다. 아래 설명을 선택해 주세요.</p>
+ {notes.map(n=><div class="note"><button aria-expanded="false" aria-controls={'body-'+n.number}><span>{n.number}</span>{n.title}</button><p id={'body-'+n.number} hidden>{n.body}
+ {n.destination&&<a class="textlink" data-destination={n.target} href={root+n.destination.key+'/'}>{n.destination.page} · {n.destination.name} <ArrowRight size={16}/></a>}</p></div>)}
  {s.key==='home'&&<p class="caption">설계 시안은 8개 기업을 보여줍니다. 체험판은 연봉 미공개 공고를 기본 제외해 처음에는 7개 기업이 표시됩니다.</p>}<div class="see">
- {related.map(a=><a class="textlink" href={root+a.key+'/'}>{a.page}　{a.name} <ArrowRight size={16}/></a>)}
- {['proof','conflict'].includes(s.key)&&<a class="textlink" href={base+'engineering/'+(s.key==='conflict'?'#conflict':'#eligibility')}>관련 기술 설계 <ArrowRight size={16}/></a>}
+ {articlesForPage.map(a=><a class="textlink" href={a.href}>{a.title} <ArrowRight size={16}/></a>)}
+ {mobile&&<a class="textlink" href={base+'journey/mobile/#'+mobile.id}>모바일 시안 {mobile.id} <ArrowRight size={16}/></a>}
+ {flows.map(f=><a class="textlink" href={base+'journey/?flow='+f.id+'&step='+(f.keys.indexOf(s.key)+1)}>동선 · {f.title} <ArrowRight size={16}/></a>)}
+ <details><summary>관련 기능과 설계</summary>
+ <div class="refs">
+ {features.map(([id])=><a class="textlink" href={root+'?q='+id}>{id}</a>)}
+ {features.map(([id])=><a class="textlink" href={base+'project/criteria/#'+id}>{id} 기준</a>)}
+ {page.states.length>0&&<a class="textlink" href={root+'map/#'+page.states[0]}>화면 상태</a>}
+ {links.map(link=><a class="textlink" href={link.href}>{link.title}</a>)}
+ </div></details>
+ <a class="textlink" href={base+'project/#sample'}>시안과 체험판의 차이 <ArrowRight size={16}/></a>
  <a class="textlink" href={base+'demo/'}>가상 서비스 체험 <ArrowUpRight size={16}/></a>
  </div></aside>
 </div></div>
@@ -37,13 +52,14 @@ const related=[...new Set(s.notes.map(n=>n.target))].map(k=>screens.find(a=>a.ke
  window.addEventListener('pageshow',()=>{picker.value=location.pathname})
  const pins=[...document.querySelectorAll<HTMLButtonElement>('.pin')],notes=[...document.querySelectorAll<HTMLButtonElement>('.note button')]
  function active(){
- const n=Number(/^#pin-(\d+)$/.exec(location.hash)?.[1])-1
- const i=pins[n]?n:0
+ const hash=location.hash
+ const i=hash.startsWith('#pin-')?pins.findIndex(p=>hash==='#pin-'+p.dataset.pin||hash==='#pin-'+p.dataset.id):0
+ document.getElementById('pin-error')!.hidden=i!==-1
  notes.forEach((a,j)=>{a.setAttribute('aria-expanded',String(j===i));(a.nextElementSibling as HTMLElement).hidden=j!==i;pins[j].setAttribute('aria-pressed',String(j===i))})
  return i
  }
  function show(i:number,fromPin:boolean){
- const h='#pin-'+(i+1);if(location.hash!==h)history.pushState(null,'',h)
+ const h='#pin-'+pins[i].dataset.pin;if(location.hash!==h)history.pushState(null,'',h)
  active()
  if(fromPin){if(document.querySelector('.enlarged'))document.querySelector<HTMLButtonElement>('.full')!.click();notes[i].focus({preventScroll:true});notes[i].parentElement!.scrollIntoView({block:'nearest'})}
  else pins[i].scrollIntoView({block:'nearest',inline:'center'})
@@ -53,6 +69,11 @@ const related=[...new Set(s.notes.map(n=>n.target))].map(k=>screens.find(a=>a.ke
 </script>
 </Site>
 <style>
+.note p a{display:flex;margin-top:9px}
+summary{cursor:pointer;font-weight:600}
+.refs{display:flex;flex-wrap:wrap;gap:6px 14px;padding-top:10px;overflow-wrap:anywhere}
+.refs a{min-width:0}
+
 .pager,.turn,.pager a,.turn span{display:flex;align-items:center;gap:7px}
 .pager{display:grid;grid-template-columns:1fr minmax(0,436px) 1fr;margin-top:24px;font-size:14px;font-weight:600}
 .pager>a:last-child{justify-self:end}.turn a,.turn span,.turn select{border:1px solid var(--line);border-radius:8px;height:40px;justify-content:center}

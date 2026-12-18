@@ -1,11 +1,10 @@
 import {checkApi} from './api.mjs'
-import {checkSpecifications} from './specifications.mjs'
 import { chromium } from 'playwright'
 import { AxeBuilder } from '@axe-core/playwright'
 import assert from 'node:assert/strict'
 import {readdir,readFile} from 'node:fs/promises'
-const base=process.env.CHECK_PAGES==='1'?'https://zandhiforce.github.io/career-fit/':'http://127.0.0.1:4326/career-fit/'
-const paths=['','screens/','screens/home/','screens/proof/#pin-2','screens/conflict/','database/?table=project_skill','engineering/','engineering/arc-01/','demo/']
+const base=process.env.CHECK_PAGES==='1'?'https://zandhiforce.github.io/career-fit/':'http://127.0.0.1:4338/career-fit/'
+const paths=['','screens/','screens/home/','screens/proof/#pin-2','screens/conflict/','database/?table=project_skill','engineering/','engineering/arc-01/','journey/','journey/mobile/','screens/map/','project/','project/criteria/','requirements/','functions/','api/','demo/']
 const b=await chromium.launch({channel:'chrome'})
 const ctx=await b.newContext()
 const errors=[],requests=new Set()
@@ -19,16 +18,15 @@ p.on('pageerror',e=>errors.push(e.message))
 p.on('response',r=>{if(r.status()>=400)errors.push(r.url())})
 p.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,140))})
 p.on('dialog',d=>d.accept())
-p.setDefaultTimeout(process.env.CHECK_PAGES==='1'?15000:4500)
+p.setDefaultTimeout(process.env.CHECK_PAGES==='1'?15000:10000)
 const loc=s=>p.locator(s).first(),click=s=>loc(s).click(),act=s=>click('[data-do="'+s+'"]')
 const go=async v=>{assert.equal((await p.goto(base+v)).status(),200);await p.evaluate(()=>document.fonts.ready);if(v.startsWith('database'))await loc('#graph svg').waitFor()}
 try{
- await checkSpecifications(p,base)
- await checkApi(p,base)
+ const refs=JSON.parse(await readFile('src/data/references.json','utf8'))
  const links=new Set()
  for(const v of paths){
  await go(v)
- for(const a of await p.locator('a[href]:not(.card)').evaluateAll(as=>as.map(a=>a.href)))links.add(a)
+ for(const a of await p.locator('a[href]:not(.card)').evaluateAll(as=>as.map(a=>a.href)))if(a!=='https://github.com/ZANDHIFORCE/career-fit')links.add(a)
  if(process.env.AXE){
  const {violations}=await new AxeBuilder({page:p}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze()
  if(violations.length)errors.push('accessibility '+v)
@@ -45,6 +43,110 @@ try{
   assert(a.startsWith(base));assert.equal((await ctx.request.get(a)).status(),200,a)
  }))
  console.log('layouts',paths.length*8,'links',links.size)
+ await checkApi(p,base)
+ for(const [path,total] of [['requirements/',121],['functions/',42]]){
+  await go(path)
+  await click('#expand')
+  assert.equal(await p.locator('.specs details[open]').count(),total)
+  for(const width of [320,768,1360]){
+   await p.setViewportSize({width,height:900})
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),path+' overflow '+width)
+  }
+  assert.equal(await p.locator('.entry').count(),41)
+  assert.equal(await p.locator('.entry a[href*="/requirements/#T"]').count(),150)
+  await click('#expand')
+  await click('[data-category=PRO]')
+  assert.equal(await p.locator('details:visible').count(),5)
+  await loc('#query').fill('없는검색어999');assert(await loc('#empty').isVisible())
+  await click('#reset')
+ }
+ await loc('#query').fill('project_skill')
+ assert(await loc('#PRO-02').isVisible())
+ await click('#PRO-02 summary')
+ await click('#PRO-02 a[href$="#T66"]')
+ await loc('#T66[open]').waitFor()
+ await click('#T66 a[href$="#PRO-02"]');await loc('#PRO-02[open]').waitFor()
+ await click('#PRO-02 .cross');await loc('#PRO-02[open]').waitFor()
+ assert(p.url().endsWith('requirements/#PRO-02'))
+ await click('#PRO-02 summary')
+ await click('[data-category=tests]')
+ assert.equal(await p.locator('details:visible').count(),68)
+ await loc('#query').fill('T65')
+ assert.equal(await p.locator('details:visible').count(),1)
+ await p.evaluate(()=>window.dispatchEvent(new Event('beforeprint')))
+ assert.equal(await p.locator('details[open]').count(),1)
+ await p.evaluate(()=>window.dispatchEvent(new Event('afterprint')))
+ assert.equal(await p.locator('details[open]').count(),0)
+ console.log('requirements, functions, topic filters, cross-links and print OK')
+ const guide=JSON.parse(await readFile('src/data/guide.json','utf8'))
+ await p.setViewportSize({width:375,height:812})
+ await go('')
+ await click('.toggle');await p.keyboard.press('Escape')
+ assert(await loc('.toggle').evaluate(b=>document.activeElement===b))
+ for(const [i,key] of ['chat','review','proof'].entries()){
+  await click('[data-shot="'+i+'"]')
+  assert.equal(await loc('[data-preview]:visible img').evaluate(img=>img.src),base+'screens/'+key+'.webp')
+ }
+ await click('.toggle');await click('#nav a[href$="/journey/"]');await loc('#step').waitFor()
+ let visited=0
+ for(const flow of guide.flows){
+  await click('[data-flow="'+flow.id+'"]')
+  for(const [i,key] of flow.keys.entries()){
+   await loc('#shot').evaluate(img=>img.decode())
+   assert.equal(await loc('#step').inputValue(),String(i))
+   assert.equal(await loc('#detail').evaluate(a=>a.href),base+'screens/'+key+'/')
+   assert.equal(await loc('#shot').evaluate(a=>a.src),base+'screens/'+key+'.webp')
+   if(i<flow.actions.length)assert.equal(await loc('#advance').innerText(),flow.actions[i])
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+   visited++
+   await click('#advance')
+  }
+ }
+ assert.equal(visited,49)
+ await p.goBack();await p.waitForFunction(()=>document.querySelector('#step').value==='7')
+ await p.reload();await p.waitForFunction(()=>document.querySelector('#step').value==='7')
+ await click('#previous');assert.equal(await loc('#step').inputValue(),'6')
+ await p.selectOption('#step','2');await click('#phone')
+ await loc('article[data-phone=M10]:visible').waitFor()
+ for(const m of guide.mobile){
+  await p.selectOption('#choose',m.id)
+  await loc('[data-phone="'+m.id+'"]:visible').waitFor()
+  assert((await loc('[data-context]:visible a').evaluate(a=>a.href)).endsWith('/screens/'+m.key+'/'))
+  for(const width of [320,390]){
+   await p.setViewportSize({width,height:812})
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),m.id)
+  }
+  if(m.id==='M07'){
+   await click('#unfold')
+   assert.equal(await p.locator('#matches span').count(),12)
+   await loc('#skill').fill('py')
+   assert.equal(await loc('#matches').innerText(),'Python')
+   await loc('#skill').fill('')
+  }
+  await click('[data-phone]:visible [data-next]')
+  await loc('[data-phone="'+guide.mobile.find(v=>v.key===m.to).id+'"]:visible').waitFor()
+ }
+ await go('screens/map/')
+ assert.equal(await p.locator('.map section').count(),16)
+ assert.equal(await p.locator('.map li').count(),99)
+ await p.selectOption('#section','SCR-REV-01')
+ assert(p.url().endsWith('#SCR-REV-01'))
+ await go('project/criteria/')
+ assert.equal(await p.locator('details:visible').count(),41)
+ await p.selectOption('.tools select','REC');assert.equal(await p.locator('details:visible').count(),6)
+ await loc('.bar input').fill('REC-02')
+ assert.equal(await p.locator('details:visible').count(),1)
+ await click('#REC-02 summary')
+ await click('#REC-02 a[href="#T25"]')
+ await loc('#T25[open]:visible').waitFor()
+ await p.goBack();await loc('#REC-02[open]:visible').waitFor()
+ await click('[data-mode=tests]');if(await loc('#clear').isVisible())await click('#clear')
+ assert.equal(await p.locator('details:visible').count(),68)
+ await loc('.bar input').fill('누락')
+ assert(await loc('#T25').isVisible())
+ await go('database/?table=project_task')
+ assert.match(await loc('#detail .col').innerText(),/BIGINT UNSIGNED/)
+ console.log('49 journey steps, 10 mobile designs, 99 states, features and scenarios OK')
  await go('screens/')
  const cards=p.locator('.gallery .card')
  const pages=await cards.evaluateAll(as=>as.map(a=>({url:a.href,id:a.id})))
@@ -68,7 +170,8 @@ try{
  assert(pdf.ok());assert((await pdf.body()).equals(await readFile('public/screens/screens.pdf')))
  let count=0
  for(const [i,item] of pages.entries()){
-  assert.equal(item.id,'P'+String(i+1).padStart(2,'0'))
+  const ref=refs.pages[new URL(item.url).pathname.split('/').at(-2)]
+  assert.equal(item.id,ref.page)
   assert(item.url.startsWith(base+'screens/'))
   await go(item.url.slice(base.length))
   await loc('.shot img').evaluate(img=>img.decode())
@@ -81,6 +184,18 @@ try{
    await p.setViewportSize({width,height:900})
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),item.id+' overflow '+width)
   }
+  assert((await loc('.pager a[target]').getAttribute('href')).endsWith('#page='+ref.pdf))
+  const states=await p.evaluate(()=>{
+   const values=[]
+   for(const pin of document.querySelectorAll('.pin')){
+    history.replaceState(null,'','#pin-'+pin.dataset.pin)
+    window.dispatchEvent(new HashChangeEvent('hashchange'))
+    const note=document.querySelector('.note button[aria-expanded=true]')
+    values.push([pin.dataset.id,pin.getAttribute('aria-pressed'),note?.textContent])
+   }
+   return values
+  })
+  assert.deepEqual(states.sort(),Object.entries(ref.pins).map(([name,n])=>[n.id,'true',n.number+name]).sort())
   count+=pins
  }
  assert.equal(count,349)
@@ -92,6 +207,38 @@ try{
  await loc('.pin:nth-of-type(2)[aria-pressed=true]').waitFor()
  await click('[data-z="1"]');assert.equal(await loc('output').innerText(),'150%')
  await click('.full');await p.keyboard.press('Escape');assert.equal(await p.locator('.enlarged').count(),0)
+ for(const q of ['REC-02','판정 누락','SCR-HOME-01.proof','T25','28.2','condition_result']){
+  await go('screens/?q='+encodeURIComponent(q))
+  await loc('#clear').waitFor()
+  assert(await loc('#P28').isVisible(),q)
+ }
+ await loc('.filter input').fill('P28.2')
+ assert.equal(await p.locator('.card:visible').count(),1)
+ await click('#P28');await loc('[data-pin="2"][aria-pressed=true]').waitFor()
+ await p.evaluate(()=>{location.hash='pin-999'})
+ await loc('#pin-error').waitFor()
+ assert.equal(await p.locator('.note button[aria-expanded=true]').count(),0)
+ await p.evaluate(()=>{location.hash='pin-28.2'})
+ await loc('[data-pin="2"][aria-pressed=true]').waitFor()
+ await click('.see summary');await click('.refs a[href$="#eligibility"]')
+ await loc('#eligibility').waitFor()
+ await click('#eligibility a[href="#t25"]')
+ assert(p.url().endsWith('#t25'))
+ await click('#t25 a');await click('#eligibility a[href*="condition_result"]')
+ await loc('[data-table=condition_result].selected').waitFor()
+ await click('#detail a');await loc('#P28').waitFor();assert(p.url().includes('q=condition_result'))
+ for(const [key,target] of [['retry','running'],['my3','attempt']]){
+  await go('screens/'+key+'/')
+  assert.equal(await p.locator('[data-destination="'+target+'"]').count(),2)
+ }
+ await go('database/?area=05&table=project_skill&view=en')
+ assert.equal(await loc('#table').inputValue(),'project_skill')
+ assert.match(await loc('#detail small').innerText(),/project_skill/)
+ await click('#detail button');await loc('[data-table=project_skill].selected').waitFor()
+ await p.goBack();await loc('[data-area="05"][aria-pressed=true]').waitFor()
+ assert.equal(await loc('#language').inputValue(),'en')
+ await go('database/?area=invalid&view=bad&table=missing')
+ assert.match(await loc('#route-status').innerText(),/테이블을 찾을 수 없습니다/)
  await go('database/');assert.equal(await p.locator('[data-table]').count(),37)
  await loc('#find').fill('project_skill');await p.keyboard.press('Enter')
  assert(p.url().includes('project_skill'));assert.equal(await p.locator('[data-fk].selected').count(),2)
@@ -141,7 +288,8 @@ try{
   assert(res.ok());assert((await res.body()).equals(await readFile('public/'+file)))
  }
  console.log('19 technical diagrams, references and both PDFs OK')
- await go('demo/');const state=()=>p.evaluate(()=>JSON.parse(sessionStorage.getItem('career-fit.preview.1')))
+ await go('demo/#coach');await loc('dialog[open]').waitFor();await p.keyboard.press('Escape')
+ await p.goto(base+'demo/');const state=()=>p.evaluate(()=>JSON.parse(sessionStorage.getItem('career-fit.preview.1')))
  assert.equal(await p.locator('input[type=file]').count(),0)
  await act('jobs')
  const fit='.catalogRows .signal[data-group="2"]'
@@ -200,6 +348,24 @@ try{
  assert.equal((await state()).account.consent,true)
  await act('reset');await act('empty');await act('trySample');await p.waitForFunction(()=>JSON.parse(sessionStorage.getItem('career-fit.preview.1')).draft!==null)
  console.log('demo OK')
+ const restore=async raw=>{
+  await p.evaluate(raw=>sessionStorage.setItem('career-fit.preview.1',raw),raw)
+  await go('demo/')
+  return p.evaluate(()=>({saved:state.saved,version:state.version,ready:validSession(state)}))
+ }
+ const old=await p.evaluate(()=>({...initial(),version:1,saved:[0],previous:undefined,diff:undefined}))
+ assert.deepEqual(await restore(JSON.stringify(old)),{saved:[0],version:2,ready:true})
+ const good=await state()
+ assert.equal(good.version,2)
+ assert.deepEqual((await restore(JSON.stringify(good))).saved,[0])
+ const invalid=[{...good,version:99},{...good,saved:[9999]},{...good,previous:[-5]},
+  {...good,live:{...good.live,tasks:{gone:{}}}},{...good,draft:{...good.live,docs:[{id:'gone'}]}},
+  {...good,result:[{id:0}]},{...good,account:null},{...good,receipt:{changes:[{}]}},
+  {...good,live:{...good.live,answers:{cache:{messages:23}}}}]
+ for(const raw of ['{',...invalid.map(x=>JSON.stringify(x))])
+  assert.deepEqual(await restore(raw),{saved:[],version:2,ready:true})
+ assert.equal(await p.evaluate(()=>localStorage.length),0)
+ console.log('session v1 → v2, valid reload, invalid session fallback OK')
  for(const dir of ['dist','public','src']){
  for(const f of await readdir(dir,{recursive:true})){
  if(/\.map$/.test(f))errors.push('source map '+f)

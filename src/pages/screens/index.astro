@@ -1,4 +1,5 @@
 ---
+import {catalog} from '../../data/catalog'
 import screens from '../../data/screens.json'
 import Site from '../../layouts/Site.astro'
 import { ArrowUpRight, FileText, Search, ArrowRight } from '@lucide/astro'
@@ -11,6 +12,7 @@ const groups=['전체',...new Set(screens.map(s=>s.group))]
    <div><div class="eyebrow">CareerFit　/　v4.1</div>
     <h1>화면설계서 <span>{screens.length}쪽</span></h1>
     <p>가상 데이터로 구성한 화면입니다. 화면을 열고 번호를 누르면 동작과 예외를 확인할 수 있어요.</p>
+    <div class="inline more"><a class="textlink" href={root+'map/'}>16개 화면 · 99개 상태 <ArrowRight size={15}/></a><a class="textlink" href={import.meta.env.BASE_URL+'journey/'}>사용자 동선</a><a class="textlink" href={import.meta.env.BASE_URL+'journey/mobile/'}>모바일 시안 10개</a></div>
    </div>
    <a class="btn secondary small" href={root+'screens.pdf'} target="_blank" rel="noopener"><FileText size={17}/>전체 PDF 보기<ArrowUpRight size={16}/></a>
   </div>
@@ -18,11 +20,11 @@ const groups=['전체',...new Set(screens.map(s=>s.group))]
    <div class="inline" role="group" aria-label="화면 분류">
     {groups.map((g,i)=><button class="tab" aria-pressed={i===0?'true':'false'} data-group={i?g:''}>{g}</button>)}
    </div>
-   <label><Search size={18}/><input type="search" aria-label="화면 검색" placeholder="쪽 번호, 화면명, 키워드" autocomplete="off"/></label>
+   <label><Search size={18}/><input type="search" aria-label="화면 검색" placeholder="쪽 번호, 기능 ID, 키워드" autocomplete="off"/></label>
   </div>
   <div class="results"><strong role="status">전체 {screens.length}쪽</strong><button hidden class="textlink" id="clear">초기화</button></div>
   <div class="gallery">
-   {screens.map((s,i)=><a id={s.page} class="card panel" href={root+s.key+'/'} data-category={s.group} data-search={[s.goal,...s.notes.map(n=>n.title)].join(' ')}>
+   {screens.map((s,i)=><a id={s.page} class="card panel" href={root+s.key+'/'} data-category={s.group} data-pins={catalog(s).notes.map(n=>n.id).join(' ')} data-search={catalog(s).search}>
     <div class="preview"><img src={root+'thumb/'+s.key+'.webp'} loading={i<6?'eager':'lazy'} alt="" width={s.width} height={s.height}/></div>
     <div class="copy"><div class="line"><span>{s.page}</span><h2>{s.name}</h2><ArrowRight size={17}/></div>
     <p>{s.state}</p></div>
@@ -38,15 +40,20 @@ const groups=['전체',...new Set(screens.map(s=>s.group))]
  const clear=document.querySelector<HTMLButtonElement>('#clear')!
  const normal=(s:string)=>s.toLowerCase().replace(/\s+/g,'')
  const terms=cards.map(a=>normal(a.textContent+' '+a.dataset.search))
+ const routes=cards.map(a=>a.href)
  const params=new URLSearchParams(location.search)
  let group=tabs.find(b=>b.dataset.group===params.get('group'))?.dataset.group||''
  input.value=params.get('q')||''
  function filter(update=true){
   const q=normal(input.value)
   const page=/^p?\d{1,2}$/.test(q)?'P'+q.replace('p','').padStart(2,'0'):''
+  const pin=/^(?:p)?(\d{1,2})\.(\d+)$/.exec(q)
+  const id=pin?pin[1].padStart(2,'0')+'.'+pin[2]:''
   let count=0
   cards.forEach((a,i)=>{
-   a.hidden=!!(group&&a.dataset.category!==group)||(page?a.id!==page:!terms[i].includes(q))
+   const match=page?a.id===page:id?a.dataset.pins!.split(' ').includes(id):terms[i].includes(q)
+   a.hidden=!!(group&&a.dataset.category!==group)||!match
+   a.href=routes[i]+(id&&match?'#pin-'+id:'')
    if(!a.hidden)count++
   })
   tabs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.group===group)))
@@ -67,6 +74,7 @@ const groups=['전체',...new Set(screens.map(s=>s.group))]
  filter(false)
 </script>
 <style>
+.more{margin-top:14px;gap:8px 18px;font-size:14px}
 [hidden]{display:none!important}.library{padding-bottom:70px}.subhead,.filter,.line,.results,label{display:flex;align-items:center}.subhead,.filter{justify-content:space-between;gap:20px;flex-wrap:wrap}
 .subhead{padding-block:44px 30px}.subhead p{font-size:15px}.subhead .eyebrow{margin-bottom:7px}.subhead a{flex:none}
 h1 span{color:var(--blue);font-size:.68em;vertical-align:middle;margin-left:5px}

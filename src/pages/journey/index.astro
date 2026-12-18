@@ -1,0 +1,112 @@
+---
+import Site from '../../layouts/Site.astro'
+import Viewer from '../../components/Viewer.astro'
+import guide from '../../data/guide.json'
+import screens from '../../data/screens.json'
+import {ArrowRight,ChevronLeft,RotateCcw,Smartphone,Map} from '@lucide/astro'
+const base=import.meta.env.BASE_URL
+const topics=[
+ ['필수조건 하나를 눌러 직접 수행한 업무와 연결된 근거를 확인하세요.','arc-05','coach'],
+ ['로그인 후 한 번 더 저장을 확인합니다. 마감된 공고를 열어 마지막 저장까지 해제해 보세요.','ux-03','jobs'],
+ ['분석 실패부터 답변 정정과 저장 충돌까지, 작업을 잃지 않고 이어가는 과정을 따라가세요.','seq-01','analysis'],
+ ['업무 삭제를 취소하고 기술을 연결해 보세요. 저장과 추천 재계산이 분리되는 시점도 확인할 수 있어요.','ux-04','my'],
+ ['채널별 동의를 확인하고 발송 결과가 불분명한 경우 어떻게 처리하는지 살펴보세요.','arc-09','my']
+]
+const flows=guide.flows.map((flow,i)=>({...flow,topic:topics[i],steps:flow.keys.map(key=>{
+ const {name,state,goal,page}=screens.find(s=>s.key===key)!
+ return {key,name,state,goal,page,mobile:guide.mobile.find(m=>m.key===key)?.id}
+})}))
+---
+<Site current={5} title="사용자 동선">
+<div class="lim journey">
+ <div class="subhead inline"><div><div class="eyebrow">사용자 동선　/　5개 동선 · 49단계</div><h1>화면으로 따라가는 커리어핏</h1>
+ <p>설계 시안에서 다음 동작을 선택하세요. 실제로 입력하거나 저장하는 과정은 서비스 체험에서 확인할 수 있어요.</p></div>
+ <div class="inline"><a class="textlink" href={base+'journey/mobile/'}><Smartphone size={17}/>모바일 시안</a><a class="textlink" href={base+'screens/map/'}><Map size={17}/>화면 지도</a></div></div>
+ <div class="inline paths" role="group" aria-label="동선 선택">{flows.map((f,i)=><a class="tab" data-flow={f.id} href={'?flow='+f.id}>{f.title} <small>{f.keys.length}</small></a>)}</div>
+ <p role="status" id="warning" hidden>동선이나 단계가 올바르지 않아 첫 단계로 돌아왔습니다.</p>
+ <div class="split" data-flows={JSON.stringify(flows)}>
+  <div class="scene">
+   <Viewer label="PC 시안"><img id="shot" alt={flows[0].steps[0].name} src={base+'screens/home.webp'}/></Viewer>
+   <div class="inline caption"><a id="detail" class="textlink" href={base+'screens/home/'}>화면설계서</a><a id="phone" class="textlink" href={base+'journey/mobile/'}>모바일과 비교</a></div>
+  </div>
+  <aside class="panel">
+   <div class="inline counter"><b id="count"></b><a id="restart" href="?flow=proof"><RotateCcw size={15}/> 처음부터</a></div>
+   <progress aria-label="동선 진행률" value="1" max="3"></progress>
+   <div aria-live="polite" aria-atomic="true"><h2 id="name"></h2><strong id="state"></strong><p id="goal"></p></div>
+   <div class="actions"><button class="icon" id="previous" aria-label="이전 단계"><ChevronLeft size={19}/></button>
+   <a class="btn" id="advance" href="?flow=proof&step=2"><span></span><ArrowRight size={17}/></a></div>
+   <label for="step">단계 이동</label><select id="step"></select>
+   <div class="explain"><h3></h3><p></p><div class="inline"><a class="textlink" id="diagram">처리 흐름 보기</a><a class="textlink" id="demo">서비스 체험</a></div></div>
+  </aside>
+ </div>
+</div>
+<script>
+ const get=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T
+ type Step={key:string,name:string,state:string,goal:string,page:string,mobile?:string}
+ type Flow={id:string,title:string,topic:string[],steps:Step[],actions:string[]}
+ const flows:Flow[]=JSON.parse(document.querySelector<HTMLElement>('[data-flows]')!.dataset.flows!)
+ const base=import.meta.env.BASE_URL
+ const picker=get<HTMLSelectElement>('step'),back=get<HTMLButtonElement>('previous')
+ const route=(flow:string,i:number)=>'?flow='+flow+'&step='+(i+1)
+ function render(){
+  const q=new URLSearchParams(location.search)
+  const id=q.get('flow')??flows[0].id
+  const flow=flows.find(f=>f.id===id)??flows[0]
+  const index=Number(q.get('step')??1)-1
+  const valid=id===flow.id&&Number.isInteger(index)&&index>=0&&index<flow.steps.length
+  const i=valid?index:0,s=flow.steps[i],count=flow.steps.length
+  get('warning').hidden=valid
+  document.querySelectorAll<HTMLAnchorElement>('[data-flow]').forEach(a=>{
+   if(a.dataset.flow===flow.id)a.setAttribute('aria-current','step')
+   else a.removeAttribute('aria-current')
+  })
+  const img=get<HTMLImageElement>('shot')
+  img.src=base+'screens/'+s.key+'.webp'
+  img.alt=s.page+' · '+s.name+' · '+s.state
+  document.querySelector('.viewer')!.dispatchEvent(new Event('fit'))
+  get('count').textContent=flow.title+'　'+(i+1)+' / '+count
+  const progress=document.querySelector('progress')!
+  progress.max=count;progress.value=i+1
+  for(const k of ['state','goal','name'] as const)get(k).textContent=s[k]
+  const link=(key:string,href:string)=>get<HTMLAnchorElement>(key).href=href
+  link('detail',base+'screens/'+s.key+'/')
+  get('detail').textContent=s.page+' · 핀 설명 보기'
+  get('phone').hidden=!s.mobile
+  if(s.mobile)link('phone',base+'journey/mobile/#'+s.mobile)
+  link('restart',route(flow.id,0))
+  back.disabled=i===0
+  back.onclick=()=>visit(route(flow.id,i-1))
+  const next=flows[(flows.indexOf(flow)+1)%flows.length]
+  get('advance').querySelector('span')!.textContent=flow.actions[i]||'다음 동선 · '+next.title
+  link('advance',i<count-1?route(flow.id,i+1):route(next.id,0))
+  picker.replaceChildren(...flow.steps.map((step,n)=>new Option((n+1)+'. '+step.name+' · '+step.state,String(n))))
+  picker.value=String(i)
+  picker.onchange=()=>visit(route(flow.id,Number(picker.value)))
+  document.querySelector('.explain h3')!.textContent=flow.title
+  document.querySelector('.explain p')!.textContent=flow.topic[0]
+  link('diagram',base+'engineering/'+flow.topic[1]+'/')
+  link('demo',base+'demo/#'+flow.topic[2])
+  document.title=flow.title+' · '+(i+1)+'단계 · CareerFit'
+ }
+ function visit(url:string){
+  history.pushState(null,'',url);render()
+  if(innerWidth<901)document.querySelector('.scene')!.scrollIntoView({block:'start'})
+ }
+ document.querySelectorAll<HTMLAnchorElement>('[data-flow],#restart,#advance').forEach(a=>a.onclick=e=>{
+  if(!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.shiftKey){e.preventDefault();visit(a.href)}
+ })
+ window.addEventListener('popstate',render)
+ window.addEventListener('pageshow',render)
+ render()
+</script>
+</Site>
+<style>
+[hidden]{display:none!important}.journey{padding-bottom:65px}.subhead,.counter,.caption{justify-content:space-between}.subhead .inline,.caption{gap:18px;font-size:14px}
+.paths{gap:5px;border-block:1px solid var(--line);padding:12px 0;margin-bottom:24px}.paths small{margin-left:4px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:26px;align-items:start}.scene img{width:100%}.caption{margin-top:14px}
+aside{padding:23px}.counter{color:var(--blue);font-size:14px}.counter a{color:var(--soft);display:inline-flex;align-items:center;gap:5px}progress{width:100%;height:6px;accent-color:var(--blue);display:block;margin:12px 0 24px}
+h2{font-size:24px}strong{font-size:14px;color:var(--blue);display:block;margin:7px 0}aside p{font-size:15px}.actions{display:flex;gap:9px;margin:22px 0}.actions .icon{width:46px}.actions a{flex:1;padding:0 10px;font-size:15px;min-height:46px}label{font-size:14px;font-weight:600}select{display:block;width:100%;margin-top:6px;border:1px solid #cbd6e7;border-radius:8px;padding:9px;background:white;font-size:14px;text-overflow:ellipsis}
+.explain{background:var(--bg);margin:22px -23px -23px;padding:20px 23px;font-size:14px}.explain h3{font-size:16px}.explain p{font-size:14px;margin:6px 0 12px}.explain div{gap:18px}
+@media(max-width:900px){.split{grid-template-columns:100%;gap:16px}.subhead{gap:16px}.paths{gap:2px}.tab{padding:8px 10px}.caption{margin-top:9px}.scene :global(.viewport){max-height:45vh}}
+@media(max-width:480px){.paths{margin-bottom:14px}.subhead p{font-size:14px}aside{padding:16px}progress{margin:8px 0 14px}.actions{margin:14px 0}.explain{margin:16px -16px -16px;padding:16px}.caption{gap:8px;font-size:13px}}
+</style>

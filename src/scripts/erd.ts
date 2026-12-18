@@ -1,3 +1,6 @@
+import guide from '../data/guide.json'
+import diagrams from '../data/diagrams.json'
+import {parseDiagram} from './svg-policy.mjs'
 import data from '../data/schema.json'
 const names:Record<string,string>=data.names
 const areas:Record<string,{title:string,tables:string[]}>=data.areas
@@ -26,17 +29,24 @@ function link(key:string,label:string,desc=''){
  if(desc)add('small',desc,b)
  b.onclick=()=>select(key)
 }
-function info(key:string){
+function info(key:string,area:string){
  detail.replaceChildren()
  if(!key){
  add('h2','관계 살펴보기')
  add('p','전체 도면에서 테이블을 선택하거나 이름으로 검색하세요.')
- for(const k of ['project_skill','posting_condition','condition_result','fact_evidence'])link(k,names[k],k)
+ for(const k of diagrams.featured)link(k,names[k],k)
  return
  }
  const links=data.links.filter(([a,b])=>a===key||b===key)
  const cols=data.columns.filter(([a])=>a===key)
  add('h2',names[key]);add('small',key)
+ const related=add('a','관련 화면 찾기') as HTMLAnchorElement
+ related.className='textlink'
+ related.href=import.meta.env.BASE_URL+'screens/?q='+encodeURIComponent(key)
+ if(area!=='ALL'){
+  const all=add('button','전체 관계에서 강조하기')
+  all.onclick=()=>go({area:''})
+ }
  add('h3','연결 관계 '+links.length)
  for(const [a,b,src,dst,rule] of links){
  const parent=b===key,k=parent?a:b
@@ -45,16 +55,28 @@ function info(key:string){
  add('h3','컬럼 '+cols.length)
  for(const [,col,desc,pk,fk] of cols){
  const row=add('div',col+' ');row.className='col'
+ const field=guide.columns[(key+'.'+col) as keyof typeof guide.columns]
+ add('small',field[0]+' · '+(field[1]?'NULL 허용':'필수'),row)
  add('b',[pk?'PK':'',fk?'FK':''].join(' '),row);add('small',desc,row)
  }
 }
 async function render(){
  const q=param(),requested=q.get('table')||''
  const key=Object.hasOwn(names,requested)?requested:''
- const requestedArea=q.get('area')||'ALL'
- const area=Object.hasOwn(areas,requestedArea)?requestedArea:'ALL'
- const view=q.get('view')||'ko'
- lang.value=['en','physical'].includes(view)?view:'ko'
+ const requestedArea=q.get('area')||'ALL',view=q.get('view')||'ko'
+ let area=Object.hasOwn(areas,requestedArea)?requestedArea:'ALL'
+ const messages=[]
+ if(area!==requestedArea)messages.push('지원하지 않는 도면입니다. 전체 관계를 표시합니다.')
+ if(requested&&!key)messages.push('테이블을 찾을 수 없습니다.')
+ if(key&&!areas[area].tables.includes(key)){
+  area='ALL'
+  messages.push('선택한 테이블이 있는 전체 관계로 이동했습니다.')
+ }
+ lang.value=Object.hasOwn(diagrams.views,view)?view:'ko'
+ if(view!==lang.value)messages.push('지원하지 않는 표기 방식입니다. 한글로 표시합니다.')
+ const status=document.getElementById('route-status')!
+ status.hidden=!messages.length
+ status.textContent=messages.join(' ')
  picker.value=area
  tabs.forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.area===area)))
  table.value=key;find.value=''
@@ -71,9 +93,7 @@ async function render(){
  if(!res.ok)throw Error()
  const text=await res.text()
  if(seq!==request)return
- const svg=new DOMParser().parseFromString(text,'image/svg+xml').documentElement
- if(svg.localName!=='svg')throw Error()
- graph.replaceChildren(document.importNode(svg,true));loaded=filename
+ graph.replaceChildren(parseDiagram(text));loaded=filename
  graph.closest('.viewer')!.dispatchEvent(new Event('fit'))
  }catch{if(seq===request){loaded='';graph.textContent='도면을 불러오지 못했습니다. 새로고침해 주세요.'}}
  }
@@ -91,7 +111,7 @@ async function render(){
  g.setAttribute('aria-label',g.textContent||names[k]);g.setAttribute('aria-pressed',String(k===key))
  g.onclick=()=>select(k);g.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();select(k)}}
  })
- info(key)
+ info(key,area)
  const side=detail.closest('aside')!;side.scrollTop=0
  if(area!=='ALL'&&!key){
  detail.replaceChildren();add('h2',areas[area].title)
