@@ -28,7 +28,15 @@ npm run preview
 
 [로컬 홈페이지](http://127.0.0.1:4338/career-fit/)를 브라우저에서 엽니다. 이 주소가 사용 중이라면 이전 미리 보기 프로세스를 확인하세요. 별도 터미널에서 `npm run check:site`를 실행합니다. PowerShell에서 접근성 검사도 실행하려면 먼저 `$env:AXE='1'`을 설정합니다.
 
-빌드 후 `npm run check:direct`는 실제 Chrome의 새 탭에서 직접 링크 24건을 확인합니다. 파일 이름과 대소문자가 정확히 일치하는 로컬 산출물만 사용합니다. 외부 저장소 링크는 주소만 검증합니다.
+빌드 후 `npm run check:direct`는 실제 Chrome의 새 탭에서 API 개요를 포함한 직접 링크 25건을 확인합니다. 파일 이름과 대소문자가 정확히 일치하는 로컬 산출물만 사용합니다. 외부 저장소 링크는 주소만 검증합니다.
+
+배포 후에는 PowerShell에서 아래 명령으로 실제 Pages 주소를 검사합니다. 배포한 커밋과 같은 버전에서 실행하고, 검사 후에는 로컬 주소로 돌아갑니다.
+
+```powershell
+$env:CHECK_PAGES='1'
+$env:AXE='1'
+try { npm run check:site } finally { Remove-Item Env:CHECK_PAGES, Env:AXE -ErrorAction SilentlyContinue }
+```
 
 ## 변경분 확인
 
