@@ -2,13 +2,13 @@
 
 [홈페이지 열기](https://zandhiforce.github.io/career-fit/) · [서비스 체험](https://zandhiforce.github.io/career-fit/demo/)
 
-직접 맡은 업무와 사용 기술로 채용 공고의 필수조건을 확인하는 과정을 보여주는 정적 웹사이트입니다. 현재 대표 시안 검토 단계입니다.
+직접 맡은 업무와 사용 기술로 채용 공고의 필수조건을 확인하는 과정을 보여주는 정적 웹사이트입니다.
 
 ## 살펴보기
 
 - 홈페이지의 추천 근거 보기에서 필수조건 판정 화면으로 이동합니다.
 - 체험판에서는 ‘어떤 기술인가요?’를 누르고 예시 답변을 넣은 뒤 전송하고 대화를 마칩니다. 추천 전후 비교에서 달라진 조건을 확인할 수 있습니다.
-- 화면설계에서 P01, P28, P31의 핀과 설명을 확인합니다.
+- [화면설계서 v4.1](https://zandhiforce.github.io/career-fit/screens/)에서 78쪽을 검색하고 349개 핀의 설명을 확인할 수 있습니다. [전체 PDF](https://zandhiforce.github.io/career-fit/screens/screens.pdf)도 제공합니다.
 - 데이터베이스에서 project_skill을 검색하면 복합 외래키 두 개와 연결된 테이블을 볼 수 있습니다.
 - 기술 설계에서 ARC-05와 SEQ-03, 인수 조건 T24와 T25를 읽을 수 있습니다.
 
@@ -28,5 +28,5 @@ npm run preview
 
 가상 자료, 브라우저의 규칙 기반 질문과 예시 비교를 사용합니다. 개인정보를 입력하지 마세요. 체험 상태는 해당 탭에 보관되며 초기화할 수 있습니다. 실제 서버와 AI를 사용하지 않습니다. 설계 문서에 소개한 인수 조건은 향후 서비스 구현 후 실행할 예정입니다.
 
-GitHub Pages에 게시한 1차 검토본입니다. 호스팅 과정에서 GitHub가 보안 목적으로 접속 IP를 기록합니다. [GitHub Pages 안내](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)
+GitHub Pages에 게시한 검토본입니다. 호스팅 과정에서 GitHub가 보안 목적으로 접속 IP를 기록합니다. [GitHub Pages 안내](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)
 

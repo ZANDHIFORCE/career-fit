@@ -1,5 +1,84 @@
 ---
 import screens from '../../data/screens.json'
 import Site from '../../layouts/Site.astro'
+import { ArrowUpRight, FileText, Search, ArrowRight } from '@lucide/astro'
+const root=import.meta.env.BASE_URL+'screens/'
+const groups=['전체',...new Set(screens.map(s=>s.group))]
 ---
-<Site title="화면설계" current={1}><section class="lim subhead"><h1>대표 화면설계</h1>{screens.map(s=><p><a class="textlink" href={import.meta.env.BASE_URL+'screens/'+s.key+'/'}>{s.page} · {s.name}</a></p>)}</section></Site>
+<Site title="화면설계서" current={1}>
+ <div class="lim library">
+  <div class="subhead">
+   <div><div class="eyebrow">CareerFit　/　v4.1</div>
+    <h1>화면설계서 <span>{screens.length}쪽</span></h1>
+    <p>가상 데이터로 구성한 화면입니다. 화면을 열고 번호를 누르면 동작과 예외를 확인할 수 있어요.</p>
+   </div>
+   <a class="btn secondary small" href={root+'screens.pdf'} target="_blank" rel="noopener"><FileText size={17}/>전체 PDF 보기<ArrowUpRight size={16}/></a>
+  </div>
+  <div class="filter">
+   <div class="inline" role="group" aria-label="화면 분류">
+    {groups.map((g,i)=><button class="tab" aria-pressed={i===0?'true':'false'} data-group={i?g:''}>{g}</button>)}
+   </div>
+   <label><Search size={18}/><input type="search" aria-label="화면 검색" placeholder="쪽 번호, 화면명, 키워드" autocomplete="off"/></label>
+  </div>
+  <div class="results"><strong role="status">전체 {screens.length}쪽</strong><button hidden class="textlink" id="clear">초기화</button></div>
+  <div class="gallery">
+   {screens.map((s,i)=><a id={s.page} class="card panel" href={root+s.key+'/'} data-category={s.group} data-search={[s.goal,...s.notes.map(n=>n.title)].join(' ')}>
+    <div class="preview"><img src={root+'thumb/'+s.key+'.webp'} loading={i<6?'eager':'lazy'} alt="" width={s.width} height={s.height}/></div>
+    <div class="copy"><div class="line"><span>{s.page}</span><h2>{s.name}</h2><ArrowRight size={17}/></div>
+    <p>{s.state}</p></div>
+   </a>)}
+  </div>
+  <p class="empty" hidden>일치하는 화면이 없습니다. 다른 검색어를 입력하거나 분류를 바꿔 보세요.</p>
+ </div>
+</Site>
+<script>
+ const cards=[...document.querySelectorAll<HTMLAnchorElement>('.card')]
+ const tabs=[...document.querySelectorAll<HTMLButtonElement>('[data-group]')]
+ const input=document.querySelector<HTMLInputElement>('.filter input')!
+ const clear=document.querySelector<HTMLButtonElement>('#clear')!
+ const normal=(s:string)=>s.toLowerCase().replace(/\s+/g,'')
+ const terms=cards.map(a=>normal(a.textContent+' '+a.dataset.search))
+ const params=new URLSearchParams(location.search)
+ let group=tabs.find(b=>b.dataset.group===params.get('group'))?.dataset.group||''
+ input.value=params.get('q')||''
+ function filter(update=true){
+  const q=normal(input.value)
+  const page=/^p?\d{1,2}$/.test(q)?'P'+q.replace('p','').padStart(2,'0'):''
+  let count=0
+  cards.forEach((a,i)=>{
+   a.hidden=!!(group&&a.dataset.category!==group)||(page?a.id!==page:!terms[i].includes(q))
+   if(!a.hidden)count++
+  })
+  tabs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.group===group)))
+  clear.hidden=!group&&!q
+  document.querySelector('[role=status]')!.textContent=(group||'전체')+' '+count+'쪽'
+  document.querySelector<HTMLElement>('.empty')!.hidden=!!count
+  if(update){
+   const url=new URL(location.href)
+   url.hash=''
+   if(q)url.searchParams.set('q',input.value);else url.searchParams.delete('q')
+   if(group)url.searchParams.set('group',group);else url.searchParams.delete('group')
+   history.replaceState(null,'',url)
+  }
+ }
+ input.oninput=()=>filter()
+ tabs.forEach(b=>b.onclick=()=>{group=b.dataset.group||'';filter()})
+ clear.onclick=()=>{group='';input.value='';filter();input.focus()}
+ filter(false)
+</script>
+<style>
+[hidden]{display:none!important}.library{padding-bottom:70px}.subhead,.filter,.line,.results,label{display:flex;align-items:center}.subhead,.filter{justify-content:space-between;gap:20px;flex-wrap:wrap}
+.subhead{padding-block:44px 30px}.subhead p{font-size:15px}.subhead .eyebrow{margin-bottom:7px}.subhead a{flex:none}
+h1 span{color:var(--blue);font-size:.68em;vertical-align:middle;margin-left:5px}
+.filter{border-block:1px solid var(--line);padding:16px 0;gap:12px}.filter .inline{gap:2px}.tab{padding:9px 12px;font-size:14px}
+label{border:1px solid #cdd7e6;border-radius:9px;padding:0 13px;gap:9px;color:var(--soft);width:268px;max-width:100%}
+label:focus-within{outline:2px solid var(--blue)}input{padding:10px 0;border:0;outline:0;min-width:0;width:100%;font-size:14px;color:var(--ink)}input::placeholder{color:var(--soft)}
+.results{padding:20px 0 13px;gap:14px;font-size:14px}.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 20px}
+.card{transition:border-color .15s,box-shadow .15s;scroll-margin-top:18px}.card:hover,.card:target{border-color:#99afea;box-shadow:0 5px 18px #29488712}
+.preview{aspect-ratio:1.66;background:#f1f5fb;padding:16px;border-bottom:1px solid var(--line);display:grid;place-items:center;grid-template-rows:minmax(0,1fr)}
+.preview img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 4px #132b5810)}
+.copy{padding:16px 18px 18px}.line{gap:10px}.line span{color:var(--blue);font-size:14px;font-weight:700}.line svg{margin-left:auto;color:var(--soft)}
+h2{font-size:18px}.copy p{font-size:14px;margin-top:5px}.empty{text-align:center;padding:70px 0}
+@media(max-width:1060px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.filter label{width:100%;order:-1}}
+@media(max-width:620px){.gallery{grid-template-columns:100%;gap:16px}.subhead{padding-block:28px 20px;gap:14px}.tab{padding:8px 9px;font-size:13px}.filter .inline{gap:1px}.copy{padding:13px 16px}.preview{padding:12px}}
+</style>

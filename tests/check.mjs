@@ -3,7 +3,7 @@ import { AxeBuilder } from '@axe-core/playwright'
 import assert from 'node:assert/strict'
 import {readdir,readFile} from 'node:fs/promises'
 const base=process.env.CHECK_PAGES==='1'?'https://zandhiforce.github.io/career-fit/':'http://127.0.0.1:4326/career-fit/'
-const paths=['','screens/home/','screens/proof/#pin-2','screens/conflict/','database/?table=project_skill','engineering/','demo/']
+const paths=['','screens/','screens/home/','screens/proof/#pin-2','screens/conflict/','database/?table=project_skill','engineering/','demo/']
 const b=await chromium.launch({channel:'chrome'})
 const ctx=await b.newContext()
 const errors=[],requests=new Set()
@@ -24,7 +24,7 @@ try{
  const links=new Set()
  for(const v of paths){
  await go(v)
- for(const a of await p.locator('a[href]').evaluateAll(as=>as.map(a=>a.href)))links.add(a)
+ for(const a of await p.locator('a[href]:not(.card)').evaluateAll(as=>as.map(a=>a.href)))links.add(a)
  if(process.env.AXE){
  const {violations}=await new AxeBuilder({page:p}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze()
  if(violations.length)errors.push('accessibility '+v)
@@ -38,6 +38,46 @@ try{
  }
  for(const a of links){assert(a.startsWith(base));assert.equal((await ctx.request.get(a)).status(),200,a)}
  console.log('layouts',paths.length*8,'links',links.size)
+ await go('screens/')
+ const cards=p.locator('.gallery .card')
+ const pages=await cards.evaluateAll(as=>as.map(a=>({url:a.href,id:a.id})))
+ assert.equal(pages.length,78)
+ assert.equal(new Set(pages.map(item=>item.url)).size,78)
+ await loc('.filter input').fill('p16')
+ assert.equal(await p.locator('.card:visible').count(),1)
+ await click('.card:visible');await loc('.shot').waitFor()
+ assert(p.url().endsWith('/screens/result/'))
+ await click('[rel=next]');await loc('.shot').waitFor()
+ assert(p.url().endsWith('/screens/metrics/'))
+ await p.selectOption('.turn select',new URL(base+'screens/erase/').pathname)
+ await p.waitForURL('**/screens/erase/');await click('.pager .textlink')
+ await loc('#P73').waitFor()
+ await click('[data-group="채용 공고"]')
+ await loc('.filter input').fill('저장 목록')
+ assert(await loc('#P12').isVisible())
+ await click('#clear');assert.equal(await p.locator('.card:visible').count(),78)
+ await p.evaluate(()=>Promise.all(Array.from(document.querySelectorAll('.preview img'),img=>{img.loading='eager';return img.decode()})))
+ const pdf=await ctx.request.get(base+'screens/screens.pdf')
+ assert(pdf.ok());assert((await pdf.body()).equals(await readFile('public/screens/screens.pdf')))
+ let count=0
+ for(const [i,item] of pages.entries()){
+  assert.equal(item.id,'P'+String(i+1).padStart(2,'0'))
+  assert(item.url.startsWith(base+'screens/'))
+  await go(item.url.slice(base.length))
+  await loc('.shot img').evaluate(img=>img.decode())
+  const pins=await p.locator('.pin').count()
+  assert(pins>0);assert.equal(await p.locator('.note').count(),pins)
+  assert.equal(await p.locator('.turn select').inputValue(),new URL(item.url).pathname)
+  assert.equal(await p.locator('[rel=prev]').count(),Number(i>0))
+  assert.equal(await p.locator('[rel=next]').count(),Number(i<pages.length-1))
+  for(const width of [320,1280]){
+   await p.setViewportSize({width,height:900})
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),item.id+' overflow '+width)
+  }
+  count+=pins
+ }
+ assert.equal(count,349)
+ console.log('78 screens, 349 pins, navigation, thumbnails and PDF OK')
  await p.setViewportSize({width:1280,height:850});await go('')
  await click('#proof');await click('dialog a');await loc('.note button[aria-expanded=true]').waitFor()
  assert.match(await loc('.note button[aria-expanded=true]').innerText(),/판정/)

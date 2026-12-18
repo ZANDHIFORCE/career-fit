@@ -7,7 +7,7 @@ const steps=[
  [MessagesSquare,'추가 질문으로 확인하기','AI 코치의 질문에 답하고, 정리된 업무와 사용 기술을 직접 검토합니다.'],
  [ListChecks,'추천과 근거 비교하기','프로필에 반영한 뒤 어떤 공고가 달라졌는지, 필수조건마다 근거를 확인합니다.']
 ] as const
-const sections=[[Monitor,'화면설계','추천부터 저장 충돌까지 화면별 동작 살펴보기','screens/home/'],[Database,'데이터베이스','내 업무와 보유 기술이 어떻게 연결되는지 보기','database/'],[Workflow,'기술 설계','추천 후보를 선별하고 검증하는 과정 따라가기','engineering/']] as const
+const sections=[[Monitor,'화면설계서 78쪽','전체 화면을 검색하고 동작과 예외 확인하기','screens/'],[Database,'데이터베이스','내 업무와 보유 기술이 어떻게 연결되는지 보기','database/'],[Workflow,'기술 설계','추천 후보를 선별하고 검증하는 과정 따라가기','engineering/']] as const
 ---
 <Site title="내 경험에 맞는 채용 공고">
 <section class="hero">
@@ -46,7 +46,7 @@ const sections=[[Monitor,'화면설계','추천부터 저장 충돌까지 화면
 </div></section>
 <section id="project" class="lim twins"><div><div class="eyebrow">프로젝트 정보</div><h2>현재 개발 단계</h2><p>2인 팀 프로젝트 · CareerFit</p></div>
 <dl>
-<dt>설계 완료</dt><dd>기능 41개, 화면설계 78쪽, 데이터베이스 테이블 37개를 설계했습니다. 이곳에서는 대표 화면 3종을 살펴볼 수 있습니다.</dd>
+<dt>설계 완료</dt><dd>기능 41개와 데이터베이스 테이블 37개를 설계했습니다. <a class="textlink" href={base+'screens/'}>화면설계서 78쪽</a>에서 화면별 동작을 확인할 수 있습니다.</dd>
 <dt>체험 가능</dt><dd>예시 자료와 브라우저 안에서 동작하는 가상 분석을 사용합니다. 실제 AI 호출, 자료 업로드, 알림 발송은 없습니다.</dd>
 <dt>구현 예정</dt><dd>Vue, Spring Boot, MySQL 8.4 기반 서비스와 외부 연동은 구현 전입니다. 인수 조건 68건은 작성했으며 아직 실행하지 않았습니다.</dd>
 </dl></section>
