@@ -8,6 +8,9 @@
 
 - 홈페이지의 추천 근거 보기에서 필수조건 판정 화면으로 이동합니다.
 - 체험판에서는 ‘어떤 기술인가요?’를 누르고 예시 답변을 넣은 뒤 전송하고 대화를 마칩니다. 추천 전후 비교에서 달라진 조건을 확인할 수 있습니다.
+- [요구사항 명세서](https://zandhiforce.github.io/career-fit/requirements/)에서 v4.1 기능별 요구사항 41개와 제품 정책 4개, 설계 결정 8개, 인수 조건 68건을 검색할 수 있습니다. 인수 조건은 구현 후 확인할 예상 결과입니다.
+- [기능명세서](https://zandhiforce.github.io/career-fit/functions/)에서 각 기능의 입력과 처리, 예외와 복귀, 화면과 기술 설계 연결을 확인할 수 있습니다. [개인 업무](https://zandhiforce.github.io/career-fit/functions/#PRO-02)처럼 항목별로 연결할 수 있으며, 인쇄 시 현재 검색 결과의 본문을 모두 펼칩니다.
+- [API 개요](https://zandhiforce.github.io/career-fit/api/)에서 사용자 동작 45개를 검색하고 연결된 기능을 확인할 수 있습니다.
 - [화면설계서 v4.1](https://zandhiforce.github.io/career-fit/screens/)에서 78쪽을 검색하고 349개 핀의 설명을 확인할 수 있습니다. [전체 PDF](https://zandhiforce.github.io/career-fit/screens/screens.pdf)도 제공합니다.
 - [데이터베이스 설계](https://zandhiforce.github.io/career-fit/database/)에서 전체 관계도, 핵심 관계도, 목차와 9개 영역별 ERD를 한글·영문·물리 모델로 볼 수 있습니다. 테이블과 컬럼을 검색하고 외래키를 따라가 보세요.
 - [기술 설계](https://zandhiforce.github.io/career-fit/engineering/)에서 도면 19장과 설계 결정 8개, 추천 처리 사례와 인수 조건을 확인할 수 있습니다. [아키텍처 9장 PDF](https://zandhiforce.github.io/career-fit/figures/architecture.pdf)와 [동선과 처리 10장 PDF](https://zandhiforce.github.io/career-fit/figures/flows.pdf)도 제공합니다.

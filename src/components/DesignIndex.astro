@@ -42,7 +42,8 @@ const decisions=[
   <div class="choices">{decisions.map(([title,table,body],i)=><details>
    <summary><span>D0{i+1}</span>{title}</summary>
    <p>{body}</p>
-   <a class="textlink" href={base+'database/?table='+table}>{table} 관계 보기 <ArrowRight size={16}/></a>
+   <div class="inline"><a class="textlink" href={base+'requirements/#D0'+(i+1)}>설계 결정 전문 <ArrowRight size={16}/></a>
+   <a class="textlink" href={base+'database/?table='+table}>{table} 관계 보기 <ArrowRight size={16}/></a></div>
   </details>)}</div>
  </section>
 </div>

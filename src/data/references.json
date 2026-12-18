@@ -1,0 +1,4541 @@
+{
+ "pages": {
+  "home": {
+   "page": "P01",
+   "pdf": 1,
+   "screen": "SCR-HOME-01",
+   "pins": {
+    "코치가 제안한 기술 확인": {
+     "id": "01.1",
+     "number": 1,
+     "features": [
+      "CF-R1"
+     ]
+    },
+    "추천 기준과 노출 건수": {
+     "id": "01.2",
+     "number": 2,
+     "features": [
+      "REC-01",
+      "REC-02",
+      "REC-05"
+     ]
+    },
+    "마감 확인과 북마크": {
+     "id": "01.3",
+     "number": 3,
+     "features": [
+      "JOB-03",
+      "JOB-04"
+     ]
+    },
+    "직무를 눌러 상세 열기": {
+     "id": "01.4",
+     "number": 4,
+     "features": [
+      "JOB-03"
+     ]
+    },
+    "공고의 업무와 추천 이유": {
+     "id": "01.5",
+     "number": 5,
+     "features": [
+      "JOB-03",
+      "REC-04",
+      "REC-05"
+     ]
+    },
+    "조건별 근거 확인": {
+     "id": "01.6",
+     "number": 6,
+     "features": [
+      "CF-C1",
+      "REC-02"
+     ]
+    },
+    "전체 공고로 이동": {
+     "id": "01.7",
+     "number": 7,
+     "features": [
+      "JOB-01",
+      "JOB-02"
+     ]
+    }
+   },
+   "states": [
+    "SCR-HOME-01.ready",
+    "SCR-HOME-01.counts"
+   ]
+  },
+  "chat": {
+   "page": "P02",
+   "pdf": 2,
+   "screen": "SCR-QUESTION-01",
+   "pins": {
+    "대화창 열기": {
+     "id": "02.1",
+     "number": 1,
+     "features": [
+      "CF-Q1"
+     ]
+    },
+    "경험별 대화 진행 상황": {
+     "id": "02.2",
+     "number": 2,
+     "features": [
+      "ANA-03",
+      "CF-Q1"
+     ]
+    },
+    "AI가 먼저 묻는 질문": {
+     "id": "02.3",
+     "number": 3,
+     "features": [
+      "CF-Q1"
+     ]
+    },
+    "내 말로 답하기": {
+     "id": "02.4",
+     "number": 4,
+     "features": [
+      "CF-Q1"
+     ]
+    },
+    "숙련도 판단을 위한 후속 질문": {
+     "id": "02.5",
+     "number": 5,
+     "features": [
+      "CF-Q1"
+     ]
+    },
+    "메시지 입력과 전송": {
+     "id": "02.6",
+     "number": 6,
+     "features": [
+      "CF-Q1"
+     ]
+    },
+    "대화 마치기": {
+     "id": "02.7",
+     "number": 7,
+     "features": [
+      "CF-Q1",
+      "CF-Q2"
+     ]
+    }
+   },
+   "states": [
+    "SCR-QUESTION-01.chat",
+    "SCR-QUESTION-01.invalid"
+   ]
+  },
+  "summary": {
+   "page": "P03",
+   "pdf": 3,
+   "screen": "SCR-QUESTION-01",
+   "pins": {
+    "AI가 심화를 제안한 이유": {
+     "id": "03.1",
+     "number": 1,
+     "features": [
+      "CF-Q1",
+      "PRO-03"
+     ]
+    },
+    "숙련도 바로 수정 · user_skill": {
+     "id": "03.2",
+     "number": 2,
+     "features": [
+      "PRO-03"
+     ]
+    },
+    "프로젝트에 추가할 내용": {
+     "id": "03.3",
+     "number": 3,
+     "features": [
+      "CF-Q2",
+      "PRO-02"
+     ]
+    },
+    "다음 경험 이야기하기 · 선택": {
+     "id": "03.4",
+     "number": 4,
+     "features": [
+      "CF-Q1",
+      "CF-Q2"
+     ]
+    },
+    "저장 후 예상 추천 공고": {
+     "id": "03.5",
+     "number": 5,
+     "features": [
+      "CF-Q2",
+      "REC-05"
+     ]
+    },
+    "프로필 저장하고 추천 변화 보기": {
+     "id": "03.6",
+     "number": 6,
+     "features": [
+      "ANA-04",
+      "CF-Q2",
+      "REC-06"
+     ]
+    }
+   },
+   "states": [
+    "SCR-QUESTION-01.finished"
+   ]
+  },
+  "coach": {
+   "page": "P04",
+   "pdf": 4,
+   "screen": "SCR-QUESTION-01",
+   "pins": {
+    "코치 대화창 열기": {
+     "id": "04.1",
+     "number": 1,
+     "features": [
+      "CF-Q1"
+     ]
+    },
+    "관련 공고와 질문 연결": {
+     "id": "04.2",
+     "number": 2,
+     "features": [
+      "CF-Q1",
+      "CF-R1"
+     ]
+    },
+    "자료에 없는 개인 역할 확인": {
+     "id": "04.3",
+     "number": 3,
+     "features": [
+      "CF-Q1"
+     ]
+    },
+    "직접 쓴 답변이 판단 근거": {
+     "id": "04.4",
+     "number": 4,
+     "features": [
+      "CF-Q1"
+     ]
+    },
+    "후속 대화의 방향 변경": {
+     "id": "04.5",
+     "number": 5,
+     "features": [
+      "CF-Q1"
+     ]
+    },
+    "종료 시점에 일괄 처리": {
+     "id": "04.6",
+     "number": 6,
+     "features": [
+      "CF-Q2"
+     ]
+    }
+   },
+   "states": [
+    "SCR-HOME-01.resumeReview",
+    "SCR-QUESTION-01.coach"
+   ]
+  },
+  "job": {
+   "page": "P05",
+   "pdf": 5,
+   "screen": "SCR-JOB-02",
+   "pins": {
+    "이전 질문으로 복귀": {
+     "id": "05.1",
+     "number": 1,
+     "features": [
+      "CF-Q1",
+      "JOB-03"
+     ]
+    },
+    "회사명과 마감 옆 북마크": {
+     "id": "05.2",
+     "number": 2,
+     "features": [
+      "JOB-03",
+      "JOB-04"
+     ]
+    },
+    "직무와 근무 조건": {
+     "id": "05.3",
+     "number": 3,
+     "features": [
+      "JOB-03"
+     ]
+    },
+    "AI 추천 이유": {
+     "id": "05.4",
+     "number": 4,
+     "features": [
+      "REC-04",
+      "REC-05"
+     ]
+    },
+    "오른쪽 조건별 근거": {
+     "id": "05.5",
+     "number": 5,
+     "features": [
+      "CF-C1",
+      "REC-02"
+     ]
+    },
+    "본문 구간 이동": {
+     "id": "05.6",
+     "number": 6,
+     "features": [
+      "JOB-03"
+     ]
+    },
+    "주요 업무와 조건 원문": {
+     "id": "05.7",
+     "number": 7,
+     "features": [
+      "BAT-03",
+      "JOB-03"
+     ]
+    }
+   },
+   "states": [
+    "SCR-JOB-02.info",
+    "SCR-JOB-02.failed"
+   ]
+  },
+  "fit": {
+   "page": "P06",
+   "pdf": 6,
+   "screen": "SCR-JOB-02",
+   "pins": {
+    "희망 조건과 공고 비교": {
+     "id": "06.1",
+     "number": 1,
+     "features": [
+      "JOB-03",
+      "PRO-01",
+      "REC-02"
+     ]
+    },
+    "필수 2개 중 2개 충족": {
+     "id": "06.2",
+     "number": 2,
+     "features": [
+      "REC-02"
+     ]
+    },
+    "우대 2개 중 2개 충족": {
+     "id": "06.3",
+     "number": 3,
+     "features": [
+      "REC-02",
+      "REC-03"
+     ]
+    },
+    "컬처핏 일부 일치 · 2개 중 1개": {
+     "id": "06.4",
+     "number": 4,
+     "features": [
+      "CF-C1"
+     ]
+    },
+    "기업 원문과 AI 해석": {
+     "id": "06.5",
+     "number": 5,
+     "features": [
+      "BAT-05",
+      "CF-C1"
+     ]
+    },
+    "확인할 점": {
+     "id": "06.6",
+     "number": 6,
+     "features": [
+      "CF-C1"
+     ]
+    }
+   },
+   "states": [
+    "SCR-JOB-02.fit",
+    "SCR-JOB-02.evidence"
+   ]
+  },
+  "company": {
+   "page": "P07",
+   "pdf": 7,
+   "screen": "SCR-JOB-02",
+   "pins": {
+    "기업 소개": {
+     "id": "07.1",
+     "number": 1,
+     "features": [
+      "BAT-02",
+      "JOB-03"
+     ]
+    },
+    "최근 기업 이슈와 개별 공시": {
+     "id": "07.2",
+     "number": 2,
+     "features": [
+      "BAT-04",
+      "BAT-05"
+     ]
+    },
+    "발췌와 출처": {
+     "id": "07.3",
+     "number": 3,
+     "features": [
+      "BAT-04"
+     ]
+    },
+    "AI 요약과 해석": {
+     "id": "07.4",
+     "number": 4,
+     "features": [
+      "BAT-04"
+     ]
+    },
+    "공개 자기소개서 문항": {
+     "id": "07.5",
+     "number": 5,
+     "features": [
+      "BAT-03"
+     ]
+    },
+    "읽은 뒤 원래 위치로": {
+     "id": "07.6",
+     "number": 6,
+     "features": [
+      "JOB-03"
+     ]
+    }
+   },
+   "states": [
+    "SCR-JOB-02.company"
+   ]
+  },
+  "login": {
+   "page": "P08",
+   "pdf": 8,
+   "screen": "SCR-AUTH-01",
+   "pins": {
+    "이메일": {
+     "id": "08.1",
+     "number": 1,
+     "features": [
+      "ACC-01"
+     ]
+    },
+    "비밀번호": {
+     "id": "08.2",
+     "number": 2,
+     "features": [
+      "ACC-01"
+     ]
+    },
+    "확인값": {
+     "id": "08.3",
+     "number": 3,
+     "features": [
+      "ACC-01"
+     ]
+    },
+    "기존 계정": {
+     "id": "08.4",
+     "number": 4,
+     "features": [
+      "ACC-02"
+     ]
+    },
+    "완료": {
+     "id": "08.5",
+     "number": 5,
+     "features": [
+      "ACC-01"
+     ]
+    }
+   },
+   "states": [
+    "SCR-AUTH-01.invalid",
+    "SCR-AUTH-01.signup"
+   ]
+  },
+  "signin": {
+   "page": "P09",
+   "pdf": 9,
+   "screen": "SCR-AUTH-01",
+   "pins": {
+    "계정 식별": {
+     "id": "09.1",
+     "number": 1,
+     "features": [
+      "ACC-02"
+     ]
+    },
+    "비밀 확인": {
+     "id": "09.2",
+     "number": 2,
+     "features": [
+      "ACC-02"
+     ]
+    },
+    "실패 문구": {
+     "id": "09.3",
+     "number": 3,
+     "features": [
+      "ACC-02"
+     ]
+    },
+    "복귀": {
+     "id": "09.4",
+     "number": 4,
+     "features": [
+      "JOB-04"
+     ]
+    }
+   },
+   "states": [
+    "SCR-AUTH-01.invalid",
+    "SCR-AUTH-01.expired"
+   ]
+  },
+  "exit": {
+   "page": "P10",
+   "pdf": 10,
+   "screen": "SCR-AUTH-02",
+   "pins": {
+    "삭제 영향": {
+     "id": "10.1",
+     "number": 1,
+     "features": [
+      "ACC-04"
+     ]
+    },
+    "대기 취소": {
+     "id": "10.2",
+     "number": 2,
+     "features": [
+      "ACC-04"
+     ]
+    },
+    "재인증": {
+     "id": "10.3",
+     "number": 3,
+     "features": [
+      "ACC-04"
+     ]
+    },
+    "실행": {
+     "id": "10.4",
+     "number": 4,
+     "features": [
+      "ACC-04"
+     ]
+    }
+   },
+   "states": [
+    "SCR-AUTH-02.cancel",
+    "SCR-AUTH-02.withdraw"
+   ]
+  },
+  "jobs": {
+   "page": "P11",
+   "pdf": 11,
+   "screen": "SCR-JOB-01",
+   "pins": {
+    "검색": {
+     "id": "11.1",
+     "number": 1,
+     "features": [
+      "JOB-01"
+     ]
+    },
+    "상세 필터": {
+     "id": "11.2",
+     "number": 2,
+     "features": [
+      "JOB-01"
+     ]
+    },
+    "초기화와 정렬": {
+     "id": "11.3",
+     "number": 3,
+     "features": [
+      "JOB-02"
+     ]
+    },
+    "컬처핏 비교": {
+     "id": "11.4",
+     "number": 4,
+     "features": [
+      "CF-C1"
+     ]
+    },
+    "공고 행": {
+     "id": "11.5",
+     "number": 5,
+     "features": [
+      "JOB-03"
+     ]
+    }
+   },
+   "states": [
+    "SCR-JOB-01.list",
+    "SCR-JOB-01.refresh"
+   ]
+  },
+  "saved": {
+   "page": "P12",
+   "pdf": 12,
+   "screen": "SCR-SAVE-01",
+   "pins": {
+    "보관 범위": {
+     "id": "12.1",
+     "number": 1,
+     "features": [
+      "JOB-04"
+     ]
+    },
+    "공통 비교 표시": {
+     "id": "12.2",
+     "number": 2,
+     "features": [
+      "JOB-02",
+      "JOB-04",
+      "CF-C1"
+     ]
+    },
+    "해제": {
+     "id": "12.3",
+     "number": 3,
+     "features": [
+      "JOB-04"
+     ]
+    },
+    "마감": {
+     "id": "12.4",
+     "number": 4,
+     "features": [
+      "NTF-03"
+     ]
+    }
+   },
+   "states": [
+    "SCR-SAVE-01.list",
+    "SCR-SAVE-01.toggle"
+   ]
+  },
+  "analysis": {
+   "page": "P13",
+   "pdf": 13,
+   "screen": "SCR-ANA-01",
+   "pins": {
+    "단계": {
+     "id": "13.1",
+     "number": 1,
+     "features": [
+      "ANA-01"
+     ]
+    },
+    "주소 또는 파일": {
+     "id": "13.2",
+     "number": 2,
+     "features": [
+      "ANA-01"
+     ]
+    },
+    "데모 자료": {
+     "id": "13.3",
+     "number": 3,
+     "features": [
+      "ANA-01"
+     ]
+    },
+    "제거": {
+     "id": "13.4",
+     "number": 4,
+     "features": [
+      "CF-D1"
+     ]
+    },
+    "분석 시작": {
+     "id": "13.5",
+     "number": 5,
+     "features": [
+      "ANA-02"
+     ]
+    }
+   },
+   "states": [
+    "SCR-ANA-01.empty",
+    "SCR-ANA-01.select"
+   ]
+  },
+  "running": {
+   "page": "P14",
+   "pdf": 14,
+   "screen": "SCR-ANA-02",
+   "pins": {
+    "재사용": {
+     "id": "14.1",
+     "number": 1,
+     "features": [
+      "CF-R2"
+     ]
+    },
+    "실행 중": {
+     "id": "14.2",
+     "number": 2,
+     "features": [
+      "ANA-02"
+     ]
+    },
+    "대기": {
+     "id": "14.3",
+     "number": 3,
+     "features": [
+      "ANA-02"
+     ]
+    },
+    "지연": {
+     "id": "14.4",
+     "number": 4,
+     "features": [
+      "ANA-02"
+     ]
+    },
+    "취소와 복귀": {
+     "id": "14.5",
+     "number": 5,
+     "features": [
+      "ANA-05"
+     ]
+    }
+   },
+   "states": [
+    "SCR-ANA-02.running",
+    "SCR-ANA-02.delayed"
+   ]
+  },
+  "retry": {
+   "page": "P15",
+   "pdf": 15,
+   "screen": "SCR-ANA-02",
+   "pins": {
+    "실패 지점": {
+     "id": "15.1",
+     "number": 1,
+     "features": [
+      "ANA-05"
+     ]
+    },
+    "완료 항목": {
+     "id": "15.2",
+     "number": 2,
+     "features": [
+      "CF-R2"
+     ]
+    },
+    "게시 조건": {
+     "id": "15.3",
+     "number": 3,
+     "features": [
+      "ANA-03"
+     ]
+    },
+    "재시도": {
+     "id": "15.4",
+     "number": 4,
+     "features": [
+      "ANA-05"
+     ]
+    }
+   },
+   "states": [
+    "SCR-ANA-02.failed",
+    "SCR-ANA-03.invalid"
+   ]
+  },
+  "result": {
+   "page": "P16",
+   "pdf": 16,
+   "screen": "SCR-ANA-03",
+   "pins": {
+    "현재 단계": {
+     "id": "16.1",
+     "number": 1,
+     "features": [
+      "ANA-03"
+     ]
+    },
+    "추가 질문": {
+     "id": "16.2",
+     "number": 2,
+     "features": [
+      "CF-Q1"
+     ]
+    },
+    "프로젝트와 업무 삭제": {
+     "id": "16.3",
+     "number": 3,
+     "features": [
+      "PRO-02"
+     ]
+    },
+    "기술 단계": {
+     "id": "16.4",
+     "number": 4,
+     "features": [
+      "PRO-03"
+     ]
+    },
+    "기술 선택과 정정": {
+     "id": "16.5",
+     "number": 5,
+     "features": [
+      "ANA-03",
+      "PRO-03"
+     ]
+    }
+   },
+   "states": [
+    "SCR-ANA-03.result",
+    "SCR-ANA-03.unknown",
+    "SCR-ANA-03.invalid"
+   ]
+  },
+  "metrics": {
+   "page": "P17",
+   "pdf": 17,
+   "screen": "SCR-ANA-03",
+   "pins": {
+    "희망 조건": {
+     "id": "17.1",
+     "number": 1,
+     "features": [
+      "PRO-01"
+     ]
+    },
+    "자격과 어학": {
+     "id": "17.2",
+     "number": 2,
+     "features": [
+      "PRO-04"
+     ]
+    },
+    "정량 성과": {
+     "id": "17.3",
+     "number": 3,
+     "features": [
+      "ANA-03"
+     ]
+    },
+    "산식": {
+     "id": "17.4",
+     "number": 4,
+     "features": [
+      "ANA-03"
+     ]
+    },
+    "AI 해석": {
+     "id": "17.5",
+     "number": 5,
+     "features": [
+      "ANA-03"
+     ]
+    }
+   },
+   "states": [
+    "SCR-ANA-03.metrics"
+   ]
+  },
+  "review": {
+   "page": "P18",
+   "pdf": 18,
+   "screen": "SCR-REV-01",
+   "pins": {
+    "포함": {
+     "id": "18.1",
+     "number": 1,
+     "features": [
+      "ANA-04"
+     ]
+    },
+    "수정": {
+     "id": "18.2",
+     "number": 2,
+     "features": [
+      "PRO-03"
+     ]
+    },
+    "직접값 보호": {
+     "id": "18.3",
+     "number": 3,
+     "features": [
+      "PRO-05"
+     ]
+    },
+    "미확정": {
+     "id": "18.4",
+     "number": 4,
+     "features": [
+      "ANA-04"
+     ]
+    },
+    "예상 변화": {
+     "id": "18.5",
+     "number": 5,
+     "features": [
+      "REC-03"
+     ]
+    },
+    "최종 반영": {
+     "id": "18.6",
+     "number": 6,
+     "features": [
+      "ANA-04"
+     ]
+    }
+   },
+   "states": [
+    "SCR-HOME-01.resumeReview",
+    "SCR-REV-01.summary"
+   ]
+  },
+  "done": {
+   "page": "P19",
+   "pdf": 19,
+   "screen": "SCR-REV-01",
+   "pins": {
+    "저장 결과": {
+     "id": "19.1",
+     "number": 1,
+     "features": [
+      "REC-06"
+     ]
+    },
+    "건수": {
+     "id": "19.2",
+     "number": 2,
+     "features": [
+      "REC-05"
+     ]
+    },
+    "신규 추천": {
+     "id": "19.3",
+     "number": 3,
+     "features": [
+      "REC-05"
+     ]
+    },
+    "근거": {
+     "id": "19.4",
+     "number": 4,
+     "features": [
+      "REC-02"
+     ]
+    },
+    "기존 공고": {
+     "id": "19.5",
+     "number": 5,
+     "features": [
+      "REC-05"
+     ]
+    }
+   },
+   "states": [
+    "SCR-HOME-01.changed",
+    "SCR-REV-01.complete"
+   ]
+  },
+  "my0": {
+   "page": "P20",
+   "pdf": 20,
+   "screen": "SCR-MY-01",
+   "pins": {
+    "탭 이동": {
+     "id": "20.1",
+     "number": 1,
+     "features": [
+      "CF-D2"
+     ]
+    },
+    "직무와 이름": {
+     "id": "20.2",
+     "number": 2,
+     "features": [
+      "PRO-01"
+     ]
+    },
+    "경력과 연봉": {
+     "id": "20.3",
+     "number": 3,
+     "features": [
+      "PRO-01"
+     ]
+    },
+    "지역": {
+     "id": "20.4",
+     "number": 4,
+     "features": [
+      "PRO-01"
+     ]
+    },
+    "변경 취소와 저장": {
+     "id": "20.5",
+     "number": 5,
+     "features": [
+      "PRO-05"
+     ]
+    }
+   },
+   "states": [
+    "SCR-MY-01.blank",
+    "SCR-MY-01.invalid",
+    "SCR-MY-01.conflict",
+    "SCR-MY-01.save"
+   ]
+  },
+  "salary": {
+   "page": "P21",
+   "pdf": 21,
+   "screen": "SCR-MY-01",
+   "pins": {
+    "금액": {
+     "id": "21.1",
+     "number": 1,
+     "features": [
+      "PRO-01"
+     ]
+    },
+    "미공개 포함": {
+     "id": "21.2",
+     "number": 2,
+     "features": [
+      "PRO-01"
+     ]
+    },
+    "협의 구간": {
+     "id": "21.3",
+     "number": 3,
+     "features": [
+      "REC-02"
+     ]
+    },
+    "탐색과 구별": {
+     "id": "21.4",
+     "number": 4,
+     "features": [
+      "JOB-01"
+     ]
+    },
+    "저장": {
+     "id": "21.5",
+     "number": 5,
+     "features": [
+      "PRO-05"
+     ]
+    }
+   },
+   "states": [
+    "SCR-MY-01.invalid",
+    "SCR-MY-01.salary"
+   ]
+  },
+  "my1": {
+   "page": "P22",
+   "pdf": 22,
+   "screen": "SCR-MY-02",
+   "pins": {
+    "새 프로젝트": {
+     "id": "22.1",
+     "number": 1,
+     "features": [
+      "PRO-02"
+     ]
+    },
+    "개인 업무": {
+     "id": "22.2",
+     "number": 2,
+     "features": [
+      "PRO-02"
+     ]
+    },
+    "포함 선택": {
+     "id": "22.3",
+     "number": 3,
+     "features": [
+      "PRO-02"
+     ]
+    },
+    "기술 연결": {
+     "id": "22.4",
+     "number": 4,
+     "features": [
+      "PRO-03"
+     ]
+    },
+    "삭제 범위": {
+     "id": "22.5",
+     "number": 5,
+     "features": [
+      "PRO-02",
+      "PRO-03"
+     ]
+    }
+   },
+   "states": [
+    "SCR-MY-02.empty",
+    "SCR-MY-02.cancel"
+   ]
+  },
+  "my2": {
+   "page": "P23",
+   "pdf": 23,
+   "screen": "SCR-MY-03",
+   "pins": {
+    "단계 안내": {
+     "id": "23.1",
+     "number": 1,
+     "features": [
+      "PRO-03"
+     ]
+    },
+    "단계 수정": {
+     "id": "23.2",
+     "number": 2,
+     "features": [
+      "PRO-03"
+     ]
+    },
+    "근거 보기": {
+     "id": "23.3",
+     "number": 3,
+     "features": [
+      "PRO-03"
+     ]
+    },
+    "재확인": {
+     "id": "23.4",
+     "number": 4,
+     "features": [
+      "PRO-05"
+     ]
+    },
+    "전체 삭제": {
+     "id": "23.5",
+     "number": 5,
+     "features": [
+      "PRO-03"
+     ]
+    }
+   },
+   "states": [
+    "SCR-MY-03.unknown"
+   ]
+  },
+  "my3": {
+   "page": "P24",
+   "pdf": 24,
+   "screen": "SCR-MY-04",
+   "pins": {
+    "자격 등록": {
+     "id": "24.1",
+     "number": 1,
+     "features": [
+      "PRO-04"
+     ]
+    },
+    "출처": {
+     "id": "24.2",
+     "number": 2,
+     "features": [
+      "CF-D1"
+     ]
+    },
+    "어학 추가": {
+     "id": "24.3",
+     "number": 3,
+     "features": [
+      "PRO-04"
+     ]
+    },
+    "수정": {
+     "id": "24.4",
+     "number": 4,
+     "features": [
+      "PRO-04"
+     ]
+    },
+    "저장": {
+     "id": "24.5",
+     "number": 5,
+     "features": [
+      "PRO-04"
+     ]
+    }
+   },
+   "states": [
+    "SCR-MY-04.empty"
+   ]
+  },
+  "my4": {
+   "page": "P25",
+   "pdf": 25,
+   "screen": "SCR-NTF-01",
+   "pins": {
+    "연결": {
+     "id": "25.1",
+     "number": 1,
+     "features": [
+      "NTF-01"
+     ]
+    },
+    "수신 설정": {
+     "id": "25.2",
+     "number": 2,
+     "features": [
+      "NTF-01"
+     ]
+    },
+    "메시지 예시": {
+     "id": "25.3",
+     "number": 3,
+     "features": [
+      "NTF-02"
+     ]
+    },
+    "로그아웃": {
+     "id": "25.4",
+     "number": 4,
+     "features": [
+      "ACC-03"
+     ]
+    },
+    "회원 탈퇴": {
+     "id": "25.5",
+     "number": 5,
+     "features": [
+      "ACC-04"
+     ]
+    }
+   },
+   "states": [
+    "SCR-NTF-01.off"
+   ]
+  },
+  "channel": {
+   "page": "P26",
+   "pdf": 26,
+   "screen": "SCR-NTF-01",
+   "pins": {
+    "카카오": {
+     "id": "26.1",
+     "number": 1,
+     "features": [
+      "NTF-01"
+     ]
+    },
+    "이메일": {
+     "id": "26.2",
+     "number": 2,
+     "features": [
+      "CF-N1"
+     ]
+    },
+    "추천": {
+     "id": "26.3",
+     "number": 3,
+     "features": [
+      "NTF-02"
+     ]
+    },
+    "마감": {
+     "id": "26.4",
+     "number": 4,
+     "features": [
+      "NTF-03"
+     ]
+    },
+    "예시": {
+     "id": "26.5",
+     "number": 5,
+     "features": [
+      "NTF-04"
+     ]
+    },
+    "적용": {
+     "id": "26.6",
+     "number": 6,
+     "features": [
+      "NTF-01"
+     ]
+    }
+   },
+   "states": []
+  },
+  "empty": {
+   "page": "P27",
+   "pdf": 27,
+   "screen": "SCR-HOME-01",
+   "pins": {
+    "희망 설정": {
+     "id": "27.1",
+     "number": 1,
+     "features": [
+      "REC-01"
+     ]
+    },
+    "코치": {
+     "id": "27.2",
+     "number": 2,
+     "features": [
+      "CF-R1"
+     ]
+    },
+    "판정": {
+     "id": "27.3",
+     "number": 3,
+     "features": [
+      "REC-02"
+     ]
+    },
+    "탐색": {
+     "id": "27.4",
+     "number": 4,
+     "features": [
+      "REC-05"
+     ]
+    }
+   },
+   "states": [
+    "SCR-HOME-01.zero",
+    "SCR-HOME-01.insufficient",
+    "SCR-HOME-01.counts",
+    "SCR-NTF-01.empty"
+   ]
+  },
+  "proof": {
+   "page": "P28",
+   "pdf": 28,
+   "screen": "SCR-HOME-01",
+   "pins": {
+    "비교 대상": {
+     "id": "28.1",
+     "number": 1,
+     "features": [
+      "JOB-03",
+      "REC-02"
+     ]
+    },
+    "필수조건별 판정": {
+     "id": "28.2",
+     "number": 2,
+     "features": [
+      "JOB-03",
+      "REC-02"
+     ]
+    },
+    "사용 근거": {
+     "id": "28.3",
+     "number": 3,
+     "features": [
+      "JOB-03",
+      "REC-02"
+     ]
+    },
+    "같은 카드로 복귀": {
+     "id": "28.4",
+     "number": 4,
+     "features": [
+      "JOB-03",
+      "REC-02"
+     ]
+    }
+   },
+   "states": [
+    "SCR-HOME-01.proof",
+    "SCR-JOB-02.evidence"
+   ]
+  },
+  "duty": {
+   "page": "P29",
+   "pdf": 29,
+   "screen": "SCR-MY-02",
+   "pins": {
+    "업무별 역할": {
+     "id": "29.1",
+     "number": 1,
+     "features": [
+      "PRO-02",
+      "PRO-03"
+     ]
+    },
+    "기술 연결과 해제": {
+     "id": "29.2",
+     "number": 2,
+     "features": [
+      "PRO-02",
+      "PRO-03"
+     ]
+    },
+    "활용 근거": {
+     "id": "29.3",
+     "number": 3,
+     "features": [
+      "PRO-02",
+      "PRO-03"
+     ]
+    },
+    "저장 위치": {
+     "id": "29.4",
+     "number": 4,
+     "features": [
+      "PRO-02",
+      "PRO-03"
+     ]
+    },
+    "취소와 삭제": {
+     "id": "29.5",
+     "number": 5,
+     "features": [
+      "PRO-02",
+      "PRO-03"
+     ]
+    }
+   },
+   "states": [
+    "SCR-ANA-03.edit",
+    "SCR-MY-02.invalid",
+    "SCR-MY-02.cancel",
+    "SCR-MY-02.edit"
+   ]
+  },
+  "correct": {
+   "page": "P30",
+   "pdf": 30,
+   "screen": "SCR-QUESTION-01",
+   "pins": {
+    "한 번에 한 가지 질문": {
+     "id": "30.1",
+     "number": 1,
+     "features": [
+      "CF-Q1",
+      "CF-Q2"
+     ]
+    },
+    "정정 가능한 원답": {
+     "id": "30.2",
+     "number": 2,
+     "features": [
+      "CF-Q1",
+      "CF-Q2"
+     ]
+    },
+    "직접 구현에서 측정으로": {
+     "id": "30.3",
+     "number": 3,
+     "features": [
+      "CF-Q1",
+      "CF-Q2"
+     ]
+    },
+    "수정 전송": {
+     "id": "30.4",
+     "number": 4,
+     "features": [
+      "CF-Q1",
+      "CF-Q2"
+     ]
+    }
+   },
+   "states": [
+    "SCR-QUESTION-01.edit"
+   ]
+  },
+  "conflict": {
+   "page": "P31",
+   "pdf": 31,
+   "screen": "SCR-REV-01",
+   "pins": {
+    "저장 중 다른 창의 변경": {
+     "id": "31.1",
+     "number": 1,
+     "features": [
+      "ANA-04",
+      "PRO-05"
+     ]
+    },
+    "두 값의 출처": {
+     "id": "31.2",
+     "number": 2,
+     "features": [
+      "ANA-04",
+      "PRO-05"
+     ]
+    },
+    "연결된 항목 보류": {
+     "id": "31.3",
+     "number": 3,
+     "features": [
+      "ANA-04",
+      "PRO-05"
+     ]
+    },
+    "선택 후 다시 검토": {
+     "id": "31.4",
+     "number": 4,
+     "features": [
+      "ANA-04",
+      "PRO-05"
+     ]
+    }
+   },
+   "states": [
+    "SCR-REV-01.conflict",
+    "SCR-MY-01.conflict"
+   ]
+  },
+  "follow": {
+   "page": "P32",
+   "pdf": 32,
+   "screen": "SCR-QUESTION-01",
+   "pins": {
+    "정정한 역할": {
+     "id": "32.1",
+     "number": 1,
+     "features": [
+      "CF-Q1",
+      "CF-Q2"
+     ]
+    },
+    "이전 답변 무효화": {
+     "id": "32.2",
+     "number": 2,
+     "features": [
+      "CF-Q1",
+      "CF-Q2"
+     ]
+    },
+    "맥락에 맞춘 후속 질문": {
+     "id": "32.3",
+     "number": 3,
+     "features": [
+      "CF-Q1",
+      "CF-Q2"
+     ]
+    },
+    "종료 전 편집": {
+     "id": "32.4",
+     "number": 4,
+     "features": [
+      "CF-Q1",
+      "CF-Q2"
+     ]
+    }
+   },
+   "states": [
+    "SCR-QUESTION-01.stale"
+   ]
+  },
+  "normal": {
+   "page": "P33",
+   "pdf": 33,
+   "screen": "SCR-AUTH-01",
+   "pins": {
+    "이메일": {
+     "id": "33.1",
+     "number": 1,
+     "features": [
+      "ACC-01",
+      "ACC-02"
+     ]
+    },
+    "비밀번호": {
+     "id": "33.2",
+     "number": 2,
+     "features": [
+      "ACC-01",
+      "ACC-02"
+     ]
+    },
+    "로그인 후 돌아갈 곳": {
+     "id": "33.3",
+     "number": 3,
+     "features": [
+      "ACC-01",
+      "ACC-02"
+     ]
+    },
+    "로그인": {
+     "id": "33.4",
+     "number": 4,
+     "features": [
+      "ACC-01",
+      "ACC-02"
+     ]
+    }
+   },
+   "states": [
+    "SCR-AUTH-01.expired",
+    "SCR-AUTH-01.signin"
+   ]
+  },
+  "intent": {
+   "page": "P34",
+   "pdf": 34,
+   "screen": "SCR-AUTH-01",
+   "pins": {
+    "저장할 공고": {
+     "id": "34.1",
+     "number": 1,
+     "features": [
+      "ACC-02",
+      "JOB-04"
+     ]
+    },
+    "모집 상태": {
+     "id": "34.2",
+     "number": 2,
+     "features": [
+      "ACC-02",
+      "JOB-04"
+     ]
+    },
+    "마감 알림": {
+     "id": "34.3",
+     "number": 3,
+     "features": [
+      "ACC-02",
+      "JOB-04"
+     ]
+    },
+    "공고 저장": {
+     "id": "34.4",
+     "number": 4,
+     "features": [
+      "ACC-02",
+      "JOB-04"
+     ]
+    }
+   },
+   "states": [
+    "SCR-AUTH-01.confirmSave",
+    "SCR-SAVE-01.toggle"
+   ]
+  },
+  "start": {
+   "page": "P35",
+   "pdf": 35,
+   "screen": "SCR-HOME-01",
+   "pins": {
+    "희망 조건": {
+     "id": "35.1",
+     "number": 1,
+     "features": [
+      "PRO-02",
+      "REC-01"
+     ]
+    },
+    "직접 입력": {
+     "id": "35.2",
+     "number": 2,
+     "features": [
+      "PRO-02",
+      "REC-01"
+     ]
+    },
+    "자료로 시작": {
+     "id": "35.3",
+     "number": 3,
+     "features": [
+      "PRO-02",
+      "REC-01"
+     ]
+    },
+    "직접 업무 입력": {
+     "id": "35.4",
+     "number": 4,
+     "features": [
+      "PRO-02",
+      "REC-01"
+     ]
+    }
+   },
+   "states": [
+    "SCR-HOME-01.new",
+    "SCR-HOME-01.insufficient"
+   ]
+  },
+  "refresh": {
+   "page": "P36",
+   "pdf": 36,
+   "screen": "SCR-HOME-01",
+   "pins": {
+    "변경 저장": {
+     "id": "36.1",
+     "number": 1,
+     "features": [
+      "REC-01",
+      "REC-06"
+     ]
+    },
+    "추천 계산 중": {
+     "id": "36.2",
+     "number": 2,
+     "features": [
+      "REC-01",
+      "REC-06"
+     ]
+    },
+    "이전 결과": {
+     "id": "36.3",
+     "number": 3,
+     "features": [
+      "REC-01",
+      "REC-06"
+     ]
+    },
+    "전체 공고 보기": {
+     "id": "36.4",
+     "number": 4,
+     "features": [
+      "REC-01",
+      "REC-06"
+     ]
+    }
+   },
+   "states": [
+    "SCR-HOME-01.pending"
+   ]
+  },
+  "refreshFail": {
+   "page": "P37",
+   "pdf": 37,
+   "screen": "SCR-HOME-01",
+   "pins": {
+    "저장 완료": {
+     "id": "37.1",
+     "number": 1,
+     "features": [
+      "REC-04",
+      "REC-06"
+     ]
+    },
+    "직무 비교 실패": {
+     "id": "37.2",
+     "number": 2,
+     "features": [
+      "REC-04",
+      "REC-06"
+     ]
+    },
+    "이전 추천": {
+     "id": "37.3",
+     "number": 3,
+     "features": [
+      "REC-04",
+      "REC-06"
+     ]
+    },
+    "추천 다시 계산": {
+     "id": "37.4",
+     "number": 4,
+     "features": [
+      "REC-04",
+      "REC-06"
+     ]
+    }
+   },
+   "states": [
+    "SCR-HOME-01.failed"
+   ]
+  },
+  "criteria": {
+   "page": "P38",
+   "pdf": 38,
+   "screen": "SCR-HOME-01",
+   "pins": {
+    "필수조건": {
+     "id": "38.1",
+     "number": 1,
+     "features": [
+      "REC-02",
+      "REC-04",
+      "REC-05"
+     ]
+    },
+    "우대조건": {
+     "id": "38.2",
+     "number": 2,
+     "features": [
+      "REC-02",
+      "REC-04",
+      "REC-05"
+     ]
+    },
+    "컬처핏": {
+     "id": "38.3",
+     "number": 3,
+     "features": [
+      "REC-02",
+      "REC-04",
+      "REC-05"
+     ]
+    },
+    "근거 보기": {
+     "id": "38.4",
+     "number": 4,
+     "features": [
+      "REC-02",
+      "REC-04",
+      "REC-05"
+     ]
+    }
+   },
+   "states": [
+    "SCR-HOME-01.criteria"
+   ]
+  },
+  "delta": {
+   "page": "P39",
+   "pdf": 39,
+   "screen": "SCR-HOME-01",
+   "pins": {
+    "새로 추천": {
+     "id": "39.1",
+     "number": 1,
+     "features": [
+      "REC-05",
+      "REC-06"
+     ]
+    },
+    "순위 변경": {
+     "id": "39.2",
+     "number": 2,
+     "features": [
+      "REC-05",
+      "REC-06"
+     ]
+    },
+    "제외": {
+     "id": "39.3",
+     "number": 3,
+     "features": [
+      "REC-05",
+      "REC-06"
+     ]
+    },
+    "추천 홈으로": {
+     "id": "39.4",
+     "number": 4,
+     "features": [
+      "REC-05",
+      "REC-06"
+     ]
+    }
+   },
+   "states": [
+    "SCR-HOME-01.changed"
+   ]
+  },
+  "invalid": {
+   "page": "P40",
+   "pdf": 40,
+   "screen": "SCR-ANA-01",
+   "pins": {
+    "공개 저장소 주소": {
+     "id": "40.1",
+     "number": 1,
+     "features": [
+      "ANA-01",
+      "ANA-02"
+     ]
+    },
+    "이력서 파일": {
+     "id": "40.2",
+     "number": 2,
+     "features": [
+      "ANA-01",
+      "ANA-02"
+     ]
+    },
+    "등록 완료": {
+     "id": "40.3",
+     "number": 3,
+     "features": [
+      "ANA-01",
+      "ANA-02"
+     ]
+    },
+    "입력 다시 확인": {
+     "id": "40.4",
+     "number": 4,
+     "features": [
+      "ANA-01",
+      "ANA-02"
+     ]
+    }
+   },
+   "states": [
+    "SCR-ANA-01.invalid"
+   ]
+  },
+  "remove": {
+   "page": "P41",
+   "pdf": 41,
+   "screen": "SCR-ANA-01",
+   "pins": {
+    "함께 사라지는 내용": {
+     "id": "41.1",
+     "number": 1,
+     "features": [
+      "CF-D1",
+      "PRO-04"
+     ]
+    },
+    "남는 내용": {
+     "id": "41.2",
+     "number": 2,
+     "features": [
+      "CF-D1",
+      "PRO-04"
+     ]
+    },
+    "추천과 대화": {
+     "id": "41.3",
+     "number": 3,
+     "features": [
+      "CF-D1",
+      "PRO-04"
+     ]
+    },
+    "자료 삭제": {
+     "id": "41.4",
+     "number": 4,
+     "features": [
+      "CF-D1",
+      "PRO-04"
+     ]
+    }
+   },
+   "states": [
+    "SCR-ANA-01.delete"
+   ]
+  },
+  "cancel": {
+   "page": "P42",
+   "pdf": 42,
+   "screen": "SCR-ANA-02",
+   "pins": {
+    "취소된 실행": {
+     "id": "42.1",
+     "number": 1,
+     "features": [
+      "ANA-05",
+      "CF-R2"
+     ]
+    },
+    "등록 자료": {
+     "id": "42.2",
+     "number": 2,
+     "features": [
+      "ANA-05",
+      "CF-R2"
+     ]
+    },
+    "다음 실행": {
+     "id": "42.3",
+     "number": 3,
+     "features": [
+      "ANA-05",
+      "CF-R2"
+     ]
+    },
+    "자료 다시 선택": {
+     "id": "42.4",
+     "number": 4,
+     "features": [
+      "ANA-05",
+      "CF-R2"
+     ]
+    }
+   },
+   "states": [
+    "SCR-ANA-02.cancelled"
+   ]
+  },
+  "measure": {
+   "page": "P43",
+   "pdf": 43,
+   "screen": "SCR-ANA-03",
+   "pins": {
+    "팀의 측정값": {
+     "id": "43.1",
+     "number": 1,
+     "features": [
+      "ANA-03",
+      "CF-Q1"
+     ]
+    },
+    "본인 업무": {
+     "id": "43.2",
+     "number": 2,
+     "features": [
+      "ANA-03",
+      "CF-Q1"
+     ]
+    },
+    "보류 항목": {
+     "id": "43.3",
+     "number": 3,
+     "features": [
+      "ANA-03",
+      "CF-Q1"
+     ]
+    },
+    "추가 질문으로": {
+     "id": "43.4",
+     "number": 4,
+     "features": [
+      "ANA-03",
+      "CF-Q1"
+     ]
+    }
+   },
+   "states": [
+    "SCR-ANA-03.unknown",
+    "SCR-ANA-03.metrics"
+   ]
+  },
+  "sendFail": {
+   "page": "P44",
+   "pdf": 44,
+   "screen": "SCR-QUESTION-01",
+   "pins": {
+    "AI 커리어 코치": {
+     "id": "44.1",
+     "number": 1,
+     "features": [
+      "CF-Q1",
+      "CF-Q2"
+     ]
+    },
+    "보낸 답변": {
+     "id": "44.2",
+     "number": 2,
+     "features": [
+      "CF-Q1",
+      "CF-Q2"
+     ]
+    },
+    "응답 지연": {
+     "id": "44.3",
+     "number": 3,
+     "features": [
+      "CF-Q1",
+      "CF-Q2"
+     ]
+    },
+    "같은 답변 다시 확인": {
+     "id": "44.4",
+     "number": 4,
+     "features": [
+      "CF-Q1",
+      "CF-Q2"
+     ]
+    }
+   },
+   "states": [
+    "SCR-QUESTION-01.invalid",
+    "SCR-QUESTION-01.retry"
+   ]
+  },
+  "resume": {
+   "page": "P45",
+   "pdf": 45,
+   "screen": "SCR-QUESTION-01",
+   "pins": {
+    "이어갈 대화": {
+     "id": "45.1",
+     "number": 1,
+     "features": [
+      "CF-Q1",
+      "CF-Q2"
+     ]
+    },
+    "재개 가능 기한": {
+     "id": "45.2",
+     "number": 2,
+     "features": [
+      "CF-Q1",
+      "CF-Q2"
+     ]
+    },
+    "대화 폐기": {
+     "id": "45.3",
+     "number": 3,
+     "features": [
+      "CF-Q1",
+      "CF-Q2"
+     ]
+    },
+    "대화 이어가기": {
+     "id": "45.4",
+     "number": 4,
+     "features": [
+      "CF-Q1",
+      "CF-Q2"
+     ]
+    }
+   },
+   "states": [
+    "SCR-QUESTION-01.paused"
+   ]
+  },
+  "expiredChat": {
+   "page": "P46",
+   "pdf": 46,
+   "screen": "SCR-QUESTION-01",
+   "pins": {
+    "재개 기한 종료": {
+     "id": "46.1",
+     "number": 1,
+     "features": [
+      "CF-Q1",
+      "CF-Q2"
+     ]
+    },
+    "검토 중인 항목": {
+     "id": "46.2",
+     "number": 2,
+     "features": [
+      "CF-Q1",
+      "CF-Q2"
+     ]
+    },
+    "새 질문": {
+     "id": "46.3",
+     "number": 3,
+     "features": [
+      "CF-Q1",
+      "CF-Q2"
+     ]
+    },
+    "새 대화 시작": {
+     "id": "46.4",
+     "number": 4,
+     "features": [
+      "CF-Q1",
+      "CF-Q2"
+     ]
+    }
+   },
+   "states": [
+    "SCR-QUESTION-01.expired"
+   ]
+  },
+  "item": {
+   "page": "P47",
+   "pdf": 47,
+   "screen": "SCR-REV-01",
+   "pins": {
+    "기존 적용값": {
+     "id": "47.1",
+     "number": 1,
+     "features": [
+      "ANA-04",
+      "PRO-05"
+     ]
+    },
+    "AI 제안": {
+     "id": "47.2",
+     "number": 2,
+     "features": [
+      "ANA-04",
+      "PRO-05"
+     ]
+    },
+    "내 선택": {
+     "id": "47.3",
+     "number": 3,
+     "features": [
+      "ANA-04",
+      "PRO-05"
+     ]
+    },
+    "검토본에 저장": {
+     "id": "47.4",
+     "number": 4,
+     "features": [
+      "ANA-04",
+      "PRO-05"
+     ]
+    }
+   },
+   "states": [
+    "SCR-ANA-03.edit",
+    "SCR-REV-01.item"
+   ]
+  },
+  "preview": {
+   "page": "P48",
+   "pdf": 48,
+   "screen": "SCR-REV-01",
+   "pins": {
+    "현재 적용본": {
+     "id": "48.1",
+     "number": 1,
+     "features": [
+      "ANA-04",
+      "REC-03"
+     ]
+    },
+    "검토본 기준": {
+     "id": "48.2",
+     "number": 2,
+     "features": [
+      "ANA-04",
+      "REC-03"
+     ]
+    },
+    "저장 후 비교": {
+     "id": "48.3",
+     "number": 3,
+     "features": [
+      "ANA-04",
+      "REC-03"
+     ]
+    },
+    "변경 요약으로": {
+     "id": "48.4",
+     "number": 4,
+     "features": [
+      "ANA-04",
+      "REC-03"
+     ]
+    }
+   },
+   "states": [
+    "SCR-REV-01.preview"
+   ]
+  },
+  "discard": {
+   "page": "P49",
+   "pdf": 49,
+   "screen": "SCR-REV-01",
+   "pins": {
+    "삭제할 변경": {
+     "id": "49.1",
+     "number": 1,
+     "features": [
+      "ANA-04",
+      "CF-Q2"
+     ]
+    },
+    "대화": {
+     "id": "49.2",
+     "number": 2,
+     "features": [
+      "ANA-04",
+      "CF-Q2"
+     ]
+    },
+    "그대로 유지": {
+     "id": "49.3",
+     "number": 3,
+     "features": [
+      "ANA-04",
+      "CF-Q2"
+     ]
+    },
+    "검토본 폐기": {
+     "id": "49.4",
+     "number": 4,
+     "features": [
+      "ANA-04",
+      "CF-Q2"
+     ]
+    }
+   },
+   "states": [
+    "SCR-REV-01.discard"
+   ]
+  },
+  "hold": {
+   "page": "P50",
+   "pdf": 50,
+   "screen": "SCR-REV-01",
+   "pins": {
+    "이번에 제외": {
+     "id": "50.1",
+     "number": 1,
+     "features": [
+      "ANA-04",
+      "PRO-05"
+     ]
+    },
+    "직접값 충돌": {
+     "id": "50.2",
+     "number": 2,
+     "features": [
+      "ANA-04",
+      "PRO-05"
+     ]
+    },
+    "연결 보류": {
+     "id": "50.3",
+     "number": 3,
+     "features": [
+      "ANA-04",
+      "PRO-05"
+     ]
+    },
+    "저장할 변경 없음": {
+     "id": "50.4",
+     "number": 4,
+     "features": [
+      "ANA-04",
+      "PRO-05"
+     ]
+    }
+   },
+   "states": [
+    "SCR-QUESTION-01.none",
+    "SCR-REV-01.empty"
+   ]
+  },
+  "failedSave": {
+   "page": "P51",
+   "pdf": 51,
+   "screen": "SCR-REV-01",
+   "pins": {
+    "확인할 요청": {
+     "id": "51.1",
+     "number": 1,
+     "features": [
+      "ANA-04",
+      "CF-Q2"
+     ]
+    },
+    "검토 내용": {
+     "id": "51.2",
+     "number": 2,
+     "features": [
+      "ANA-04",
+      "CF-Q2"
+     ]
+    },
+    "다른 창에서 변경한 경우": {
+     "id": "51.3",
+     "number": 3,
+     "features": [
+      "ANA-04",
+      "CF-Q2"
+     ]
+    },
+    "저장 결과 확인": {
+     "id": "51.4",
+     "number": 4,
+     "features": [
+      "ANA-04",
+      "CF-Q2"
+     ]
+    }
+   },
+   "states": [
+    "SCR-REV-01.failed"
+   ]
+  },
+  "undo": {
+   "page": "P52",
+   "pdf": 52,
+   "screen": "SCR-REV-01",
+   "pins": {
+    "바뀐 사실": {
+     "id": "52.1",
+     "number": 1,
+     "features": [
+      "CF-Q2",
+      "PRO-05"
+     ]
+    },
+    "연결된 변경": {
+     "id": "52.2",
+     "number": 2,
+     "features": [
+      "CF-Q2",
+      "PRO-05"
+     ]
+    },
+    "복구 범위": {
+     "id": "52.3",
+     "number": 3,
+     "features": [
+      "CF-Q2",
+      "PRO-05"
+     ]
+    },
+    "직전 변경 되돌리기": {
+     "id": "52.4",
+     "number": 4,
+     "features": [
+      "CF-Q2",
+      "PRO-05"
+     ]
+    }
+   },
+   "states": [
+    "SCR-REV-01.undo"
+   ]
+  },
+  "actual": {
+   "page": "P53",
+   "pdf": 53,
+   "screen": "SCR-REV-01",
+   "pins": {
+    "저장 성공": {
+     "id": "53.1",
+     "number": 1,
+     "features": [
+      "REC-05",
+      "REC-06"
+     ]
+    },
+    "공개 순위": {
+     "id": "53.2",
+     "number": 2,
+     "features": [
+      "REC-05",
+      "REC-06"
+     ]
+    },
+    "조건별 근거": {
+     "id": "53.3",
+     "number": 3,
+     "features": [
+      "REC-05",
+      "REC-06"
+     ]
+    },
+    "현재 추천 확인": {
+     "id": "53.4",
+     "number": 4,
+     "features": [
+      "REC-05",
+      "REC-06"
+     ]
+    }
+   },
+   "states": [
+    "SCR-REV-01.unchanged"
+   ]
+  },
+  "filter": {
+   "page": "P54",
+   "pdf": 54,
+   "screen": "SCR-JOB-01",
+   "pins": {
+    "직무와 지역": {
+     "id": "54.1",
+     "number": 1,
+     "features": [
+      "JOB-01",
+      "JOB-02"
+     ]
+    },
+    "검색 최저 연봉": {
+     "id": "54.2",
+     "number": 2,
+     "features": [
+      "JOB-01",
+      "JOB-02"
+     ]
+    },
+    "연봉 미공개 포함": {
+     "id": "54.3",
+     "number": 3,
+     "features": [
+      "JOB-01",
+      "JOB-02"
+     ]
+    },
+    "검색 결과 보기": {
+     "id": "54.4",
+     "number": 4,
+     "features": [
+      "JOB-01",
+      "JOB-02"
+     ]
+    }
+   },
+   "states": [
+    "SCR-JOB-01.refresh",
+    "SCR-JOB-01.filters"
+   ]
+  },
+  "noJobs": {
+   "page": "P55",
+   "pdf": 55,
+   "screen": "SCR-JOB-01",
+   "pins": {
+    "검색어": {
+     "id": "55.1",
+     "number": 1,
+     "features": [
+      "JOB-01",
+      "JOB-02"
+     ]
+    },
+    "선택한 필터": {
+     "id": "55.2",
+     "number": 2,
+     "features": [
+      "JOB-01",
+      "JOB-02"
+     ]
+    },
+    "검색 결과 0건": {
+     "id": "55.3",
+     "number": 3,
+     "features": [
+      "JOB-01",
+      "JOB-02"
+     ]
+    },
+    "검색 조건 초기화": {
+     "id": "55.4",
+     "number": 4,
+     "features": [
+      "JOB-01",
+      "JOB-02"
+     ]
+    }
+   },
+   "states": [
+    "SCR-JOB-01.empty"
+   ]
+  },
+  "culture": {
+   "page": "P56",
+   "pdf": 56,
+   "screen": "SCR-JOB-02",
+   "pins": {
+    "직무 근거": {
+     "id": "56.1",
+     "number": 1,
+     "features": [
+      "CF-C1",
+      "JOB-03",
+      "REC-04"
+     ]
+    },
+    "컬처핏   ?": {
+     "id": "56.2",
+     "number": 2,
+     "features": [
+      "CF-C1",
+      "JOB-03",
+      "REC-04"
+     ]
+    },
+    "기업 이슈와 공개 문항": {
+     "id": "56.3",
+     "number": 3,
+     "features": [
+      "CF-C1",
+      "JOB-03",
+      "REC-04"
+     ]
+    },
+    "기업 정보 보기": {
+     "id": "56.4",
+     "number": 4,
+     "features": [
+      "CF-C1",
+      "JOB-03",
+      "REC-04"
+     ]
+    }
+   },
+   "states": [
+    "SCR-JOB-02.missing"
+   ]
+  },
+  "closed": {
+   "page": "P57",
+   "pdf": 57,
+   "screen": "SCR-JOB-02",
+   "pins": {
+    "모집 종료": {
+     "id": "57.1",
+     "number": 1,
+     "features": [
+      "JOB-03",
+      "JOB-04",
+      "NTF-03"
+     ]
+    },
+    "이미 저장한 공고": {
+     "id": "57.2",
+     "number": 2,
+     "features": [
+      "JOB-03",
+      "JOB-04",
+      "NTF-03"
+     ]
+    },
+    "마감 알림": {
+     "id": "57.3",
+     "number": 3,
+     "features": [
+      "JOB-03",
+      "JOB-04",
+      "NTF-03"
+     ]
+    },
+    "저장 해제": {
+     "id": "57.4",
+     "number": 4,
+     "features": [
+      "JOB-03",
+      "JOB-04",
+      "NTF-03"
+     ]
+    }
+   },
+   "states": [
+    "SCR-JOB-02.closed",
+    "SCR-SAVE-01.closed",
+    "SCR-NTF-01.deadline"
+   ]
+  },
+  "gone": {
+   "page": "P58",
+   "pdf": 58,
+   "screen": "SCR-JOB-02",
+   "pins": {
+    "원문을 찾을 수 없음": {
+     "id": "58.1",
+     "number": 1,
+     "features": [
+      "BAT-01",
+      "JOB-03"
+     ]
+    },
+    "목록 복귀": {
+     "id": "58.2",
+     "number": 2,
+     "features": [
+      "BAT-01",
+      "JOB-03"
+     ]
+    },
+    "유사 공고 찾기": {
+     "id": "58.3",
+     "number": 3,
+     "features": [
+      "BAT-01",
+      "JOB-03"
+     ]
+    },
+    "목록으로 돌아가기": {
+     "id": "58.4",
+     "number": 4,
+     "features": [
+      "BAT-01",
+      "JOB-03"
+     ]
+    }
+   },
+   "states": [
+    "SCR-JOB-02.gone"
+   ]
+  },
+  "savedEmpty": {
+   "page": "P59",
+   "pdf": 59,
+   "screen": "SCR-SAVE-01",
+   "pins": {
+    "저장 공고 0건": {
+     "id": "59.1",
+     "number": 1,
+     "features": [
+      "CF-D2",
+      "JOB-04"
+     ]
+    },
+    "다시 보기": {
+     "id": "59.2",
+     "number": 2,
+     "features": [
+      "CF-D2",
+      "JOB-04"
+     ]
+    },
+    "알림 받기": {
+     "id": "59.3",
+     "number": 3,
+     "features": [
+      "CF-D2",
+      "JOB-04"
+     ]
+    },
+    "전체 공고 보기": {
+     "id": "59.4",
+     "number": 4,
+     "features": [
+      "CF-D2",
+      "JOB-04"
+     ]
+    }
+   },
+   "states": [
+    "SCR-SAVE-01.empty"
+   ]
+  },
+  "fetchFail": {
+   "page": "P60",
+   "pdf": 60,
+   "screen": "SCR-SAVE-01",
+   "pins": {
+    "대상 공고": {
+     "id": "60.1",
+     "number": 1,
+     "features": [
+      "CF-D2",
+      "JOB-04"
+     ]
+    },
+    "확인 중": {
+     "id": "60.2",
+     "number": 2,
+     "features": [
+      "CF-D2",
+      "JOB-04"
+     ]
+    },
+    "마감 알림": {
+     "id": "60.3",
+     "number": 3,
+     "features": [
+      "CF-D2",
+      "JOB-04"
+     ]
+    },
+    "저장 상태 확인": {
+     "id": "60.4",
+     "number": 4,
+     "features": [
+      "CF-D2",
+      "JOB-04"
+     ]
+    }
+   },
+   "states": [
+    "SCR-SAVE-01.failed"
+   ]
+  },
+  "project": {
+   "page": "P61",
+   "pdf": 61,
+   "screen": "SCR-MY-02",
+   "pins": {
+    "프로젝트 이름": {
+     "id": "61.1",
+     "number": 1,
+     "features": [
+      "PRO-02",
+      "PRO-05"
+     ]
+    },
+    "참여 기간": {
+     "id": "61.2",
+     "number": 2,
+     "features": [
+      "PRO-02",
+      "PRO-05"
+     ]
+    },
+    "프로젝트 설명과 삭제": {
+     "id": "61.3",
+     "number": 3,
+     "features": [
+      "PRO-02",
+      "PRO-05"
+     ]
+    },
+    "업무 추가": {
+     "id": "61.4",
+     "number": 4,
+     "features": [
+      "PRO-02",
+      "PRO-05"
+     ]
+    }
+   },
+   "states": [
+    "SCR-MY-02.invalid",
+    "SCR-MY-02.project"
+   ]
+  },
+  "linkSkill": {
+   "page": "P62",
+   "pdf": 62,
+   "screen": "SCR-MY-02",
+   "pins": {
+    "기술 검색": {
+     "id": "62.1",
+     "number": 1,
+     "features": [
+      "PRO-02",
+      "PRO-03"
+     ]
+    },
+    "두 줄과 전체 보기": {
+     "id": "62.2",
+     "number": 2,
+     "features": [
+      "PRO-02",
+      "PRO-03"
+     ]
+    },
+    "연결과 활용 근거": {
+     "id": "62.3",
+     "number": 3,
+     "features": [
+      "PRO-02",
+      "PRO-03"
+     ]
+    },
+    "연결 확인": {
+     "id": "62.4",
+     "number": 4,
+     "features": [
+      "PRO-02",
+      "PRO-03"
+     ]
+    }
+   },
+   "states": [
+    "SCR-MY-02.task"
+   ]
+  },
+  "level": {
+   "page": "P63",
+   "pdf": 63,
+   "screen": "SCR-MY-03",
+   "pins": {
+    "AI 제안   ·   심화": {
+     "id": "63.1",
+     "number": 1,
+     "features": [
+      "PRO-03",
+      "PRO-05"
+     ]
+    },
+    "내 선택": {
+     "id": "63.2",
+     "number": 2,
+     "features": [
+      "PRO-03",
+      "PRO-05"
+     ]
+    },
+    "판정 보류 시": {
+     "id": "63.3",
+     "number": 3,
+     "features": [
+      "PRO-03",
+      "PRO-05"
+     ]
+    },
+    "선택 저장": {
+     "id": "63.4",
+     "number": 4,
+     "features": [
+      "PRO-03",
+      "PRO-05"
+     ]
+    }
+   },
+   "states": [
+    "SCR-MY-03.edit"
+   ]
+  },
+  "deleteSkill": {
+   "page": "P64",
+   "pdf": 64,
+   "screen": "SCR-MY-03",
+   "pins": {
+    "연결된 업무 1": {
+     "id": "64.1",
+     "number": 1,
+     "features": [
+      "PRO-03",
+      "PRO-05"
+     ]
+    },
+    "연결된 업무 2": {
+     "id": "64.2",
+     "number": 2,
+     "features": [
+      "PRO-03",
+      "PRO-05"
+     ]
+    },
+    "유지되는 항목": {
+     "id": "64.3",
+     "number": 3,
+     "features": [
+      "PRO-03",
+      "PRO-05"
+     ]
+    },
+    "보유 기술 삭제": {
+     "id": "64.4",
+     "number": 4,
+     "features": [
+      "PRO-03",
+      "PRO-05"
+     ]
+    }
+   },
+   "states": [
+    "SCR-MY-03.affected"
+   ]
+  },
+  "attempt": {
+   "page": "P65",
+   "pdf": 65,
+   "screen": "SCR-MY-04",
+   "pins": {
+    "첫 회차   ·   만료": {
+     "id": "65.1",
+     "number": 1,
+     "features": [
+      "CF-D1",
+      "PRO-04"
+     ]
+    },
+    "수정할 회차   ·   점수": {
+     "id": "65.2",
+     "number": 2,
+     "features": [
+      "CF-D1",
+      "PRO-04"
+     ]
+    },
+    "회차 삭제": {
+     "id": "65.3",
+     "number": 3,
+     "features": [
+      "CF-D1",
+      "PRO-04"
+     ]
+    },
+    "이 회차만 저장": {
+     "id": "65.4",
+     "number": 4,
+     "features": [
+      "CF-D1",
+      "PRO-04"
+     ]
+    }
+   },
+   "states": [
+    "SCR-MY-04.duplicate",
+    "SCR-MY-04.expired",
+    "SCR-MY-04.edit"
+   ]
+  },
+  "consent": {
+   "page": "P66",
+   "pdf": 66,
+   "screen": "SCR-NTF-01",
+   "pins": {
+    "확인한 대상": {
+     "id": "66.1",
+     "number": 1,
+     "features": [
+      "CF-N1",
+      "NTF-01"
+     ]
+    },
+    "오늘의 추천": {
+     "id": "66.2",
+     "number": 2,
+     "features": [
+      "CF-N1",
+      "NTF-01"
+     ]
+    },
+    "저장 공고 마감": {
+     "id": "66.3",
+     "number": 3,
+     "features": [
+      "CF-N1",
+      "NTF-01"
+     ]
+    },
+    "동의하고 저장": {
+     "id": "66.4",
+     "number": 4,
+     "features": [
+      "CF-N1",
+      "NTF-01"
+     ]
+    }
+   },
+   "states": [
+    "SCR-NTF-01.connect"
+   ]
+  },
+  "message": {
+   "page": "P67",
+   "pdf": 67,
+   "screen": "SCR-NTF-01",
+   "pins": {
+    "오늘의 추천   ·   오전 9시": {
+     "id": "67.1",
+     "number": 1,
+     "features": [
+      "NTF-02",
+      "NTF-03"
+     ]
+    },
+    "저장 공고 마감   ·   하루 전": {
+     "id": "67.2",
+     "number": 2,
+     "features": [
+      "NTF-02",
+      "NTF-03"
+     ]
+    },
+    "보내기 전 확인": {
+     "id": "67.3",
+     "number": 3,
+     "features": [
+      "NTF-02",
+      "NTF-03"
+     ]
+    },
+    "설정으로 돌아가기": {
+     "id": "67.4",
+     "number": 4,
+     "features": [
+      "NTF-02",
+      "NTF-03"
+     ]
+    }
+   },
+   "states": [
+    "SCR-NTF-01.preview",
+    "SCR-NTF-01.empty",
+    "SCR-NTF-01.deadline"
+   ]
+  },
+  "email": {
+   "page": "P68",
+   "pdf": 68,
+   "screen": "SCR-NTF-01",
+   "pins": {
+    "이메일 주소": {
+     "id": "68.1",
+     "number": 1,
+     "features": [
+      "CF-N1",
+      "NTF-01"
+     ]
+    },
+    "인증번호": {
+     "id": "68.2",
+     "number": 2,
+     "features": [
+      "CF-N1",
+      "NTF-01"
+     ]
+    },
+    "유형별 재동의": {
+     "id": "68.3",
+     "number": 3,
+     "features": [
+      "CF-N1",
+      "NTF-01"
+     ]
+    },
+    "인증하고 동의 확인": {
+     "id": "68.4",
+     "number": 4,
+     "features": [
+      "CF-N1",
+      "NTF-01"
+     ]
+    }
+   },
+   "states": [
+    "SCR-NTF-01.email"
+   ]
+  },
+  "delivery": {
+   "page": "P69",
+   "pdf": 69,
+   "screen": "SCR-NTF-01",
+   "pins": {
+    "연결 실패": {
+     "id": "69.1",
+     "number": 1,
+     "features": [
+      "CF-N1",
+      "NTF-04"
+     ]
+    },
+    "발송 불가": {
+     "id": "69.2",
+     "number": 2,
+     "features": [
+      "CF-N1",
+      "NTF-04"
+     ]
+    },
+    "발송 확인 중": {
+     "id": "69.3",
+     "number": 3,
+     "features": [
+      "CF-N1",
+      "NTF-04"
+     ]
+    },
+    "연결 상태 확인": {
+     "id": "69.4",
+     "number": 4,
+     "features": [
+      "CF-N1",
+      "NTF-04"
+     ]
+    }
+   },
+   "states": [
+    "SCR-NTF-01.failed"
+   ]
+  },
+  "signout": {
+   "page": "P70",
+   "pdf": 70,
+   "screen": "SCR-AUTH-02",
+   "pins": {
+    "현재 기기": {
+     "id": "70.1",
+     "number": 1,
+     "features": [
+      "ACC-03",
+      "ACC-04"
+     ]
+    },
+    "저장한 정보": {
+     "id": "70.2",
+     "number": 2,
+     "features": [
+      "ACC-03",
+      "ACC-04"
+     ]
+    },
+    "다른 기기": {
+     "id": "70.3",
+     "number": 3,
+     "features": [
+      "ACC-03",
+      "ACC-04"
+     ]
+    },
+    "로그아웃": {
+     "id": "70.4",
+     "number": 4,
+     "features": [
+      "ACC-03",
+      "ACC-04"
+     ]
+    }
+   },
+   "states": [
+    "SCR-AUTH-02.logout"
+   ]
+  },
+  "anonymous": {
+   "page": "P71",
+   "pdf": 71,
+   "screen": "SCR-JOB-02",
+   "pins": {
+    "주요 업무": {
+     "id": "71.1",
+     "number": 1,
+     "features": [
+      "ACC-02",
+      "JOB-03"
+     ]
+    },
+    "지원 조건": {
+     "id": "71.2",
+     "number": 2,
+     "features": [
+      "ACC-02",
+      "JOB-03"
+     ]
+    },
+    "기업 정보": {
+     "id": "71.3",
+     "number": 3,
+     "features": [
+      "ACC-02",
+      "JOB-03"
+     ]
+    },
+    "로그인 후 저장": {
+     "id": "71.4",
+     "number": 4,
+     "features": [
+      "ACC-02",
+      "JOB-03"
+     ]
+    }
+   },
+   "states": [
+    "SCR-JOB-02.anonymous"
+   ]
+  },
+  "jobError": {
+   "page": "P72",
+   "pdf": 72,
+   "screen": "SCR-JOB-01",
+   "pins": {
+    "검색어": {
+     "id": "72.1",
+     "number": 1,
+     "features": [
+      "BAT-01",
+      "JOB-01",
+      "JOB-03"
+     ]
+    },
+    "목록을 확인할 수 없음": {
+     "id": "72.2",
+     "number": 2,
+     "features": [
+      "BAT-01",
+      "JOB-01",
+      "JOB-03"
+     ]
+    },
+    "상세에서 발생한 오류": {
+     "id": "72.3",
+     "number": 3,
+     "features": [
+      "BAT-01",
+      "JOB-01",
+      "JOB-03"
+     ]
+    },
+    "같은 조건 다시 조회": {
+     "id": "72.4",
+     "number": 4,
+     "features": [
+      "BAT-01",
+      "JOB-01",
+      "JOB-03"
+     ]
+    }
+   },
+   "states": [
+    "SCR-JOB-01.error",
+    "SCR-JOB-02.failed"
+   ]
+  },
+  "erase": {
+   "page": "P73",
+   "pdf": 73,
+   "screen": "SCR-MY-02",
+   "pins": {
+    "업무 한 건": {
+     "id": "73.1",
+     "number": 1,
+     "features": [
+      "PRO-02",
+      "PRO-03"
+     ]
+    },
+    "프로젝트 전체": {
+     "id": "73.2",
+     "number": 2,
+     "features": [
+      "PRO-02",
+      "PRO-03"
+     ]
+    },
+    "마지막 업무": {
+     "id": "73.3",
+     "number": 3,
+     "features": [
+      "PRO-02",
+      "PRO-03"
+     ]
+    },
+    "삭제 확인과 복귀": {
+     "id": "73.4",
+     "number": 4,
+     "features": [
+      "PRO-02",
+      "PRO-03"
+     ]
+    }
+   },
+   "states": [
+    "SCR-MY-02.task"
+   ]
+  },
+  "count1": {
+   "page": "P74",
+   "pdf": 74,
+   "screen": "SCR-HOME-01",
+   "pins": {
+    "조건과 기회": {
+     "id": "74.1",
+     "number": 1,
+     "features": [
+      "REC-02",
+      "REC-05"
+     ]
+    },
+    "실제 표시 건수": {
+     "id": "74.2",
+     "number": 2,
+     "features": [
+      "REC-02",
+      "REC-05"
+     ]
+    },
+    "공고와 근무지": {
+     "id": "74.3",
+     "number": 3,
+     "features": [
+      "REC-02",
+      "REC-05"
+     ]
+    },
+    "선택 이유": {
+     "id": "74.4",
+     "number": 4,
+     "features": [
+      "REC-02",
+      "REC-05"
+     ]
+    },
+    "비교 근거": {
+     "id": "74.5",
+     "number": 5,
+     "features": [
+      "REC-02",
+      "REC-05"
+     ]
+    }
+   },
+   "states": [
+    "SCR-HOME-01.counts"
+   ]
+  },
+  "count3": {
+   "page": "P75",
+   "pdf": 75,
+   "screen": "SCR-HOME-01",
+   "pins": {
+    "조건과 기회": {
+     "id": "75.1",
+     "number": 1,
+     "features": [
+      "REC-02",
+      "REC-05"
+     ]
+    },
+    "실제 표시 건수": {
+     "id": "75.2",
+     "number": 2,
+     "features": [
+      "REC-02",
+      "REC-05"
+     ]
+    },
+    "공고와 근무지": {
+     "id": "75.3",
+     "number": 3,
+     "features": [
+      "REC-02",
+      "REC-05"
+     ]
+    },
+    "선택 이유": {
+     "id": "75.4",
+     "number": 4,
+     "features": [
+      "REC-02",
+      "REC-05"
+     ]
+    },
+    "비교 근거": {
+     "id": "75.5",
+     "number": 5,
+     "features": [
+      "REC-02",
+      "REC-05"
+     ]
+    }
+   },
+   "states": [
+    "SCR-HOME-01.counts"
+   ]
+  },
+  "denied": {
+   "page": "P76",
+   "pdf": 76,
+   "screen": "SCR-AUTH-02",
+   "pins": {
+    "현재 비밀번호": {
+     "id": "76.1",
+     "number": 1,
+     "features": [
+      "ACC-04"
+     ]
+    },
+    "내 데이터": {
+     "id": "76.2",
+     "number": 2,
+     "features": [
+      "ACC-04"
+     ]
+    },
+    "알림": {
+     "id": "76.3",
+     "number": 3,
+     "features": [
+      "ACC-04"
+     ]
+    },
+    "다시 인증": {
+     "id": "76.4",
+     "number": 4,
+     "features": [
+      "ACC-04"
+     ]
+    }
+   },
+   "states": [
+    "SCR-AUTH-02.cancel",
+    "SCR-AUTH-02.denied"
+   ]
+  },
+  "cleanup": {
+   "page": "P77",
+   "pdf": 77,
+   "screen": "SCR-AUTH-02",
+   "pins": {
+    "접근 종료": {
+     "id": "77.1",
+     "number": 1,
+     "features": [
+      "ACC-04",
+      "CF-D1"
+     ]
+    },
+    "외부 파일": {
+     "id": "77.2",
+     "number": 2,
+     "features": [
+      "ACC-04",
+      "CF-D1"
+     ]
+    },
+    "수신 종료": {
+     "id": "77.3",
+     "number": 3,
+     "features": [
+      "ACC-04",
+      "CF-D1"
+     ]
+    },
+    "공개 공고로 이동": {
+     "id": "77.4",
+     "number": 4,
+     "features": [
+      "ACC-04",
+      "CF-D1"
+     ]
+    }
+   },
+   "states": [
+    "SCR-AUTH-02.cleanup",
+    "SCR-AUTH-02.withdraw"
+   ]
+  },
+  "skip": {
+   "page": "P78",
+   "pdf": 78,
+   "screen": "SCR-QUESTION-01",
+   "pins": {
+    "AI 코치": {
+     "id": "78.1",
+     "number": 1,
+     "features": [
+      "CF-Q1",
+      "CF-Q2"
+     ]
+    },
+    "내 답변": {
+     "id": "78.2",
+     "number": 2,
+     "features": [
+      "CF-Q1",
+      "CF-Q2"
+     ]
+    },
+    "숙련도 판단 보류": {
+     "id": "78.3",
+     "number": 3,
+     "features": [
+      "CF-Q1",
+      "CF-Q2"
+     ]
+    },
+    "다음 질문 보기": {
+     "id": "78.4",
+     "number": 4,
+     "features": [
+      "CF-Q1",
+      "CF-Q2"
+     ]
+    }
+   },
+   "states": [
+    "SCR-QUESTION-01.skip",
+    "SCR-QUESTION-01.none"
+   ]
+  }
+ },
+ "features": {
+  "ACC-01": {
+   "diagrams": [
+    "ARC-08"
+   ],
+   "tests": [
+    "T01"
+   ],
+   "tables": [
+    "app_user"
+   ],
+   "pages": [
+    "P08",
+    "P09",
+    "P33"
+   ]
+  },
+  "ACC-02": {
+   "diagrams": [
+    "ARC-08",
+    "ARC-01",
+    "UX-01"
+   ],
+   "tests": [
+    "T02",
+    "T53",
+    "T63"
+   ],
+   "tables": [
+    "app_user"
+   ],
+   "pages": [
+    "P05",
+    "P08",
+    "P09",
+    "P11",
+    "P12",
+    "P33",
+    "P34",
+    "P71"
+   ]
+  },
+  "ACC-03": {
+   "diagrams": [
+    "ARC-08",
+    "ARC-01"
+   ],
+   "tests": [
+    "T03"
+   ],
+   "tables": [],
+   "pages": [
+    "P25",
+    "P70"
+   ]
+  },
+  "ACC-04": {
+   "diagrams": [
+    "ARC-08",
+    "ARC-09",
+    "DATA-01"
+   ],
+   "tests": [
+    "T04",
+    "T50"
+   ],
+   "tables": [
+    "app_user",
+    "cleanup_task"
+   ],
+   "pages": [
+    "P10",
+    "P25",
+    "P70",
+    "P76",
+    "P77"
+   ]
+  },
+  "ANA-01": {
+   "diagrams": [
+    "ARC-03",
+    "UX-02"
+   ],
+   "tests": [
+    "T05"
+   ],
+   "tables": [
+    "user_material"
+   ],
+   "pages": [
+    "P13",
+    "P40"
+   ]
+  },
+  "ANA-02": {
+   "diagrams": [
+    "ARC-03",
+    "ARC-07",
+    "SEQ-01",
+    "STATE-01"
+   ],
+   "tests": [
+    "T06",
+    "T48",
+    "T64"
+   ],
+   "tables": [
+    "user_material",
+    "analysis_run",
+    "analysis_input"
+   ],
+   "pages": [
+    "P13",
+    "P14",
+    "P40"
+   ]
+  },
+  "ANA-03": {
+   "diagrams": [
+    "ARC-03",
+    "ARC-04",
+    "SEQ-01"
+   ],
+   "tests": [
+    "T07",
+    "T42"
+   ],
+   "tables": [
+    "profile_assessment"
+   ],
+   "pages": [
+    "P02",
+    "P15",
+    "P16",
+    "P17",
+    "P43"
+   ]
+  },
+  "ANA-04": {
+   "diagrams": [
+    "ARC-04",
+    "ARC-07",
+    "UX-04",
+    "SEQ-02"
+   ],
+   "tests": [
+    "T08",
+    "T37",
+    "T44",
+    "T62",
+    "T66"
+   ],
+   "tables": [
+    "user_profile",
+    "profile_assessment",
+    "project",
+    "project_task",
+    "profile_review"
+   ],
+   "pages": [
+    "P03",
+    "P04",
+    "P18",
+    "P19",
+    "P20",
+    "P29",
+    "P31",
+    "P47",
+    "P48",
+    "P49",
+    "P50",
+    "P51",
+    "P78"
+   ]
+  },
+  "ANA-05": {
+   "diagrams": [
+    "ARC-03",
+    "ARC-07",
+    "STATE-01"
+   ],
+   "tests": [
+    "T09",
+    "T48",
+    "T64"
+   ],
+   "tables": [
+    "analysis_run"
+   ],
+   "pages": [
+    "P14",
+    "P15",
+    "P42"
+   ]
+  },
+  "PRO-01": {
+   "diagrams": [
+    "ARC-04",
+    "ARC-05"
+   ],
+   "tests": [
+    "T10",
+    "T47",
+    "T58"
+   ],
+   "tables": [
+    "user_profile",
+    "job_role",
+    "region",
+    "user_job_role",
+    "user_region"
+   ],
+   "pages": [
+    "P06",
+    "P17",
+    "P20",
+    "P21",
+    "P29",
+    "P31",
+    "P47"
+   ]
+  },
+  "PRO-02": {
+   "diagrams": [
+    "ARC-03",
+    "ARC-04",
+    "UX-04",
+    "SEQ-03"
+   ],
+   "tests": [
+    "T11",
+    "T41",
+    "T59",
+    "T66"
+   ],
+   "tables": [
+    "project",
+    "project_task",
+    "project_skill"
+   ],
+   "pages": [
+    "P03",
+    "P16",
+    "P17",
+    "P22",
+    "P27",
+    "P29",
+    "P35",
+    "P43",
+    "P47",
+    "P61",
+    "P62",
+    "P73"
+   ]
+  },
+  "PRO-03": {
+   "diagrams": [
+    "ARC-04",
+    "ARC-05",
+    "UX-04"
+   ],
+   "tests": [
+    "T12",
+    "T41",
+    "T59"
+   ],
+   "tables": [
+    "skill",
+    "user_skill",
+    "project_skill"
+   ],
+   "pages": [
+    "P03",
+    "P16",
+    "P18",
+    "P22",
+    "P23",
+    "P29",
+    "P47",
+    "P61",
+    "P62",
+    "P63",
+    "P64",
+    "P73"
+   ]
+  },
+  "PRO-04": {
+   "diagrams": [
+    "ARC-04",
+    "ARC-07"
+   ],
+   "tests": [
+    "T13",
+    "T45"
+   ],
+   "tables": [
+    "qualification",
+    "user_qualification"
+   ],
+   "pages": [
+    "P17",
+    "P24",
+    "P29",
+    "P41",
+    "P47",
+    "P65"
+   ]
+  },
+  "PRO-05": {
+   "diagrams": [
+    "ARC-04",
+    "ARC-07",
+    "SEQ-02"
+   ],
+   "tests": [
+    "T14",
+    "T51",
+    "T55",
+    "T62",
+    "T66"
+   ],
+   "tables": [
+    "app_user",
+    "fact_evidence"
+   ],
+   "pages": [
+    "P18",
+    "P20",
+    "P21",
+    "P23",
+    "P29",
+    "P31",
+    "P47",
+    "P50",
+    "P52",
+    "P61",
+    "P63",
+    "P64",
+    "P65",
+    "P78"
+   ]
+  },
+  "BAT-01": {
+   "diagrams": [
+    "ARC-06"
+   ],
+   "tests": [
+    "T15",
+    "T52"
+   ],
+   "tables": [
+    "collection_batch"
+   ],
+   "pages": [
+    "P05",
+    "P11",
+    "P54",
+    "P58",
+    "P72"
+   ]
+  },
+  "BAT-02": {
+   "diagrams": [
+    "ARC-06",
+    "ARC-07"
+   ],
+   "tests": [
+    "T16",
+    "T35"
+   ],
+   "tables": [
+    "company",
+    "job_posting"
+   ],
+   "pages": [
+    "P05",
+    "P07",
+    "P11"
+   ]
+  },
+  "BAT-03": {
+   "diagrams": [
+    "ARC-06",
+    "ARC-05"
+   ],
+   "tests": [
+    "T17",
+    "T35",
+    "T55"
+   ],
+   "tables": [
+    "skill",
+    "qualification",
+    "posting_job_role",
+    "posting_region",
+    "posting_condition",
+    "posting_question"
+   ],
+   "pages": [
+    "P05",
+    "P06",
+    "P07",
+    "P11"
+   ]
+  },
+  "BAT-04": {
+   "diagrams": [
+    "ARC-06"
+   ],
+   "tests": [
+    "T18",
+    "T36"
+   ],
+   "tables": [
+    "collection_batch",
+    "company_report",
+    "company_issue"
+   ],
+   "pages": [
+    "P07",
+    "P56"
+   ]
+  },
+  "BAT-05": {
+   "diagrams": [
+    "ARC-06",
+    "ARC-07"
+   ],
+   "tests": [
+    "T19",
+    "T52"
+   ],
+   "tables": [
+    "company",
+    "company_culture_source"
+   ],
+   "pages": [
+    "P01",
+    "P06",
+    "P07"
+   ]
+  },
+  "JOB-01": {
+   "diagrams": [
+    "ARC-02",
+    "ARC-06",
+    "UX-01"
+   ],
+   "tests": [
+    "T20",
+    "T47",
+    "T58"
+   ],
+   "tables": [
+    "job_role",
+    "region",
+    "job_posting",
+    "posting_job_role",
+    "posting_region"
+   ],
+   "pages": [
+    "P01",
+    "P05",
+    "P11",
+    "P21",
+    "P54",
+    "P55",
+    "P72"
+   ]
+  },
+  "JOB-02": {
+   "diagrams": [
+    "ARC-02",
+    "ARC-05",
+    "UX-03"
+   ],
+   "tests": [
+    "T21",
+    "T53",
+    "T65"
+   ],
+   "tables": [],
+   "pages": [
+    "P01",
+    "P11",
+    "P12",
+    "P54",
+    "P55"
+   ]
+  },
+  "JOB-03": {
+   "diagrams": [
+    "ARC-05",
+    "ARC-06",
+    "UX-03"
+   ],
+   "tests": [
+    "T22",
+    "T53",
+    "T63",
+    "T65"
+   ],
+   "tables": [
+    "company",
+    "company_report",
+    "company_issue",
+    "posting_question"
+   ],
+   "pages": [
+    "P01",
+    "P05",
+    "P06",
+    "P07",
+    "P11",
+    "P28",
+    "P56",
+    "P57",
+    "P58",
+    "P67",
+    "P71",
+    "P72"
+   ]
+  },
+  "JOB-04": {
+   "diagrams": [
+    "ARC-02",
+    "ARC-09",
+    "UX-03"
+   ],
+   "tests": [
+    "T23",
+    "T46",
+    "T63",
+    "T65"
+   ],
+   "tables": [
+    "saved_posting"
+   ],
+   "pages": [
+    "P01",
+    "P05",
+    "P09",
+    "P11",
+    "P12",
+    "P34",
+    "P57",
+    "P59",
+    "P60",
+    "P67"
+   ]
+  },
+  "REC-01": {
+   "diagrams": [
+    "ARC-05",
+    "ARC-07",
+    "UX-02",
+    "SEQ-03"
+   ],
+   "tests": [
+    "T24"
+   ],
+   "tables": [
+    "recommendation_run"
+   ],
+   "pages": [
+    "P01",
+    "P13",
+    "P27",
+    "P35",
+    "P36",
+    "P38"
+   ]
+  },
+  "REC-02": {
+   "diagrams": [
+    "ARC-05",
+    "SEQ-03"
+   ],
+   "tests": [
+    "T25",
+    "T26",
+    "T41",
+    "T47",
+    "T65"
+   ],
+   "tables": [
+    "user_profile",
+    "user_job_role",
+    "user_region",
+    "user_skill",
+    "user_qualification",
+    "job_posting",
+    "posting_condition",
+    "condition_result"
+   ],
+   "pages": [
+    "P01",
+    "P05",
+    "P06",
+    "P19",
+    "P21",
+    "P27",
+    "P28",
+    "P38",
+    "P74",
+    "P75"
+   ]
+  },
+  "REC-03": {
+   "diagrams": [
+    "ARC-05"
+   ],
+   "tests": [
+    "T27",
+    "T39"
+   ],
+   "tables": [
+    "posting_match"
+   ],
+   "pages": [
+    "P01",
+    "P06",
+    "P18",
+    "P38",
+    "P48"
+   ]
+  },
+  "REC-04": {
+   "diagrams": [
+    "ARC-05",
+    "ARC-07"
+   ],
+   "tests": [
+    "T28"
+   ],
+   "tables": [
+    "posting_match"
+   ],
+   "pages": [
+    "P01",
+    "P05",
+    "P06",
+    "P28",
+    "P36",
+    "P37",
+    "P38",
+    "P56"
+   ]
+  },
+  "REC-05": {
+   "diagrams": [
+    "ARC-05",
+    "ARC-07"
+   ],
+   "tests": [
+    "T29",
+    "T39",
+    "T49",
+    "T54",
+    "T65"
+   ],
+   "tables": [
+    "recommendation_run",
+    "posting_match"
+   ],
+   "pages": [
+    "P01",
+    "P03",
+    "P05",
+    "P19",
+    "P27",
+    "P38",
+    "P39",
+    "P53",
+    "P74",
+    "P75"
+   ]
+  },
+  "REC-06": {
+   "diagrams": [
+    "ARC-07"
+   ],
+   "tests": [
+    "T30",
+    "T37",
+    "T48",
+    "T49",
+    "T54",
+    "T55",
+    "T62",
+    "T67"
+   ],
+   "tables": [
+    "app_user",
+    "recommendation_run"
+   ],
+   "pages": [
+    "P03",
+    "P19",
+    "P27",
+    "P36",
+    "P37",
+    "P39",
+    "P53",
+    "P67"
+   ]
+  },
+  "NTF-01": {
+   "diagrams": [
+    "ARC-09"
+   ],
+   "tests": [
+    "T31",
+    "T38",
+    "T50",
+    "T60",
+    "T68"
+   ],
+   "tables": [
+    "kakao_setting"
+   ],
+   "pages": [
+    "P25",
+    "P26",
+    "P66",
+    "P68",
+    "P69"
+   ]
+  },
+  "NTF-02": {
+   "diagrams": [
+    "ARC-09"
+   ],
+   "tests": [
+    "T32",
+    "T38",
+    "T40"
+   ],
+   "tables": [
+    "kakao_delivery"
+   ],
+   "pages": [
+    "P01",
+    "P25",
+    "P26",
+    "P27",
+    "P57",
+    "P67"
+   ]
+  },
+  "NTF-03": {
+   "diagrams": [
+    "ARC-09"
+   ],
+   "tests": [
+    "T33"
+   ],
+   "tables": [
+    "saved_posting",
+    "kakao_delivery"
+   ],
+   "pages": [
+    "P12",
+    "P26",
+    "P27",
+    "P57",
+    "P67"
+   ]
+  },
+  "NTF-04": {
+   "diagrams": [
+    "ARC-09"
+   ],
+   "tests": [
+    "T34",
+    "T40",
+    "T50",
+    "T57",
+    "T60",
+    "T67",
+    "T68"
+   ],
+   "tables": [
+    "kakao_delivery"
+   ],
+   "pages": [
+    "P25",
+    "P26",
+    "P69"
+   ]
+  },
+  "CF-Q1": {
+   "diagrams": [
+    "ARC-03",
+    "ARC-04",
+    "STATE-02"
+   ],
+   "tests": [
+    "T07",
+    "T11",
+    "T14",
+    "T42",
+    "T43",
+    "T56",
+    "T61"
+   ],
+   "tables": [
+    "chat_session"
+   ],
+   "pages": [
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P16",
+    "P17",
+    "P30",
+    "P32",
+    "P43",
+    "P44",
+    "P45",
+    "P46",
+    "P50",
+    "P78"
+   ]
+  },
+  "CF-Q2": {
+   "diagrams": [
+    "ARC-04",
+    "ARC-07",
+    "STATE-02"
+   ],
+   "tests": [
+    "T08",
+    "T37",
+    "T43",
+    "T44",
+    "T46",
+    "T51",
+    "T56",
+    "T61",
+    "T66"
+   ],
+   "tables": [
+    "profile_review",
+    "chat_session"
+   ],
+   "pages": [
+    "P02",
+    "P03",
+    "P04",
+    "P18",
+    "P19",
+    "P30",
+    "P32",
+    "P39",
+    "P44",
+    "P45",
+    "P46",
+    "P49",
+    "P50",
+    "P51",
+    "P52",
+    "P78"
+   ]
+  },
+  "CF-D1": {
+   "diagrams": [
+    "ARC-03",
+    "ARC-04",
+    "ARC-07",
+    "DATA-01"
+   ],
+   "tests": [
+    "T04",
+    "T07",
+    "T13",
+    "T45",
+    "T54",
+    "T56",
+    "T59",
+    "T67"
+   ],
+   "tables": [
+    "user_material",
+    "analysis_run",
+    "analysis_input",
+    "profile_assessment",
+    "fact_evidence",
+    "cleanup_task"
+   ],
+   "pages": [
+    "P10",
+    "P13",
+    "P16",
+    "P24",
+    "P41",
+    "P43",
+    "P49",
+    "P65",
+    "P77"
+   ]
+  },
+  "CF-D2": {
+   "diagrams": [
+    "ARC-02",
+    "ARC-04"
+   ],
+   "tests": [
+    "T14",
+    "T23",
+    "T46"
+   ],
+   "tables": [],
+   "pages": [
+    "P04",
+    "P12",
+    "P20",
+    "P31",
+    "P34",
+    "P59",
+    "P60"
+   ]
+  },
+  "CF-R1": {
+   "diagrams": [
+    "ARC-05"
+   ],
+   "tests": [
+    "T25",
+    "T27",
+    "T29"
+   ],
+   "tables": [
+    "condition_result"
+   ],
+   "pages": [
+    "P01",
+    "P04",
+    "P27"
+   ]
+  },
+  "CF-R2": {
+   "diagrams": [
+    "ARC-03",
+    "ARC-07"
+   ],
+   "tests": [
+    "T06",
+    "T09",
+    "T30",
+    "T37",
+    "T48",
+    "T57"
+   ],
+   "tables": [
+    "analysis_input"
+   ],
+   "pages": [
+    "P14",
+    "P15",
+    "P19",
+    "P36",
+    "P42"
+   ]
+  },
+  "CF-C1": {
+   "diagrams": [
+    "ARC-05",
+    "ARC-06"
+   ],
+   "tests": [
+    "T19",
+    "T22",
+    "T28",
+    "T52",
+    "T65"
+   ],
+   "tables": [
+    "company_culture_source"
+   ],
+   "pages": [
+    "P01",
+    "P05",
+    "P06",
+    "P07",
+    "P11",
+    "P28",
+    "P56"
+   ]
+  },
+  "CF-N1": {
+   "diagrams": [
+    "ARC-09"
+   ],
+   "tests": [
+    "T31",
+    "T34",
+    "T38",
+    "T40",
+    "T50",
+    "T57",
+    "T60",
+    "T68"
+   ],
+   "tables": [
+    "kakao_setting"
+   ],
+   "pages": [
+    "P25",
+    "P26",
+    "P66",
+    "P68",
+    "P69"
+   ]
+  }
+ }
+}

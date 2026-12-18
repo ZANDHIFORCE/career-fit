@@ -1,3 +1,5 @@
+import {checkApi} from './api.mjs'
+import {checkSpecifications} from './specifications.mjs'
 import { chromium } from 'playwright'
 import { AxeBuilder } from '@axe-core/playwright'
 import assert from 'node:assert/strict'
@@ -21,6 +23,8 @@ p.setDefaultTimeout(process.env.CHECK_PAGES==='1'?15000:4500)
 const loc=s=>p.locator(s).first(),click=s=>loc(s).click(),act=s=>click('[data-do="'+s+'"]')
 const go=async v=>{assert.equal((await p.goto(base+v)).status(),200);await p.evaluate(()=>document.fonts.ready);if(v.startsWith('database'))await loc('#graph svg').waitFor()}
 try{
+ await checkSpecifications(p,base)
+ await checkApi(p,base)
  const links=new Set()
  for(const v of paths){
  await go(v)

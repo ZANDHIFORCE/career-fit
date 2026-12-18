@@ -1,0 +1,378 @@
+[
+  {
+    "id": "accounts",
+    "name": "계정",
+    "items": [
+      {
+        "id": "A01",
+        "title": "회원 가입",
+        "features": [
+          "ACC-01"
+        ]
+      },
+      {
+        "id": "A02",
+        "title": "로그인",
+        "features": [
+          "ACC-02"
+        ]
+      },
+      {
+        "id": "A03",
+        "title": "로그아웃",
+        "features": [
+          "ACC-03"
+        ]
+      },
+      {
+        "id": "A04",
+        "title": "회원 탈퇴",
+        "features": [
+          "ACC-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "materials",
+    "name": "자료와 분석",
+    "items": [
+      {
+        "id": "A05",
+        "title": "등록 자료 조회",
+        "features": [
+          "ANA-01"
+        ]
+      },
+      {
+        "id": "A06",
+        "title": "자료 등록",
+        "features": [
+          "ANA-01"
+        ]
+      },
+      {
+        "id": "A07",
+        "title": "자료 삭제 영향 조회",
+        "features": [
+          "CF-D1"
+        ]
+      },
+      {
+        "id": "A08",
+        "title": "자료 삭제",
+        "features": [
+          "CF-D1"
+        ]
+      },
+      {
+        "id": "A09",
+        "title": "분석 시작과 재시도",
+        "features": [
+          "ANA-02",
+          "ANA-05"
+        ]
+      },
+      {
+        "id": "A10",
+        "title": "실행 상태와 분석 결과",
+        "features": [
+          "ANA-03",
+          "ANA-05"
+        ]
+      },
+      {
+        "id": "A11",
+        "title": "진행 중인 분석 취소",
+        "features": [
+          "ANA-05"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "reviews",
+    "name": "검토와 반영",
+    "items": [
+      {
+        "id": "A12",
+        "title": "검토본 조회",
+        "features": [
+          "ANA-04"
+        ]
+      },
+      {
+        "id": "A13",
+        "title": "검토본 편집",
+        "features": [
+          "ANA-04",
+          "PRO-05"
+        ]
+      },
+      {
+        "id": "A14",
+        "title": "추천 변화 미리보기",
+        "features": [
+          "ANA-04"
+        ]
+      },
+      {
+        "id": "A15",
+        "title": "검토본 최종 반영",
+        "features": [
+          "ANA-04"
+        ]
+      },
+      {
+        "id": "A16",
+        "title": "검토본 폐기",
+        "features": [
+          "ANA-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chats",
+    "name": "AI 대화",
+    "items": [
+      {
+        "id": "A17",
+        "title": "대화 시작",
+        "features": [
+          "CF-Q1"
+        ]
+      },
+      {
+        "id": "A18",
+        "title": "대화 재개와 상태 확인",
+        "features": [
+          "CF-Q1"
+        ]
+      },
+      {
+        "id": "A19",
+        "title": "대화 일시 중지",
+        "features": [
+          "CF-Q1"
+        ]
+      },
+      {
+        "id": "A20",
+        "title": "대화 폐기",
+        "features": [
+          "CF-Q1"
+        ]
+      },
+      {
+        "id": "A21",
+        "title": "답변·정정·건너뛰기",
+        "features": [
+          "CF-Q1"
+        ]
+      },
+      {
+        "id": "A22",
+        "title": "대화 종료와 반영",
+        "features": [
+          "CF-Q2"
+        ]
+      },
+      {
+        "id": "A23",
+        "title": "직전 홈 적용 복구",
+        "features": [
+          "CF-Q2"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "profile",
+    "name": "역량과 희망 조건",
+    "items": [
+      {
+        "id": "A24",
+        "title": "직무·지역·기술·자격 사전",
+        "features": [
+          "PRO-01",
+          "PRO-03",
+          "PRO-04"
+        ]
+      },
+      {
+        "id": "A25",
+        "title": "프로필 조회",
+        "features": [
+          "PRO-05"
+        ]
+      },
+      {
+        "id": "A26",
+        "title": "기본 정보와 희망 조건",
+        "features": [
+          "PRO-01",
+          "PRO-05"
+        ]
+      },
+      {
+        "id": "A27",
+        "title": "프로젝트·업무 삭제 영향",
+        "features": [
+          "PRO-02"
+        ]
+      },
+      {
+        "id": "A28",
+        "title": "프로젝트와 개인 업무 변경",
+        "features": [
+          "PRO-02",
+          "PRO-05"
+        ]
+      },
+      {
+        "id": "A29",
+        "title": "보유 기술 삭제 영향",
+        "features": [
+          "PRO-03"
+        ]
+      },
+      {
+        "id": "A30",
+        "title": "숙련도와 기술 연결 변경",
+        "features": [
+          "PRO-03",
+          "PRO-05"
+        ]
+      },
+      {
+        "id": "A31",
+        "title": "자격 회차 변경",
+        "features": [
+          "PRO-04",
+          "PRO-05"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jobs",
+    "name": "채용 공고와 저장",
+    "items": [
+      {
+        "id": "A32",
+        "title": "공고 검색·목록·정렬",
+        "features": [
+          "JOB-01",
+          "JOB-02"
+        ]
+      },
+      {
+        "id": "A33",
+        "title": "공고 상세와 비교 근거",
+        "features": [
+          "JOB-03",
+          "CF-C1"
+        ]
+      },
+      {
+        "id": "A34",
+        "title": "저장 목록",
+        "features": [
+          "JOB-04"
+        ]
+      },
+      {
+        "id": "A35",
+        "title": "관심 공고 저장",
+        "features": [
+          "JOB-04"
+        ]
+      },
+      {
+        "id": "A36",
+        "title": "관심 공고 저장 해제",
+        "features": [
+          "JOB-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "recommendations",
+    "name": "추천과 기회",
+    "items": [
+      {
+        "id": "A37",
+        "title": "추천 접수",
+        "features": [
+          "REC-01"
+        ]
+      },
+      {
+        "id": "A38",
+        "title": "최신 추천과 변경 내역",
+        "features": [
+          "REC-05"
+        ]
+      },
+      {
+        "id": "A39",
+        "title": "추천 실행 상태",
+        "features": [
+          "REC-06"
+        ]
+      },
+      {
+        "id": "A40",
+        "title": "코치 기회 조회",
+        "features": [
+          "CF-R1"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "notifications",
+    "name": "알림",
+    "items": [
+      {
+        "id": "A41",
+        "title": "알림 설정 조회",
+        "features": [
+          "NTF-01"
+        ]
+      },
+      {
+        "id": "A42",
+        "title": "수신처 확인 시작",
+        "features": [
+          "NTF-01",
+          "CF-N1"
+        ]
+      },
+      {
+        "id": "A43",
+        "title": "수신처 확인 완료",
+        "features": [
+          "NTF-01",
+          "CF-N1"
+        ]
+      },
+      {
+        "id": "A44",
+        "title": "알림 연결과 유형별 동의",
+        "features": [
+          "NTF-01"
+        ]
+      },
+      {
+        "id": "A45",
+        "title": "알림 연결 해제",
+        "features": [
+          "NTF-01"
+        ]
+      }
+    ]
+  }
+]

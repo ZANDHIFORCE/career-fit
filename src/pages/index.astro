@@ -1,13 +1,13 @@
 ---
 import Site from '../layouts/Site.astro'
-import {ArrowRight,ArrowUpRight,Sparkles,Layers,Bookmark,Check,ChevronRight,FileSearch,MessagesSquare,ListChecks,Monitor,Database,Workflow,X} from '@lucide/astro'
+import {Braces,ArrowRight,ArrowUpRight,Sparkles,Layers,Bookmark,Check,ChevronRight,FileSearch,MessagesSquare,ListChecks,Monitor,Database,Workflow,X} from '@lucide/astro'
 const base=import.meta.env.BASE_URL
 const steps=[
  [FileSearch,'경험에서 업무 찾기','가상 이력서와 프로젝트 기록에서 함께한 일과 직접 맡은 일을 구분합니다.'],
  [MessagesSquare,'추가 질문으로 확인하기','AI 코치의 질문에 답하고, 정리된 업무와 사용 기술을 직접 검토합니다.'],
  [ListChecks,'추천과 근거 비교하기','프로필에 반영한 뒤 어떤 공고가 달라졌는지, 필수조건마다 근거를 확인합니다.']
 ] as const
-const sections=[[Monitor,'화면설계서 78쪽','전체 화면을 검색하고 동작과 예외 확인하기','screens/'],[Database,'데이터베이스 설계','ERD 12종을 한글·영문·물리 모델로 살펴보기','database/'],[Workflow,'기술 설계 19장','아키텍처 9장과 사용자·처리 흐름도 10장 보기','engineering/']] as const
+const sections=[[ListChecks,'요구사항 명세서','제품 정책과 설계 결정, 인수 조건 68건 확인하기','requirements/'],[Layers,'기능명세서 41개','기능별 처리 순서와 예외, 관련 화면 찾아보기','functions/'],[Braces,'API 개요','사용자 동작 45개와 연결된 기능 찾아보기','api/'],[Monitor,'화면설계서 78쪽','전체 화면을 검색하고 동작과 예외 확인하기','screens/'],[Database,'데이터베이스 설계','ERD 12종을 한글·영문·물리 모델로 살펴보기','database/'],[Workflow,'기술 설계 19장','아키텍처 9장과 사용자·처리 흐름도 10장 보기','engineering/']] as const
 ---
 <Site title="내 경험에 맞는 채용 공고">
 <section class="hero">
@@ -41,7 +41,7 @@ const sections=[[Monitor,'화면설계서 78쪽','전체 화면을 검색하고 
  <div class="stepGrid">{steps.map(([Icon,t,d],i)=><article><div class="step"><Icon size={27}/> <span>0{i+1}</span></div><h3>{t}</h3><p>{d}</p></article>)}</div>
  <a class="textlink" href={base+'demo/#coach'}>AI 추가 질문 체험하기 <ArrowRight size={18}/></a>
 </section>
-<section class="explore" id="design"><div class="lim twins"><div><div class="eyebrow">프로젝트 설계</div><h2>추천 한 건이 나오기까지</h2><p>사용자가 만나는 화면에서 데이터 구조와 처리 과정까지 살펴보세요.</p></div>
+<section class="explore" id="design"><div class="lim twins"><div><div class="eyebrow">프로젝트 설계</div><h2>추천 한 건이 나오기까지</h2><p>요구사항부터 화면과 데이터 구조, 처리 과정까지 살펴보세요.</p></div>
 <div>{sections.map(([Icon,t,d,path])=><a class="entry" href={base+path}><Icon/><div><h3>{t}</h3><p>{d}</p></div><ArrowUpRight size={20}/></a>)}</div>
 </div></section>
 <section id="project" class="lim twins"><div><div class="eyebrow">프로젝트 정보</div><h2>현재 개발 단계</h2><p>2인 팀 프로젝트 · CareerFit</p></div>

@@ -1,0 +1,174 @@
+---
+import operations from '../data/operations.json'
+import Site from '../layouts/Site.astro'
+import {ArrowRight,ChevronDown,Printer,Search} from '@lucide/astro'
+import {decisions as choices,tradeoffs} from '../data/decisions'
+import featuresText from '../data/features.json'
+import rules from '../data/rules.json'
+import scenarios from '../data/scenarios.json'
+import refs from '../data/references.json'
+import {needs,groups} from '../data/requirements'
+import screens from '../data/screens.json'
+import {figures} from '../data/engineering'
+export function getStaticPaths(){
+ return ['requirements','functions','api'].map(spec=>({params:{spec}}))
+}
+const policies=[
+ {id:'U1',title:'최종 저장과 충돌 처리',text:'보류하거나 제외한 항목은 적용하지 않습니다. 직접 고친 내용과 제안이 다르면 선택을 기다립니다.',why:'이미 정리한 항목을 매번 다시 고르지 않아도 직접 수정한 값은 보호됩니다.'},
+ {id:'U2',title:'직접 입력으로 추천받기',text:'분석한 이력서가 없어도 저장한 개인 업무로 추천을 시작합니다.',why:'자료를 분석한 경우와 똑같이 모든 필수조건의 근거를 확인합니다.'},
+ {id:'U3',title:'대화 재개와 원문 삭제',text:'진행 중인 대화는 마지막 활동에서 168시간이 지나기 전까지 다시 열 수 있습니다.',why:'대화를 마치면 원문 전체를 지우고 필요한 인용만 남깁니다. 이후에는 정리된 사실을 수정합니다.'},
+ {id:'U4',title:'급여 미공개 공고',text:'희망 최저 연봉을 설정하면 급여 미공개 공고는 기본으로 제외합니다. 사용자가 포함 여부를 바꿀 수 있습니다.',why:'연봉 상한이 희망액보다 낮은 공고는 이 설정으로도 추천하지 않습니다. 공고 검색의 임시 조건은 따로 관리합니다.'}
+]
+const decisions=choices.map(([title,table,body],i)=>({id:'D0'+(i+1),title,table,body,why:tradeoffs[i]}))
+const features=Object.entries(refs.features).map(([id,ref])=>{
+ const [module,...criteria]=rules[id as keyof typeof rules]
+ const [title,action]=featuresText[id as keyof typeof featuresText]
+ const pages=Object.values(refs.pages).filter(p=>ref.pages.includes(p.page)||Object.values(p.pins).some(n=>n.features.includes(id)))
+ return {...ref,id,title,action,module,rules:criteria,screens:pages.map(p=>p.page),states:[...new Set(pages.flatMap(p=>p.states))]}
+})
+const tests=Object.entries(scenarios).map(([id,text])=>({id,text,features:features.filter(f=>f.tests.includes(id)).map(f=>f.id)}))
+const api=Astro.params.spec==='api'
+const actions=operations.flatMap(c=>c.items)
+const linked=(key:string)=>actions.filter(a=>a.features.includes(key))
+const req=Astro.params.spec==='requirements'
+const base=import.meta.env.BASE_URL
+const title=api?'API 개요':req?'요구사항 명세서':'기능명세서'
+const other=req?'기능명세서':'요구사항 명세서'
+const requirements=base+'requirements/#'
+const byPage=Object.fromEntries(screens.map(s=>[s.page,s]))
+const labels=Object.fromEntries([...decisions,...policies,...features,...figures].map(a=>[a.id,a.title]))
+const chapters=Object.entries(groups).map(([id,name])=>({id,name,items:features.filter(f=>f.id.startsWith(id+'-'))}))
+const extra=req?[['policies','제품 정책',policies.length],['decisions','설계 결정',decisions.length],['tests','인수 조건',tests.length]]:[['common','공통 규칙',1]]
+const pages=(f:typeof features[number])=>f.screens.sort()
+for(const f of features)if(!needs[f.id]||[...f.rules,...f.diagrams].some(k=>!labels[k])||pages(f).some(k=>!byPage[k]))throw Error(f.id)
+---
+<Site title={title} current={4}>
+<div class="lim specs">
+ <div class="subhead">
+  <div class="eyebrow">CareerFit　/　v4.1</div>
+  <div class="heading"><h1>{title}</h1><button class="btn small secondary" id="print"><Printer size={16}/> 인쇄</button></div>
+  <p>{api?'사용자가 요청할 수 있는 동작 45개를 기능별로 정리했습니다. 항목을 열어 관련 기능과 화면을 확인하세요.':req?'기능 41개에 필요한 동작을 정리했습니다. 제품 정책 4개, 설계 결정 8개와 인수 조건 68건을 함께 확인하세요.':'기능 41개의 처리 기준과 관련 데이터를 확인하고 관련 화면과 기술 설계로 이동하세요.'}</p>
+ </div>
+ <div class="menu">
+  <div class="switch"><a href={base+'requirements/'} aria-current={req?'page':undefined}>요구사항 명세서</a><a href={base+'functions/'} aria-current={!req&&!api?'page':undefined}>기능명세서</a><a href={base+'api/'} aria-current={api?'page':undefined}>API 개요</a></div>
+  <label><Search size={18}/><input id="query" type="search" placeholder="번호, 기능명, 본문 검색" aria-label={title+' 검색'}/></label>
+ </div>
+ <div class="layout">
+  <aside aria-label="명세서 목차">
+   <button data-category="" aria-pressed="true">전체 보기</button>
+   {(api?operations:chapters).map(c=><button data-category={c.id} aria-pressed="false">{c.name}<span>{c.items.length}</span></button>)}
+   <div class="divider"></div>
+   {!api&&extra.map(([id,name,n])=><button data-category={id} aria-pressed="false">{name}<span>{n}</span></button>)}
+  </aside>
+  <div class="results">
+   <div class="tools">
+    <span id="status" role="status">{api?'동작 '+actions.length+'개':'기능 '+features.length+'개'}</span>
+    <button id="reset">초기화</button><button id="expand">모두 펼치기</button>
+   </div>
+   <p id="empty" hidden>일치하는 항목이 없습니다. 검색어를 줄이거나 전체 보기를 선택하세요.</p>
+   {api?operations.map(c=><section data-section={c.id}>
+    <h2>{c.name}</h2>
+    {c.items.map(a=><details id={a.id}>
+     <summary><span>{a.id}</span><strong>{a.title}</strong><ChevronDown size={18}/></summary>
+     <div class="body">{a.features.map(k=><p><a href={base+'functions/#'+k}>{k} {labels[k]}</a> · {needs[k]}</p>)}</div>
+    </details>)}
+   </section>):<>
+   {chapters.map(c=><section data-section={c.id}>
+    <h2>{c.name}</h2>
+    {c.items.map(f=><details id={f.id} class="entry">
+     <summary><span>{f.id}</span><strong>{f.title}</strong><ChevronDown size={18}/>{req&&<p>{needs[f.id]}</p>}</summary>
+     <div class="body">
+      <dl>
+       {!req&&<><dt>요구사항</dt><dd>{needs[f.id]}</dd></>}
+       <dt>동작</dt><dd>{f.action}</dd>
+       {!req&&<>
+        {linked(f.id).length>0&&<><dt>관련 동작</dt><dd class="inline">{linked(f.id).map(a=><a href={base+'api/#'+a.id}>{a.title}</a>)}</dd></>}
+        <dt>데이터 관계</dt><dd class="inline">{f.tables.map(t=><a href={base+'database/?table='+t}>{t}</a>)}</dd>
+        <dt>모듈과 도면</dt><dd class="inline">{f.module}{f.diagrams.map(d=><a href={base+'engineering/'+d.toLowerCase()+'/'}>{d} {labels[d]}</a>)}</dd>
+       </>}
+       <dt>관련 기준</dt><dd class="inline">{f.rules.map(k=><a href={requirements+k}>{k} {labels[k]}</a>)}</dd>
+       <dt>인수 조건</dt><dd class="inline">{f.tests.map(t=><a href={requirements+t}>{t}</a>)}</dd>
+       <dt>관련 화면</dt><dd class="inline">{pages(f).map(k=><a href={base+'screens/'+byPage[k].key+'/'}>{k} {byPage[k].name}</a>)}</dd>
+      </dl>
+      <a class="textlink cross" href={base+(req?'functions':'requirements')+'/#'+f.id}>{other}에서 {f.title} 보기 <ArrowRight size={15}/></a>
+     </div>
+    </details>)}
+   </section>)}
+   {req?<>
+
+    <section data-section="policies">
+     <h2>제품 정책</h2>
+     {policies.map(u=><details id={u.id}><summary><span>{u.id}</span><strong>{u.title}</strong><ChevronDown size={18}/></summary>
+      <div class="body"><p>{u.text}</p><p>{u.why}</p><div class="inline">{features.filter(f=>f.rules.includes(u.id)).map(f=><a href={'#'+f.id}>{f.id} {f.title}</a>)}</div></div>
+     </details>)}
+    </section>
+    <section data-section="decisions">
+     <h2>설계 결정</h2>
+     {decisions.map(d=><details id={d.id}><summary><span>{d.id}</span><strong>{d.title}</strong><ChevronDown size={18}/></summary>
+      <div class="body">
+       <p>{d.body}</p><p>{d.why}</p>
+       <a href={base+'database/?table='+d.table}>{d.table} 관계 보기</a>
+       <div class="inline">{features.filter(f=>f.rules.includes(d.id)).map(f=><a href={'#'+f.id}>{f.id} {f.title}</a>)}</div>
+      </div>
+     </details>)}
+    </section>
+    <section id="acceptance" data-section="tests">
+     <h2>인수 조건</h2><p>서비스 구현 후 확인할 예상 결과입니다. 실제 인수 시험은 아직 실행하지 않았습니다.</p>
+     {tests.map(t=><details id={t.id}><summary><span>{t.id}</span><strong>{t.text}</strong><ChevronDown size={18}/></summary>
+      <div class="body"><dl>
+       <dt>검증 상태</dt><dd>구현 후 검증 예정 · 미실행</dd>
+       <dt>관련 화면</dt><dd><a href={base+'screens/?q='+t.id}>화면설계서에서 찾기</a></dd>
+       <dt>관련 기능</dt><dd class="inline">{t.features.map(k=><a href={base+'functions/#'+k}>{k} {labels[k]}</a>)}</dd>
+      </dl></div>
+     </details>)}
+    </section>
+   </>:<section data-section="common"><h2>공통 규칙</h2>
+    <details id="rules"><summary><span>공통</span><strong>데이터와 접근 권한</strong><ChevronDown size={18}/></summary>
+    <div class="body"><p>공고 목록은 로그인 없이 볼 수 있습니다. 비교 근거와 저장한 공고는 본인만 볼 수 있습니다. 저장 중 충돌이 생기면 입력한 값을 보존하고 최신 내용과 비교합니다.</p><p>관련 화면 상태는 연결된 화면에서 발생할 수 있는 상황입니다. 각 기능의 인수 조건은 실제 서비스 구현 후 검증합니다.</p></div></details>
+   </section>}
+   </>}
+   <a class="textlink top" href="#content">명세서 처음으로 ↑</a>
+   <p class="notice">v4.1 설계 기준입니다. 서비스 구현과 실제 인수 시험은 진행 전입니다.</p>
+  </div>
+ </div>
+</div>
+<script>
+ import '../scripts/specifications'
+</script>
+</Site>
+<style>
+.specs{padding-bottom:72px}.subhead{padding-bottom:24px}.heading,.menu,.switch,.menu label,.tools,aside button{display:flex;align-items:center}.heading,.menu,aside button{justify-content:space-between}
+.menu{border-bottom:1px solid var(--line);gap:14px}.switch{gap:clamp(10px,2vw,24px);flex-wrap:wrap}.switch a{padding:15px 0;font-weight:650;color:var(--soft);border-bottom:3px solid transparent}.switch a[aria-current]{color:var(--blue);border-color:var(--blue)}
+.menu label{border:1px solid #cfd9e6;border-radius:10px;padding:9px 13px;gap:10px;color:var(--soft);width:min(340px,44%);margin-bottom:7px}.menu input{border:0;min-width:0;width:100%;color:var(--ink);font-size:15px}
+.layout{display:grid;grid-template-columns:212px minmax(0,1fr);gap:5%;margin-top:28px;align-items:start}
+aside{position:sticky;top:96px;max-height:calc(100dvh - 112px);overflow:auto}
+aside button{font-size:15px;border-radius:8px;width:100%;padding:10px 14px;font-weight:550;gap:8px}
+aside button span{font-size:13px;color:var(--soft)}aside [aria-pressed=true]{background:var(--pale);color:var(--blue);font-weight:700}
+.divider{border-top:1px solid var(--line);margin:12px 0}
+.tools{gap:19px;font-size:14px;color:var(--soft);padding-block:9px}.tools #status{margin-right:auto}.tools #expand{color:var(--blue);font-weight:650}
+section{margin:18px 0 42px}h2{font-size:22px;margin:0 0 14px}section>p{font-size:15px;margin-bottom:16px}
+details{border-block-end:1px solid var(--line)}details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;display:grid;grid-template-columns:84px minmax(0,1fr) 18px;align-items:center;gap:5px 10px;padding:18px 14px;list-style:none}
+summary::-webkit-details-marker{display:none}summary span{font-size:14px;font-weight:650;color:var(--blue)}summary strong{font-size:17px}summary svg{color:var(--soft)}summary p{grid-column:2/-2;font-size:15px;line-height:1.75}
+summary:hover,details[open] summary{background:var(--bg)}details[open] summary svg{transform:rotate(180deg)}details:target summary{background:var(--pale)}
+.body{padding:24px 22px;font-size:15px;line-height:1.8}.body p{color:var(--ink);margin-bottom:14px}.body p:last-child{margin:0}
+.body a{font-size:14px;font-weight:600;color:var(--blue)}.body a:hover{text-decoration:underline}.inline{gap:5px 16px}
+dl{display:grid;grid-template-columns:116px minmax(0,1fr);gap:14px 18px}dt{font-weight:600;color:var(--soft)}code{font-size:14px;letter-spacing:0;white-space:pre-wrap}
+.cross{border-top:1px solid var(--line);margin-top:20px;padding-top:16px;width:100%}.notice,#empty{padding:16px 18px;background:var(--bg);font-size:14px;border-radius:10px;margin-top:18px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:18px}td,th{border:1px solid var(--line);padding:8px;text-align:left}th{background:var(--bg)}
+@media(max-width:900px){
+ .layout{display:block;margin-top:16px}aside{position:static;display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px;max-height:none}
+ aside button{width:auto;font-size:14px;padding:6px 9px;gap:5px}.divider{display:none}.body{padding:18px 8px}
+}
+@media(max-width:660px){
+ .heading .btn{padding:0 10px;font-size:13px}.heading h1{font-size:clamp(23px,6vw,29px)}
+ .menu{flex-direction:column;align-items:stretch;border:0}.switch{border-bottom:1px solid var(--line);gap:10px;font-size:14px}.switch a{padding:8px 0}.menu label{width:100%;margin:0}
+ aside button{font-size:13px;padding:6px 8px;border:1px solid var(--line)}aside button span{display:none}.tools{gap:12px;font-size:13px}
+ summary{padding:14px 6px;grid-template-columns:63px minmax(0,1fr) 18px;gap:7px}summary span{font-size:13px}summary strong{font-size:16px}summary p{grid-column:1/-1;font-size:14px}
+ h2{font-size:20px}section{margin:10px 0 28px}dl{display:block}dd+dt{margin-top:14px}dt{margin-bottom:4px;font-size:14px}.body{font-size:14px}td,th{padding:4px;font-size:13px}
+}
+@media print{
+ :global(.mast),:global(footer),aside,.menu,.tools,#print,.cross,.top,summary svg{display:none}
+ .layout{display:block}.specs{width:100%}summary,h2,dt{break-after:avoid}.body,summary{padding:8px 0}dd,p{break-inside:avoid}
+}
+</style>
