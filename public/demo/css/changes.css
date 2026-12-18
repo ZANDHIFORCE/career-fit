@@ -5,7 +5,16 @@
 .techTags .tagList button{padding-inline:7px;gap:5px}
 .tagList button,.suggestions button,.appliedTags span{display:inline-flex;align-items:center;gap:6px;min-height:29px;border-radius:8px;padding:4px 9px;color:#304c88;background:#edf3ff;font-size:13px;font-weight:550;overflow-wrap:anywhere;max-width:100%}
 .tagList button span{font-size:17px;line-height:1;color:#5672aa}
-.tagList button:hover:not(.tagPlus){color:#aa2c40;background:#fff0f2}
+.tagList button[data-minus]:hover{color:#aa2c40;background:#fff0f2}
+.tagList:has(.tagMore[aria-expanded=false]) [data-minus]:nth-child(n+5){display:none}
+.tagList .tagMore{background:transparent;color:var(--blue);font-weight:600}
+.tagList .tagMore:hover{text-decoration:underline}
+.suggestions,.formTags .tagList{max-height:67px;overflow-y:auto;scrollbar-width:thin}
+.suggestions.expanded{max-height:min(215px,30dvh)}
+.suggestions button{line-height:20px}
+.suggestMore{margin-top:8px;color:var(--blue);font-size:13px;min-height:26px;font-weight:600}
+.suggestMore:hover{text-decoration:underline}
+.suggestions button:focus-visible,.formTags .tagList button:focus-visible{outline-offset:-3px}
 .tagList .tagPlus,.suggestions button{border:1px solid #d1dced;background:white;color:#3656b0}
 .tagList .tagPlus:hover,.suggestions button:hover,.tagList .tagPlus[aria-expanded=true]{border-color:var(--blue);background:#eef3ff}
 .tagSlot .pickBox{margin:10px 0;border:1px solid #d1dced;border-radius:12px;padding:14px;background:#f8faff}
@@ -76,6 +85,7 @@
  .conditionLine{gap:6px 9px}
  .conditionLine span{font-size:12px}
  .tagList button,.suggestions button{min-height:34px}
+ .suggestions,.formTags .tagList{max-height:75px}
  .changeSummary .bar-actions button,.outcome .bar-actions button{font-size:13px}
  .changeSummary .bar-actions .primary,.outcome .bar-actions .primary{padding-inline:12px}
 }

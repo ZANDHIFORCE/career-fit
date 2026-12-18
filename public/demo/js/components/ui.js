@@ -33,11 +33,13 @@ const meta=j=>[j.region,j.career,salaryText(j)].join(' · ')
 const due=j=>j.due==null?'상시':j.due<0?'마감':'D-'+j.due
 const listLabels=['필수','우대','컬처핏']
 function catalogMark(status,culture=false){
- const filled=status===1||status===2,partial=culture&&status===1
- return `<svg class="catalogMark${culture?' homeMark':''}" data-state="${status}" aria-hidden="true" viewBox="0 0 28 28" width="28" height="28">
+ const listFit=culture&&(page==='jobs'||page==='saved')
+ const ring=culture&&!listFit
+ const filled=status===1||status===2,partial=ring&&status===1
+ return `<svg class="catalogMark${ring?' homeMark':''}" data-state="${status}" aria-hidden="true" viewBox="0 0 28 28" width="28" height="28">
   <circle cx="14" cy="14" r="${partial?5:filled?10:9}" fill="${filled?'currentColor':'none'}" stroke="${filled?'none':'currentColor'}" stroke-width="2"/>
-  ${culture&&filled?`<circle cx="14" cy="14" r="12.9" fill="none" stroke="${partial?'#e2ecea':'currentColor'}" stroke-width="2.1"/>`:''}
-  ${status===0?'<path d="M11.3 11.4a2.7 2.7 0 1 1 4.2 2.25Q14 14.6 14 16M14 19v.1" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>':''}
+  ${ring&&filled?`<circle cx="14" cy="14" r="12.9" fill="none" stroke="${partial?'#e2ecea':'currentColor'}" stroke-width="2.1"/>`:''}
+  ${status===0&&!listFit?'<path d="M11.3 11.4a2.7 2.7 0 1 1 4.2 2.25Q14 14.6 14 16M14 19v.1" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>':''}
  </svg>`
 }
 function matchVisual(g,i){

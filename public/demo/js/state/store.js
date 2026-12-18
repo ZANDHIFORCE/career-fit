@@ -44,7 +44,9 @@ function applyProfile(p,canUndo=false,receipt=null){
  persist()
 }
 function withDocs(p,docs){
- const next={...clone(p),docs:clone(docs)}
+ return pruneProfile({...clone(p),docs:clone(docs)})
+}
+function pruneProfile(next){
  const ids=active(next).map(x=>x.id)
  for(const prop of ['answers','tasks'])for(const id of Object.keys(next[prop]))if(!ids.includes(id))delete next[prop][id]
  next.excluded=next.excluded.filter(id=>ids.includes(id))

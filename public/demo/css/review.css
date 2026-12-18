@@ -16,10 +16,15 @@
 .ability,.collaboration{border-top:1px solid var(--line);margin-top:15px;padding-top:16px}
 .work{border:1px solid var(--line);border-radius:13px;margin-top:15px}
 .projectHead{display:flex;align-items:center;flex-wrap:wrap;gap:6px 9px;padding:12px 15px;background:#f4f7fc;border-bottom:1px solid var(--line);border-radius:13px 13px 0 0}
-.projectHead svg{color:#4462bc}
-.projectHead h4{font-size:17px;letter-spacing:-.04em}
+.projectHead>svg{color:#4462bc}
+.projectHead h4{font-size:17px;letter-spacing:-.04em;min-width:0}
 .projectHead span{font-size:12px;color:#455c84}
-.projectHead small{margin-left:auto}
+.projectActions,.dutyHead{display:flex;align-items:center;gap:8px}
+.projectActions,.deleteWork{margin-left:auto}
+.deleteWork{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:8px;color:#667994}
+.deleteWork:hover,.deleteWork:focus-visible{color:#b12e42;background:#ffebee}
+#confirmRemoval{background:#b12e42}
+#confirmRemoval:hover{background:#952438}
 .projectHead .addDuty{border:1px solid #c8d6fb;border-radius:8px;color:var(--blue);background:white;font-size:13px;font-weight:600;white-space:nowrap;padding:5px 10px}
 .projectHead .addDuty:hover{border-color:#849fee;background:#edf2ff}
 .dutyContext{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#f4f7fc;border-radius:10px;padding:12px 14px}
@@ -27,14 +32,12 @@
 .resumeGrid>section>.spread:first-child .link{white-space:nowrap}
 .duty{margin:0 16px;padding:13px 0 10px}
 .duty+.duty{border-top:1px solid var(--line)}
-.taskNumber{display:inline-block;color:#516380;font-size:12px;font-weight:600;margin-right:10px;vertical-align:middle}
-.editDuty{display:inline-flex;vertical-align:middle;align-items:center;gap:8px;font-weight:650;font-size:16px;text-align:left;max-width:calc(100% - 50px);color:#233759;min-height:32px}
+.taskNumber{flex:none;color:#516380;font-size:12px;font-weight:600}
+.editDuty{display:inline-flex;align-items:center;gap:8px;font-weight:650;font-size:16px;text-align:left;min-width:0;color:#233759;min-height:32px}
 .myDuty .chips:not(:empty){margin:6px 0}
 .myDuty .task-actions{gap:4px 14px;font-size:13px}
 .myDuty .task-actions label{display:flex;align-items:center;gap:5px;min-height:34px}
 .myDuty .task-actions input{margin:0}
-.myDuty .task-actions button{font-size:13px;color:#64748b;padding:6px 0}
-.myDuty .task-actions button:hover{color:#b12e42}
 .myDuty .workSource summary{font-size:13px;color:#516584;font-weight:500;padding:7px 0}
 .myDuty .workSource[open]{order:1;flex-basis:100%;min-width:0}
 .editDuty:hover span,.editDuty:focus-visible span{text-decoration:underline;text-underline-offset:4px}
@@ -42,7 +45,7 @@
 .editDuty svg{align-self:center;color:#768598}
 .editDuty:hover,.editDuty:hover svg{color:var(--blue)}
 .duty.off .editDuty{color:var(--muted)}
-.excluded{display:inline-block;color:#935519;margin-left:6px}
+.excluded{display:inline-block;color:#935519}
 .toolsUsed{color:#425e97;font-size:13.5px;font-weight:550;margin-top:4px}
 .duty p{font-size:14px;line-height:1.65;color:#3a4e69;margin:6px 0 1px}
 .taskQuestion{display:grid;grid-template-columns:1fr auto;gap:3px 10px;align-items:center;width:100%;margin:7px 0 4px;padding:10px 12px;text-align:left;background:#f0f5ff;border-radius:10px;color:#3151c7;font-size:13px}
@@ -51,7 +54,6 @@
 .taskQuestion .spark{width:15px;height:15px}
 .taskQuestion strong{grid-column:1/-1;font-size:14px;font-weight:500;color:#263e69}
 .taskQuestion span:last-child{grid-area:1/2}
-.workSource .danger{font-size:13px;margin:6px 10px}
 #projectForm label.inclusion{display:flex;align-items:center;flex-direction:row;gap:7px}
 .ability{margin-top:9px;padding-top:13px}
 .ability:first-child{margin-top:15px;padding-top:16px}

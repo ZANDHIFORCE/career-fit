@@ -20,7 +20,9 @@ function tagButtons(values){
 }
 function taskTags(p,x){
  if(x.team&&!p.answers[x.id]?.build)return ''
- return `<div class="techTags" data-task-id="${esc(x.id)}"><div class="tagList">${tagButtons(techTags(p,x))}
+ const values=techTags(p,x)
+ return `<div class="techTags" data-task-id="${esc(x.id)}"><div class="tagList">${tagButtons(values)}
+ ${values.length>5?`<button type="button" class="tagMore" aria-expanded="false">${values.length-4}개 더보기</button>`:''}
  <button type="button" class="tagPlus" aria-expanded="false" aria-label="${esc(x.name)} 기술 추가">＋ 기술</button></div><div class="tagSlot"></div></div>`
 }
 function tagPicker(root,p,selected,commit){
@@ -29,18 +31,30 @@ function tagPicker(root,p,selected,commit){
  root.innerHTML=`<div class="pickBox">
  ${commit?'':'<div class="tagList"></div>'}
  <div class="tagSearch"><input type="search" maxlength="48" aria-label="기술 검색 또는 직접 입력" placeholder="기술 검색 또는 직접 입력" autocomplete="off"><button type="button" class="insertTag">추가</button></div>
- <div class="suggestions"></div><small role="status"></small></div>`
- const input=root.querySelector('input'),add=root.querySelector('.insertTag')
+ <div class="suggestions"></div><button type="button" class="suggestMore" hidden></button><small role="status"></small></div>`
+ const input=root.querySelector('input'),add=root.querySelector('.insertTag'),suggestions=root.querySelector('.suggestions')
+ const more=root.querySelector('.suggestMore')
+ function expand(open){
+  suggestions.classList.toggle('expanded',open)
+  more.setAttribute('aria-expanded',open)
+  more.textContent=open?'접기 ↑':`기술 ${options.length}개 모두 보기 ↓`
+  if(!open){
+   suggestions.scrollTop=0
+   more.hidden=suggestions.scrollHeight<=suggestions.clientHeight
+  }
+ }
+ more.onclick=()=>expand(!suggestions.classList.contains('expanded'))
  const norm=()=>input.value.trim().replace(/\s+/g,' ')
  function draw(){
   const typed=norm(),q=tagKey(typed)
   const exists=k=>selected.some(t=>tagKey(t)===tagKey(k))
   const match=pool.find(t=>tagKey(t)===q)
-  options=pool.filter(k=>!exists(k)&&tagKey(k).includes(q)).slice(0,7)
+  options=pool.filter(k=>!exists(k)&&tagKey(k).includes(q))
   const msg=exists(typed)?'이미 추가한 기술이에요.':blockedTag(typed)?'기술 이름을 입력해 주세요.':/[,，]/.test(typed)?'한 번에 한 가지 기술을 입력해 주세요.':''
   root.querySelector('small').textContent=msg||(q&&!match?'목록에 없는 기술은 Enter로 직접 추가할 수 있어요.':'')
   add.disabled=!typed||!!msg
-  root.querySelector('.suggestions').innerHTML=options.map((v,i)=>`<button type="button" data-option="${i}">＋ ${esc(v)}</button>`).join('')
+  suggestions.innerHTML=options.map((v,i)=>`<button type="button" data-option="${i}">＋ ${esc(v)}</button>`).join('')
+  expand(false)
   if(!commit)root.querySelector('.tagList').innerHTML=tagButtons(selected)
  }
  function insert(k){
@@ -79,6 +93,12 @@ function bindTags(){
    const b=e.target.closest('button')
    if(!b)return
    const p=current(),x=active(p).find(t=>t.id===id),values=techTags(p,x)
+   if(b.matches('.tagMore')){
+    const open=b.getAttribute('aria-expanded')!=='true'
+    b.setAttribute('aria-expanded',open)
+    b.textContent=open?'접기':(values.length-4)+'개 더보기'
+    return
+   }
    if(b!==plus){
     const [removed]=values.splice(+b.dataset.minus,1)
     save(values)

@@ -37,8 +37,7 @@ function workList(p){
     ${taskTags(p,x)}
     ${description?'<p>'+esc(description)+'</p>':''}
     ${a&&!a.skip?`<p>내 답변 · ${esc(answerText(a))} ${on&&!ask?btn('chatAt','답변 수정',x.id):''}</p>`:''}
-    <details class="workSource"><summary>원문과 출처</summary>${cite(p,x)}
-    ${btn('removeTask','업무 삭제',x.id,'danger')}</details>
+    <details class="workSource"><summary>원문과 출처</summary>${cite(p,x)}</details>
     ${ask?btn('chatAt',`<span>${spark} AI 추가 질문</span><strong>${esc(interview[x.id][1])}</strong><span>${a?.skip?'다시 답하기':'답하기'} ${arrow}</span>`,x.id,'taskQuestion'):''}
    `
  },'직접 맡은 업무를 추가해 주세요.')

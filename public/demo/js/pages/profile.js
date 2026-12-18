@@ -15,6 +15,36 @@ function dutyTitle(p,x){
  return `<button type="button" class="editDuty" data-do="project" data-id="${esc(x.id)}" aria-label="${text} 수정"><span>${text}</span>${pencil}</button>`
 }
 const pencil='<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 16 16 4a2.83 2.83 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/></svg>'
+function deleteButton(action,id,label){
+ return `<button type="button" class="deleteWork" data-do="${action}" data-id="${esc(id)}" title="${esc(label)}" aria-label="${esc(label)}">
+  <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg></button>`
+}
+function confirmRemoval(id,whole){
+ const p=editProfile()||current(),rows=active(p)
+ const task=rows.find(x=>x.id===id)
+ if(!task)return
+ const group=rows.filter(x=>x.name===task.name)
+ const targets=whole?group:[task]
+ const kind=whole?'프로젝트':group.length===1?'업무와 프로젝트':'업무'
+ const detail=whole?`<strong>${esc(task.name)}</strong>의 업무 ${group.length}건을 모두 삭제해요.`:
+  `<strong>${esc(taskText(p,task))}</strong> 업무를 삭제해요.${group.length===1?` 마지막 업무라서 <strong>${esc(task.name)}</strong> 프로젝트도 함께 사라져요.`:''}`
+ modal(kind+'를 삭제할까요?',`<p>${detail}</p><p>해당 업무의 기술 연결과 답변도 삭제돼요. 등록한 원본 자료는 유지돼요.</p>
+  <div class="foot"><button type="button" data-do="close" autofocus>취소</button><button type="button" class="primary" id="confirmRemoval">${kind} 삭제</button></div>`)
+ $('#confirmRemoval').onclick=()=>{
+  const next=page==='my'?myEdit:ensureDraft()
+  const ids=new Set(targets.map(x=>x.id))
+  for(const x of targets)if(!x.manual)next.removed.push(x.id)
+  next.manual=next.manual.filter(x=>!ids.has(x.id))
+  pruneProfile(next)
+  closeModal()
+  updateEditor()
+  const remaining=active(next)
+  const focus=remaining.find(x=>x.name===task.name)||remaining[Math.min(rows.indexOf(targets[0]),remaining.length-1)]
+  const button=focus?$(`.editDuty[data-id="${focus.id}"]`):$('main [data-do="project"]')
+  button?.focus({preventScroll:true})
+  notify(page==='my'?'삭제했어요. 변경 사항을 저장해 주세요.':'검토본에서 삭제했어요.')
+ }
+}
 function projectGroups(p,content,empty){
  const rows=active(p)
  return unique(rows.map(x=>x.name)).map(name=>{
@@ -25,12 +55,14 @@ function projectGroups(p,content,empty){
   return `<section class="work"><div class="projectHead">
    <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7V5a1 1 0 0 1 1-1h6l2 3h8a1 1 0 0 1 1 1v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7ZM3 10h18"/></svg>
    <h4>${esc(name)}</h4><span>업무 ${group.length}건</span>
-   <button type="button" class="addDuty" data-do="addDuty" data-id="${esc(name)}" aria-label="${esc(name)} 업무 추가">+ 업무 추가</button>
-   ${shared&&periods[0]?`<small>${esc(periods[0])+duration}</small>`:''}</div>
+   ${shared&&periods[0]?`<small>${esc(periods[0])+duration}</small>`:''}
+   <div class="projectActions"><button type="button" class="addDuty" data-do="addDuty" data-id="${esc(name)}" aria-label="${esc(name)} 업무 추가">+ 업무 추가</button>
+   ${deleteButton('removeProject',group[0].id,name+' 프로젝트 삭제')}</div></div>
   ${group.map((x,i)=>{
    const on=!p.excluded.includes(x.id)
    return `<div class="duty ${on?'':'off'}">
-    <span class="taskNumber">업무 ${i+1}</span>${dutyTitle(p,x)}
+    <div class="dutyHead"><span class="taskNumber">업무 ${i+1}</span>${dutyTitle(p,x)}
+    ${deleteButton('removeTask',x.id,taskText(p,x)+' 업무 삭제')}</div>
     ${shared||!x.period?'':'<small class="source">'+esc(x.period)+'</small>'}
     ${!on?'<small class="excluded">추천에서 제외됨</small>':''}
     ${content(x,on)}
@@ -46,7 +78,6 @@ function projects(p){
   <div class="row task-actions">
    <label><input type="checkbox" data-do="toggleTask" data-id="${x.id}" ${on?'checked':''}> 추천에 포함</label>
    <details class="workSource"><summary>원문과 출처</summary>${cite(p,x)}</details>
-   ${btn('removeTask','삭제',x.id)}
   </div></div>`,'등록된 프로젝트가 없어요.')
 }
 function credentials(p,edit){

@@ -80,7 +80,7 @@ function handleClick(b){
   if(action==='analysis'&&state.step===4)state.step=1
   navigate(action);return
  }
- if(page==='analysis'&&['level','resetLevel','toggleTask','removeTask'].includes(action))ensureDraft()
+ if(page==='analysis'&&['level','resetLevel','toggleTask'].includes(action))ensureDraft()
  const p=editProfile()
  switch(action){
   case 'close':closeModal();break
@@ -183,11 +183,7 @@ function handleClick(b){
   case 'toggleTask':p.excluded=b.checked?p.excluded.filter(x=>x!==id):[...p.excluded,id];updateEditor();break
   case 'project':projectDialog(id);break
   case 'addDuty':projectDialog('',id);break
-  case 'removeTask':
-   if(!confirm('이 업무와 연결된 기술, 답변을 프로필에서 삭제할까요? 원본 자료는 유지돼요.'))return
-   if(sample(id))p.removed.push(id)
-   p.manual=p.manual.filter(x=>x.id!==id)
-   delete p.tasks[id];delete p.answers[id];updateEditor();break
+  case 'removeTask':case 'removeProject':confirmRemoval(id,action==='removeProject');break
   case 'record':recordDialog(id);break
   case 'revert':myEdit=null;dirty=false;render();notify('저장 전 변경을 취소했어요.');break
   case 'saveProfile':
