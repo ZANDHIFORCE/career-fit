@@ -1,0 +1,130 @@
+.steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tagList,.suggestions,.tagSearch,.summaryIntro,.changeRow,.changeRow>div,.resultJob,.conditionLine,.conditionLine span,.appliedTags{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.techTags,.formTags{margin:8px 0}
+.techTags .tagList{gap:6px}
+.techTags .tagList button{padding-inline:7px;gap:5px}
+.tagList button,.suggestions button,.appliedTags span{display:inline-flex;align-items:center;gap:6px;min-height:29px;border-radius:8px;padding:4px 9px;color:#304c88;background:#edf3ff;font-size:13px;font-weight:550;overflow-wrap:anywhere;max-width:100%}
+.tagList button span{font-size:17px;line-height:1;color:#5672aa}
+.tagList button:hover:not(.tagPlus){color:#aa2c40;background:#fff0f2}
+.tagList .tagPlus,.suggestions button{border:1px solid #d1dced;background:white;color:#3656b0}
+.tagList .tagPlus:hover,.suggestions button:hover,.tagList .tagPlus[aria-expanded=true]{border-color:var(--blue);background:#eef3ff}
+.tagSlot .pickBox{margin:10px 0;border:1px solid #d1dced;border-radius:12px;padding:14px;background:#f8faff}
+.pickBox small:not(:empty){display:block;margin-top:9px}
+.tagSearch{flex-wrap:nowrap;margin:6px 0 10px}
+.tagSearch input[type=search]{min-width:0;flex:1;font-size:14px;margin:0;padding:9px 11px;min-height:40px}
+.tagSearch .insertTag{padding:8px 13px;border-radius:8px;background:var(--blue);color:white;font-size:14px;min-height:40px}
+.suggestions button{color:#33496c}
+.changeSummary,.outcome{max-width:820px;margin:auto;padding:30px 34px}
+.summaryIntro{flex-wrap:nowrap;gap:15px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.aiMark{background:#3154d9;color:white;flex:none;width:42px;height:42px;display:grid;place-items:center;border-radius:14px}
+.summaryIntro h2,.outcome h1{font-size:24px;line-height:1.35;margin:0}
+.summaryIntro p,.doneHead p,.quiet,.outcome .resultItem p{margin:6px 0 0;color:var(--muted);font-size:14px;line-height:1.65}
+.summaryBody,.outcome section{margin-top:23px}
+.summaryBody h2,.outcome section h2{font-size:18px;margin:0}
+.changeGroup{padding:16px 0;border-bottom:1px solid var(--line)}
+.changeGroup h3,.forecast h3,.resultJob h3{margin:0;font-size:16px}
+.changeGroup button,.answerHistory button,.summaryBody .link,.resultJob .link{font-size:14px;flex:none}
+.changeRow{align-items:baseline;margin-top:8px;font-size:14px;line-height:1.65;flex-wrap:nowrap}
+.changeRow>span{flex:0 0 110px;color:var(--muted)}
+.changeRow>div,.changeGroup h3,.resultJob>div,.tagList button{min-width:0;overflow-wrap:anywhere}
+.changeRow .was{color:var(--muted)}
+.changeRow .to{color:#7990b3}
+.changeRow strong,.gain{color:#087258}
+.changeRow .removed{color:#a33e42}
+.answerHistory summary,.outcome details summary{font-size:14px;color:#445d87}
+.answerHistory>.spread{padding:6px 0;font-size:14px}
+.forecast{margin-top:16px;padding:17px 21px;border-radius:12px;background:#f2f6ff}
+.forecast strong{color:var(--blue);font-size:18px}
+.forecast p{margin:6px 0 0;font-size:14px}
+.changeSummary .bar-actions,.outcome .bar-actions{justify-content:space-between;margin-top:24px}
+.doneLabel{color:#00765d;font-weight:650;font-size:14px}
+.doneHead h1{margin-top:8px;font-size:26px}
+.resultMetrics{display:grid;grid-template-columns:1.25fr 1fr 1.15fr;background:#f2f6ff;padding:19px 0;border-radius:14px;margin-top:20px}
+.resultMetrics>div{text-align:center;display:grid;gap:6px;align-content:center}
+.resultMetrics>div+div{border-left:1px solid #d9e2f6}
+.resultMetrics span{font-size:14px;color:#4b5f80}
+.resultMetrics strong{font-size:23px;letter-spacing:-.045em;color:var(--blue)}
+.resultMetrics strong span{font-size:18px;font-weight:500;vertical-align:2px;margin:0 3px}
+.resultItem{border-bottom:1px solid var(--line);padding:17px 0}
+.resultItem.added{margin-top:12px;padding:18px 20px;border:1px solid #c8d7fb;border-radius:14px;background:#fbfcff}
+.resultJob{gap:12px}
+.resultJob .logo{width:40px;height:40px}
+.resultJob .link{margin-left:auto}
+.resultJob small{display:block;margin-bottom:2px}
+.newBadge{font:bold 11px Arial;letter-spacing:.025em;color:#037359;background:#ddf6ec;padding:5px 7px;border-radius:6px}
+.conditionLine{margin-top:12px;gap:10px 20px}
+.conditionLine span{font-size:13px;color:#375074;gap:5px}
+.conditionLine svg{width:16px;height:16px}
+.resultItem .changeRow,.outcome .resultItem p,.conditionLine{margin-left:52px}
+.appliedTags{margin-top:10px}
+.outcome .bar-actions{border-top:1px solid var(--line);padding-top:20px}
+@media(max-width:600px){
+ .changeSummary,.outcome{padding:18px 16px}
+ .summaryIntro h2,.doneHead h1{font-size:20px}
+ .summaryIntro{align-items:flex-start;gap:10px}
+ .aiMark{width:32px;height:32px;border-radius:10px}
+ .changeRow>span{flex-basis:80px}
+ .forecast,.resultItem.added{padding:14px}
+ .resultMetrics span{font-size:12px}
+ .resultMetrics strong{font-size:17px}
+ .resultMetrics strong span{margin:0;font-size:13px}
+ .resultMetrics>div{padding:0 4px;align-content:space-between}
+ .resultItem .changeRow,.outcome .resultItem p,.conditionLine{margin-left:0}
+ .resultJob{gap:8px}
+ .resultJob>div{flex:1 0 60%}
+ .resultJob .logo{width:32px;height:32px}
+ .conditionLine{gap:6px 9px}
+ .conditionLine span{font-size:12px}
+ .tagList button,.suggestions button{min-height:34px}
+ .changeSummary .bar-actions button,.outcome .bar-actions button{font-size:13px}
+ .changeSummary .bar-actions .primary,.outcome .bar-actions .primary{padding-inline:12px}
+}
+
+/* Conversation review */
+.changeSummary .summaryIntro{border:0;padding:0}
+.changeSummary .summaryIntro .link{margin-left:auto;flex:none;font-size:14px}
+.changeSummary .summaryBody{margin-top:16px}
+.changeSummary .answerHistory,.changeSummary .skillCheck details,.changeSummary .forecast details{padding:0;border:0;margin-bottom:0}
+.changeSummary .skillCheck{background:#f3f6ff;border:1px solid #d7e1ff;border-radius:15px;padding:18px 20px;margin:10px 0 0;color:#182b50}
+.skillCheck .spread{flex-wrap:wrap;gap:6px}
+.skillCheck h3{font-size:20px;margin:0}
+.skillCheck .proposal{font-size:13px;color:#475e85}
+.skillCheck .proposal strong{font-size:15px;color:var(--blue)}
+.skillCheck>p{color:#445575;margin:5px 0 13px;font-size:15px}
+.skillOptions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.skillOptions button{min-height:44px;border:1px solid #c9d5eb;background:white;border-radius:9px;font-size:15px;font-weight:650;padding:5px;color:#30476a}
+.skillOptions button:hover{border-color:var(--blue);color:var(--blue)}
+.skillOptions button[aria-pressed=true]{background:#3053da;color:white;border-color:#3053da;box-shadow:0 3px 7px #254ad521}
+.skillHelp{margin-top:11px;color:#445575;font-size:14px}
+.skillHelp b{color:#274cc4}
+.skillCheck summary,.forecast summary,.changeSummary .answerHistory summary{color:#405879;font-size:14px;font-weight:550;cursor:pointer;padding:4px 0}
+.skillCheck details,.forecast details{margin-top:7px}
+.changeSummary .changeGroup{padding:15px 1px;border:0}
+.changeSummary .changeGroup+.changeGroup{border-top:1px solid var(--line)}
+.changeSummary .changeRow{margin-top:5px;font-size:15px}
+.changeSummary .answerHistory{margin-top:12px}
+.changeSummary .nextExperience{width:100%;min-height:70px;padding:13px 19px;display:flex;align-items:center;gap:14px;text-align:left;border-radius:12px;border:1.5px solid #5273ed;color:#2449c8;background:white;font-size:17px;font-weight:700}
+.nextExperience span{flex:1}
+.nextExperience small{display:block;font-size:14px;margin-top:2px;font-weight:450}
+.changeSummary .nextExperience:hover{background:#f2f6ff}
+.changeSummary .forecast{padding:15px 19px;background:#eff8f5}
+.changeSummary .forecast strong{font-size:20px;color:#006b59}
+.changeSummary .forecast .gain{font-size:15px}
+.changeSummary .bar-actions{margin-top:16px}
+.changeSummary .bar-actions .link{font-size:14px;color:#596a83}
+.changeSummary .bar-actions .primary{font-size:16px;padding:13px 22px}
+@media(max-width:620px){
+ .changeSummary .summaryIntro{flex-wrap:wrap;align-items:center}
+ .changeSummary .summaryIntro>div{flex:1}
+ .changeSummary .summaryIntro .link{margin:0 0 0 42px;flex-basis:calc(100% - 42px);text-align:left}
+ .changeSummary .summaryIntro{row-gap:6px}
+ .changeSummary .summaryIntro h2{font-size:19px}
+ .changeSummary .skillCheck{padding:14px}
+ .skillCheck .proposal{width:100%}
+ .skillOptions{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .skillOptions button:last-child{grid-column:1/-1}
+ .changeSummary .nextExperience{padding:14px 11px;gap:9px;font-size:16px}
+ .nextExperience small{font-size:13px}
+ .changeSummary .bar-actions{flex-direction:column-reverse;align-items:center}
+ .changeSummary .bar-actions .primary{width:100%;font-size:15px;padding-inline:9px}
+}

@@ -1,0 +1,78 @@
+---
+import Site from '../layouts/Site.astro'
+import {ArrowRight,ArrowUpRight,Sparkles,Layers,Bookmark,Check,ChevronRight,FileSearch,MessagesSquare,ListChecks,Monitor,Database,Workflow,X} from '@lucide/astro'
+const base=import.meta.env.BASE_URL
+const steps=[
+ [FileSearch,'경험에서 업무 찾기','가상 이력서와 프로젝트 기록에서 함께한 일과 직접 맡은 일을 구분합니다.'],
+ [MessagesSquare,'추가 질문으로 확인하기','AI 코치의 질문에 답하고, 정리된 업무와 사용 기술을 직접 검토합니다.'],
+ [ListChecks,'추천과 근거 비교하기','프로필에 반영한 뒤 어떤 공고가 달라졌는지, 필수조건마다 근거를 확인합니다.']
+] as const
+const sections=[[Monitor,'화면설계','추천부터 저장 충돌까지 화면별 동작 살펴보기','screens/home/'],[Database,'데이터베이스','내 업무와 보유 기술이 어떻게 연결되는지 보기','database/'],[Workflow,'기술 설계','추천 후보를 선별하고 검증하는 과정 따라가기','engineering/']] as const
+---
+<Site title="내 경험에 맞는 채용 공고">
+<section class="hero">
+ <div class="lim heroGrid">
+ <div class="copy">
+ <div class="kicker"><span></span> 커리어핏 <i></i> CareerFit</div>
+ <h1>내가 직접 한 일로 찾는<br/><em>맞춤 채용 공고</em></h1>
+ <p>프로젝트에서 맡은 업무와 사용 기술을 확인하고,<br class="wide"/> 필수조건을 모두 충족하는 공고를 최대 3개까지 추천해요.</p>
+ <div class="actions"><a class="btn" href={base+'demo/'}>서비스 체험하기 <ArrowRight size={19}/></a><a class="btn secondary" href="#design">설계 살펴보기</a></div>
+ <small>회원가입 없이 가상 프로필로 체험할 수 있어요.</small>
+ </div>
+ <div class="stage">
+  <div class="paper"></div>
+  <article class="job">
+   <div class="firm"><span><Layers size={22} strokeWidth={2.6}/></span>레이어노트<small>D-6</small><Bookmark size={20} color="#8090ac"/></div>
+   <h2>협업 SaaS 백엔드 엔지니어</h2>
+   <p>경기 성남　·　신입·경력　·　4,200~5,000만 원</p>
+   <div class="tags"><b>Java</b><b>REST API</b></div>
+   <div class="reason"><strong><Sparkles size={16} fill="currentColor"/> 추천 이유</strong>동료와 코드를 검토하며 개발한 경험이 잘 맞아요.</div>
+   <div class="indicators">
+    {['필수','우대','컬처핏'].map((v,i)=><div>{v}<b>{i===2?<span></span>:'100%'}</b><small>{i===2?'일부 일치':'2 / 2개'}</small></div>)}
+   </div>
+   <button id="proof">추천 근거 보기 <ChevronRight size={17}/></button>
+  <div class="seal"><span><Check size={19} strokeWidth={3}/></span>필수조건 모두 충족</div>
+  </article>
+ </div>
+ </div>
+</section>
+<section class="lim process">
+ <div class="eyebrow">서비스 이용 방법</div><h2>경험이 추천으로 이어지는 과정</h2>
+ <div class="stepGrid">{steps.map(([Icon,t,d],i)=><article><div class="step"><Icon size={27}/> <span>0{i+1}</span></div><h3>{t}</h3><p>{d}</p></article>)}</div>
+ <a class="textlink" href={base+'demo/#coach'}>AI 추가 질문 체험하기 <ArrowRight size={18}/></a>
+</section>
+<section class="explore" id="design"><div class="lim twins"><div><div class="eyebrow">프로젝트 설계</div><h2>추천 한 건이 나오기까지</h2><p>사용자가 만나는 화면에서 데이터 구조와 처리 과정까지 살펴보세요.</p></div>
+<div>{sections.map(([Icon,t,d,path])=><a class="entry" href={base+path}><Icon/><div><h3>{t}</h3><p>{d}</p></div><ArrowUpRight size={20}/></a>)}</div>
+</div></section>
+<section id="project" class="lim twins"><div><div class="eyebrow">프로젝트 정보</div><h2>현재 개발 단계</h2><p>2인 팀 프로젝트 · CareerFit</p></div>
+<dl>
+<dt>설계 완료</dt><dd>기능 41개, 화면설계 78쪽, 데이터베이스 테이블 37개를 설계했습니다. 이곳에서는 대표 화면 3종을 살펴볼 수 있습니다.</dd>
+<dt>체험 가능</dt><dd>예시 자료와 브라우저 안에서 동작하는 가상 분석을 사용합니다. 실제 AI 호출, 자료 업로드, 알림 발송은 없습니다.</dd>
+<dt>구현 예정</dt><dd>Vue, Spring Boot, MySQL 8.4 기반 서비스와 외부 연동은 구현 전입니다. 인수 조건 68건은 작성했으며 아직 실행하지 않았습니다.</dd>
+</dl></section>
+<dialog aria-labelledby="proof-title"><button class="icon" aria-label="닫기"><X size={19}/></button><div class="eyebrow">레이어노트 · 가상 공고</div>
+<h2 id="proof-title">필수조건을 모두 충족해요</h2>
+<h3>Java로 API를 개발한 경험</h3><p>모아마켓에서 주문 요청을 처리하는 API를 직접 구현했어요.</p>
+<h3>REST API 설계 경험</h3><p>주문 처리에 필요한 REST API를 개발한 기록이 있어요.</p>
+<a class="textlink" href={base+'screens/proof/#pin-2'}>판정 기준과 화면설계 보기 <ArrowRight size={16}/></a></dialog>
+<script>
+ const dialog=document.querySelector('dialog')!
+ document.querySelector<HTMLButtonElement>('#proof')!.onclick=()=>dialog.showModal()
+ dialog.querySelector('button')!.onclick=()=>dialog.close()
+</script>
+</Site>
+<style>
+.hero{background:linear-gradient(110deg,#f8faff 4%,#eff4ff 68%,#e8efff);overflow:hidden;border-bottom:1px solid #e2eafb}.heroGrid{display:grid;grid-template-columns:1.12fr 1fr;align-items:center;min-height:608px;padding-block:56px}
+.kicker,.firm,.tags,.actions,.seal,.reason strong,.step,.entry,#proof{display:flex;align-items:center}.kicker{font-weight:700;color:var(--blue);gap:10px;font-size:16px;letter-spacing:-.025em}.kicker span{width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 5px #3053da12;margin:0 4px}.kicker i{height:13px;width:1px;background:#a5b4eb}
+.copy h1{font-size:clamp(40px,4.14vw,60px);line-height:1.26;font-weight:820;letter-spacing:-.066em;margin:20px 0 22px}.copy em{font-style:normal;color:var(--blue)}.copy p{font-size:clamp(16px,1.33vw,19px);line-height:1.8;letter-spacing:-.038em;color:#465977}.actions{gap:12px;margin:32px 0 14px}.copy small{font-size:14px;color:#566885}
+.stage{position:relative;display:grid;place-items:center;isolation:isolate;min-height:490px}.stage:before{content:'';position:absolute;inset:-30px -80px;background:radial-gradient(#9bb5ef 1px,transparent 1.4px) 0 0/18px 18px;mask-image:radial-gradient(ellipse,#000 15%,transparent 74%);z-index:-2}
+.job,.paper{background:white;width:min(376px,82%);border:1px solid #dbe4f5;border-radius:22px;box-shadow:0 18px 48px #1c39791a,0 4px 14px #283c7908}.paper{position:absolute;transform:rotate(8deg) translate(24px,-4px);height:87%;background:#f8faff;z-index:-1;border-color:#d0dcfa;box-shadow:0 18px 32px #3e66a315}
+.job{position:relative;padding:25px 26px 18px}.firm{gap:10px;font-weight:700}.firm span,.seal span{display:grid;place-items:center;border-radius:11px;background:#087861;color:#fff;width:37px;height:37px}.firm small{margin-left:auto;color:var(--soft)}.job h2{font-size:23px;margin:16px 0 6px}.job p{font-size:13px}.tags{margin:13px 0 20px;gap:7px}.tags b{font-size:12px;background:#f3f5f9;padding:4px 10px;border-radius:5px;font-weight:550;color:#455876}
+.reason{border-radius:11px;background:#f0f4ff;padding:13px 14px;color:#354b73;font-size:14px;letter-spacing:-.04em}.reason strong{gap:6px;color:var(--blue);margin-bottom:3px}.indicators{display:flex;justify-content:space-around;padding:17px 0 16px;font-size:13px;font-weight:600;color:#465979;text-align:center}.indicators b{margin:7px auto 3px;width:48px;height:48px;border:4px solid #098569;border-radius:50%;display:grid;place-items:center;color:var(--green);font-size:12px;letter-spacing:-.04em}.indicators b:has(span){border-color:#e1f3ed}.indicators span{background:#098569;border-radius:100%;width:16px;height:16px}.indicators small{font-size:12px}#proof{justify-content:center;gap:4px;width:100%;border-top:1px solid var(--line);padding:14px 0 2px;color:var(--blue);font-weight:700;font-size:15px}#proof:hover{text-decoration:underline}
+.seal{position:absolute;top:-29px;right:-26px;background:white;border:1px solid #d6f0e9;box-shadow:0 9px 30px #162c621a;border-radius:40px;font-weight:700;font-size:14px;gap:8px;color:var(--green);padding:10px 16px 10px 11px;transform:rotate(3deg)}.seal span{width:26px;height:26px;border-radius:50%;background:#098569}
+.process,.twins{padding-block:78px}.stepGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;margin:40px 0 28px}.stepGrid article+article{border-left:1px solid var(--line);padding-left:12%}.step{gap:14px;color:var(--blue);font-weight:650}.stepGrid h3{margin:16px 0 9px}.twins{display:grid;grid-template-columns:2fr 3fr;gap:10%}.twins h2+p{margin-top:16px}.explore{background:var(--bg)}.entry{padding:22px 6px;border-top:1px solid #d5deed;gap:22px}.entry:last-child{border-bottom:1px solid #d5deed}.entry svg{color:var(--blue)}.entry svg:last-child{margin-left:auto}.entry p{font-size:15px;margin-top:5px}dl{display:grid;gap:20px;grid-template-columns:auto 1fr}dt{color:var(--blue);font-weight:700}dd{color:var(--soft)}
+dialog{width:min(440px,92%);padding:30px;border:0;border-radius:20px;color:var(--ink)}dialog::backdrop{background:#08193865}dialog h2{font-size:24px}dialog h3{font-size:17px;margin:24px 0 4px}dialog p{font-size:15px}dialog a{margin-top:25px}dialog button{float:right}
+@media(max-width:1100px){.seal{right:-10px}.job{width:min(358px,94%)}.copy p{max-width:390px}.wide{display:none}.actions a{padding:0 16px}}
+@media(max-width:820px){.heroGrid{display:block;padding:52px 0 32px}.copy{text-align:center}.copy h1{font-size:clamp(30px,7.7vw,47px)}.copy p{max-width:420px;margin:auto}.kicker,.actions{justify-content:center}.stage{max-width:465px;margin:30px auto 0}.process,.twins{padding-block:54px}.twins,.stepGrid{grid-template-columns:1fr;gap:28px}.stepGrid article+article{border:0;padding:0}.stepGrid h3{margin:8px 0}.stepGrid{margin:30px 0}.entry{gap:14px}.entry p{font-size:14px}}
+@media(max-width:480px){.actions{margin-top:25px;gap:8px}.actions a{min-height:47px;padding:0 13px;font-size:14px;gap:6px}.copy small{font-size:13px}.copy p{font-size:15px}.copy h1{margin:15px 0}.stage{margin-top:18px}.job{padding:19px;width:94%}.job h2{font-size:20px}.seal{font-size:12px;top:-28px;right:0}.stage{margin-top:46px}.paper{height:78%;transform:rotate(5deg) translate(8px,-4px)}.kicker{font-size:14px}dl{gap:12px;font-size:14px}.actions{flex-wrap:wrap}}
+</style>

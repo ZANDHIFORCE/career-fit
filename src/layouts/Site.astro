@@ -1,0 +1,37 @@
+---
+import '@fontsource-variable/noto-sans-kr'
+import '../styles/global.css'
+import {ArrowUpRight,Menu, X} from '@lucide/astro'
+const {title,current=0}=Astro.props
+const base=import.meta.env.BASE_URL
+const nav=[['프로젝트 소개',''],['화면설계','screens/home/'],['데이터베이스','database/'],['기술 설계','engineering/'],['프로젝트 정보','#project']]
+---
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="robots" content="noindex,nofollow"/>
+<title>{title} · CareerFit</title>
+<link rel="icon" href={base+'brand.svg'}/>
+</head>
+<body>
+<a class="skip" href="#content">본문 바로가기</a>
+<header class="mast">
+ <div class="lim head">
+  <a class="logo" href={base}><img width="32" height="32" src={base+'brand.svg'} alt=""/>커리어핏</a>
+  <nav id="nav" aria-label="주 메뉴">{nav.map(([label,path],i)=><a aria-current={current===i?'page':undefined} href={base+path}>{label}</a>)}</nav>
+  <a class="btn small" href={base+'demo/'}>서비스 체험하기 <ArrowUpRight size={17}/></a>
+  <button class="toggle icon" aria-expanded="false" aria-controls="nav" aria-label="메뉴"><Menu/><X/></button>
+ </div>
+</header>
+<main id="content"><slot/></main>
+<footer><div class="lim"><strong>CareerFit</strong><span>설계 및 프로토타입 단계</span><a href={base+'#project'}>프로젝트 정보</a></div></footer>
+<script>
+ const toggle=document.querySelector<HTMLButtonElement>('.toggle')!
+ const set=(on:boolean)=>{toggle.setAttribute('aria-expanded',String(on));document.querySelector('#nav')!.classList.toggle('open',on)}
+ toggle.onclick=()=>set(toggle.getAttribute('aria-expanded')!=='true')
+ document.querySelector('nav')!.onclick=()=>set(false)
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true'){set(false);toggle.focus()}})
+</script>
+</body></html>

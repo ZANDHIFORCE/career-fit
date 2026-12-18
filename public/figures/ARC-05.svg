@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" id="arc05-system" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc" font-family="Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif"><title id="title">ARC-05 맞춤 추천의 네 단계</title><desc id="desc">필수조건은 서버에서 판정한다.  비교가 필요한 후보에만 AI를 사용한다.</desc>
+<rect id="arc05-item-1" x="0" y="0" width="1920" height="1080" rx="0" fill="#F7F9FD" stroke="none" stroke-width="2"/>
+<g id="arc05-heading" inkscape:groupmode="layer" inkscape:label="ARC-05 제목">
+<rect id="arc05-item-2" x="0" y="0" width="1920" height="146" rx="0" fill="#FFF" stroke="none" stroke-width="2"/>
+<path id="arc05-item-3" d="M0 146H1920" stroke="#D6E0EF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect id="arc05-item-4" x="60" y="52" width="142" height="51" rx="11" fill="#3053DA" stroke="none" stroke-width="2"/>
+<text id="arc05-item-5" x="131" y="87" text-anchor="middle" fill="#FFF" font-weight="800" font-size="26" letter-spacing="1">ARC-05</text>
+<text id="arc05-item-6" x="228" y="95" text-anchor="start" fill="#152440" font-weight="800" font-size="49" letter-spacing="-1.6">맞춤 추천의 네 단계</text>
+<text id="arc05-item-7" x="1860" y="67" text-anchor="end" fill="#3053DA" font-weight="800" font-size="31" letter-spacing="-0.7">CareerFit</text>
+<text id="arc05-item-8" x="1860" y="106" text-anchor="end" fill="#51647E" font-weight="600" font-size="23" letter-spacing="-0.6">목표 설계  ·  구현 예정</text>
+</g>
+<text id="arc05-item-9" x="62" y="206" text-anchor="start" fill="#354D6E" font-weight="550" font-size="28" letter-spacing="-0.6">필수조건은 서버에서 판정한다.  비교가 필요한 후보에만 AI를 사용한다.</text>
+<g id="arc05-block1" inkscape:groupmode="layer" inkscape:label="01　규칙 필수조건 확인">
+<rect id="arc05-item-10" x="60" y="265" width="405" height="268" rx="19" fill="#FFF" stroke="#D6E0EF" stroke-width="2"/>
+<text id="arc05-item-11" x="86" y="306" text-anchor="start" fill="#3053DA" font-weight="750" font-size="21" letter-spacing="-0.6">01　규칙</text>
+<text id="arc05-item-12" x="86" y="353" text-anchor="start" fill="#152440" font-weight="750" font-size="31" letter-spacing="-0.6">필수조건 확인</text>
+<text id="arc05-item-13" x="86" y="400" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">모집 · 희망 · 경력 확인</text>
+<text id="arc05-item-14" x="86" y="437" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">필수 추출 완료</text>
+<text id="arc05-item-15" x="86" y="474" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">전 항목 명시적 PASS</text>
+</g>
+<g id="arc05-link2" inkscape:label="link2">
+<path id="arc05-item-16" d="M472 399 L515 399" stroke="#3053DA" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path id="arc05-item-17" d="M504 406L515 399L504 392" stroke="#3053DA" stroke-width="3.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="arc05-block3" inkscape:groupmode="layer" inkscape:label="02　Spring 정량 후보 선별">
+<rect id="arc05-item-18" x="525" y="265" width="405" height="268" rx="19" fill="#FFF" stroke="#D6E0EF" stroke-width="2"/>
+<text id="arc05-item-19" x="551" y="306" text-anchor="start" fill="#3053DA" font-weight="750" font-size="21" letter-spacing="-0.6">02　Spring</text>
+<text id="arc05-item-20" x="551" y="353" text-anchor="start" fill="#152440" font-weight="750" font-size="31" letter-spacing="-0.6">정량 후보 선별</text>
+<text id="arc05-item-21" x="551" y="400" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">우대 중복 제거</text>
+<text id="arc05-item-22" x="551" y="437" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">동률까지 정렬한 뒤</text>
+<text id="arc05-item-23" x="551" y="474" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">상위 N건으로 제한</text>
+</g>
+<g id="arc05-link4" inkscape:label="link4">
+<path id="arc05-item-24" d="M937 399 L980 399" stroke="#3053DA" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path id="arc05-item-25" d="M969 406L980 399L969 392" stroke="#3053DA" stroke-width="3.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="arc05-block5" inkscape:groupmode="layer" inkscape:label="03　AI 직무와 문화 비교">
+<rect id="arc05-item-26" x="990" y="265" width="405" height="268" rx="19" fill="#FFF" stroke="#D6E0EF" stroke-width="2"/>
+<text id="arc05-item-27" x="1016" y="306" text-anchor="start" fill="#6A44BF" font-weight="750" font-size="21" letter-spacing="-0.6">03　AI</text>
+<text id="arc05-item-28" x="1016" y="353" text-anchor="start" fill="#152440" font-weight="750" font-size="31" letter-spacing="-0.6">직무와 문화 비교</text>
+<text id="arc05-item-29" x="1016" y="400" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">직무 이유와 출처 검증</text>
+<text id="arc05-item-30" x="1016" y="437" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">문화는 별도 판정</text>
+<text id="arc05-item-31" x="1016" y="474" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">부족하면 미확인</text>
+</g>
+<g id="arc05-link6" inkscape:label="link6">
+<path id="arc05-item-32" d="M1402 399 L1445 399" stroke="#3053DA" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path id="arc05-item-33" d="M1434 406L1445 399L1434 392" stroke="#3053DA" stroke-width="3.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="arc05-block7" inkscape:groupmode="layer" inkscape:label="04　Spring 최종 0~3건 게시">
+<rect id="arc05-item-34" x="1455" y="265" width="405" height="268" rx="19" fill="#FFF" stroke="#D6E0EF" stroke-width="2"/>
+<text id="arc05-item-35" x="1481" y="306" text-anchor="start" fill="#00796E" font-weight="750" font-size="21" letter-spacing="-0.6">04　Spring</text>
+<text id="arc05-item-36" x="1481" y="353" text-anchor="start" fill="#152440" font-weight="750" font-size="31" letter-spacing="-0.6">최종 0~3건 게시</text>
+<text id="arc05-item-37" x="1481" y="400" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">직전 버전 재검사</text>
+<text id="arc05-item-38" x="1481" y="437" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">순위와 사유를 함께 저장</text>
+<text id="arc05-item-39" x="1481" y="474" text-anchor="start" fill="#51647E" font-weight="500" font-size="24" letter-spacing="-0.6">직전 성공과 비교</text>
+</g>
+<g id="arc05-link8" inkscape:label="link8">
+<path id="arc05-item-40" d="M262 540 L262 600" stroke="#354D6E" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path id="arc05-item-41" d="M269 589L262 600L255 589" stroke="#354D6E" stroke-width="3.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<rect id="arc05-item-42" x="60" y="615" width="405" height="134" rx="17" fill="#FFF" stroke="#D6E0EF" stroke-width="2"/>
+<text id="arc05-item-43" x="262" y="667" text-anchor="middle" fill="#152440" font-weight="750" font-size="26" letter-spacing="-0.6">미달 · 미확인 · 누락</text>
+<text id="arc05-item-44" x="262" y="714" text-anchor="middle" fill="#51647E" font-weight="550" font-size="23" letter-spacing="-0.6">추천 제외 · 전체 탐색</text>
+<g id="arc05-link9" inkscape:label="link9">
+<path id="arc05-item-45" d="M727 540 L727 600" stroke="#354D6E" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path id="arc05-item-46" d="M734 589L727 600L720 589" stroke="#354D6E" stroke-width="3.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<rect id="arc05-item-47" x="525" y="615" width="405" height="134" rx="17" fill="#FFF" stroke="#D6E0EF" stroke-width="2"/>
+<text id="arc05-item-48" x="727" y="667" text-anchor="middle" fill="#152440" font-weight="750" font-size="26" letter-spacing="-0.6">후보가 없는 경우</text>
+<text id="arc05-item-49" x="727" y="714" text-anchor="middle" fill="#51647E" font-weight="550" font-size="23" letter-spacing="-0.6">성공 0건과 이유 저장</text>
+<g id="arc05-link10" inkscape:label="link10">
+<path id="arc05-item-50" d="M1192 540 L1192 600" stroke="#354D6E" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path id="arc05-item-51" d="M1199 589L1192 600L1185 589" stroke="#354D6E" stroke-width="3.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<rect id="arc05-item-52" x="990" y="615" width="405" height="134" rx="17" fill="#FFF" stroke="#D6E0EF" stroke-width="2"/>
+<text id="arc05-item-53" x="1192" y="667" text-anchor="middle" fill="#152440" font-weight="750" font-size="26" letter-spacing="-0.6">직무 응답 오류</text>
+<text id="arc05-item-54" x="1192" y="714" text-anchor="middle" fill="#51647E" font-weight="550" font-size="23" letter-spacing="-0.6">제한 재시도 · 게시 보류</text>
+<g id="arc05-link11" inkscape:label="link11">
+<path id="arc05-item-55" d="M1657 540 L1657 600" stroke="#354D6E" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path id="arc05-item-56" d="M1664 589L1657 600L1650 589" stroke="#354D6E" stroke-width="3.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<rect id="arc05-item-57" x="1455" y="615" width="405" height="134" rx="17" fill="#FFF" stroke="#D6E0EF" stroke-width="2"/>
+<text id="arc05-item-58" x="1657" y="667" text-anchor="middle" fill="#152440" font-weight="750" font-size="26" letter-spacing="-0.6">입력이 바뀐 경우</text>
+<text id="arc05-item-59" x="1657" y="714" text-anchor="middle" fill="#51647E" font-weight="550" font-size="23" letter-spacing="-0.6">이전 응답 폐기 · 재계산</text>
+<rect id="arc05-item-60" x="60" y="811" width="1800" height="77" rx="14" fill="#E8EEFF" stroke="none" stroke-width="2"/>
+<text id="arc05-item-61" x="88" y="860" text-anchor="start" fill="#3053DA" font-weight="750" font-size="25" letter-spacing="-0.6">입력 자격</text>
+<text id="arc05-item-62" x="396" y="860" text-anchor="start" fill="#152440" font-weight="550" font-size="25" letter-spacing="-0.6">직접 등록한 개인 사실도 같은 절차를 거친다.  희망 조건만 있으면 MY 또는 자료 등록으로 안내한다.</text>
+<g id="arc05-legend" inkscape:groupmode="layer" inkscape:label="예외와 처리 원칙">
+<rect id="arc05-item-63" x="60" y="979" width="1800" height="70" rx="16" fill="#E8EEFF" stroke="none" stroke-width="2"/>
+<text id="arc05-item-64" x="90" y="1024" text-anchor="start" fill="#3053DA" font-weight="750" font-size="24" letter-spacing="-0.6">처리 원칙</text>
+<text id="arc05-item-65" x="250" y="1024" text-anchor="start" fill="#354D6E" font-weight="550" font-size="24" letter-spacing="-0.6">문화 정보 부족은 순위에 불이익을 주지 않는다.  후보 수 N과 점수 가중치는 표본 실험 후 고정한다.</text>
+</g>
+</svg>

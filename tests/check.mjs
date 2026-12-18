@@ -1,0 +1,88 @@
+import { chromium } from 'playwright'
+import { AxeBuilder } from '@axe-core/playwright'
+import assert from 'node:assert/strict'
+import {readdir,readFile} from 'node:fs/promises'
+const base=process.env.CHECK_PAGES==='1'?'https://zandhiforce.github.io/career-fit/':'http://127.0.0.1:4326/career-fit/'
+const paths=['','screens/home/','screens/proof/#pin-2','screens/conflict/','database/?table=project_skill','engineering/','demo/']
+const b=await chromium.launch({channel:'chrome'})
+const ctx=await b.newContext()
+const errors=[],requests=new Set()
+await ctx.route('**/*',async r=>{
+ const u=r.request().url()
+ if(!u.startsWith(base)||r.request().method()!=='GET'){errors.push(u);return r.abort()}
+ requests.add(u);return r.continue()
+})
+const p=await ctx.newPage()
+p.on('pageerror',e=>errors.push(e.message))
+p.on('response',r=>{if(r.status()>=400)errors.push(r.url())})
+p.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,140))})
+p.on('dialog',d=>d.accept())
+p.setDefaultTimeout(4500)
+const loc=s=>p.locator(s).first(),click=s=>loc(s).click(),act=s=>click('[data-do="'+s+'"]')
+const go=async v=>{assert.equal((await p.goto(base+v)).status(),200);await p.evaluate(()=>document.fonts.ready);if(v.startsWith('database'))await loc('#graph svg').waitFor()}
+try{
+ const links=new Set()
+ for(const v of paths){
+ await go(v)
+ for(const a of await p.locator('a[href]').evaluateAll(as=>as.map(a=>a.href)))links.add(a)
+ if(process.env.AXE){
+ const {violations}=await new AxeBuilder({page:p}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze()
+ if(violations.length)errors.push('accessibility '+v)
+ for(const m of violations)console.log('axe',v,m.id,m.nodes.length,m.nodes[0].target.join(' '),m.nodes[0].failureSummary.slice(-160))
+ }
+ for(const width of [320,375,390,768,1024,1280,1440,1920]){
+ await p.setViewportSize({width,height:900})
+ const diff=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth)
+ if(diff>1)errors.push('overflow '+v+' '+width+' '+diff)
+ }
+ }
+ for(const a of links){assert(a.startsWith(base));assert.equal((await ctx.request.get(a)).status(),200,a)}
+ console.log('layouts',paths.length*8,'links',links.size)
+ await p.setViewportSize({width:1280,height:850});await go('')
+ await click('#proof');await click('dialog a');await loc('.note button[aria-expanded=true]').waitFor()
+ assert.match(await loc('.note button[aria-expanded=true]').innerText(),/판정/)
+ await click('.pin:nth-of-type(3)');assert(p.url().endsWith('pin-3'));await p.goBack()
+ await loc('.pin:nth-of-type(2)[aria-pressed=true]').waitFor()
+ await click('[data-z="1"]');assert.equal(await loc('output').innerText(),'150%')
+ await click('.full');await p.keyboard.press('Escape');assert.equal(await p.locator('.enlarged').count(),0)
+ await go('database/');assert.equal(await p.locator('[data-table]').count(),37)
+ await loc('#find').fill('project_skill');await p.keyboard.press('Enter')
+ assert(p.url().includes('project_skill'));assert.equal(await p.locator('[data-fk].selected').count(),2)
+ for(const l of ['en','physical','ko']){
+ await p.selectOption('#language',l);await p.waitForTimeout(200);assert.equal(await p.locator('[data-fk]').count(),51)
+ await click('[data-area="05"]');await loc('#graph svg:not(:has([data-table]))').waitFor()
+ await click('[data-area=ALL]');await loc('[data-table]').waitFor()
+ }
+ console.log('pins, history, ERD OK')
+ await go('demo/');const state=()=>p.evaluate(()=>JSON.parse(sessionStorage.getItem('career-fit.preview.1')))
+ assert.equal(await p.locator('input[type=file]').count(),0)
+ await act('save');assert.equal((await state()).saved.length,1);await p.reload();await act('saved');await act('home')
+ await act('signal');await loc('dialog a[href*="proof"]').waitFor();await p.keyboard.press('Escape')
+ await act('ask');await click('.exampleAnswer');await click('#question [type=submit]');await click('.finish')
+ assert.match(await loc('dialog').innerText(),/Redis 캐시 구현 경험/);await act('changed')
+ assert((await state()).live.answers.cache.build)
+ await act('reset');await act('sample');assert.equal((await state()).saved.length,0)
+ await act('analysis');await loc('.intake').waitFor();assert.equal(await p.locator('input[type=file]').count(),0)
+ await act('run');await loc('[data-do=step][data-id="2"]:not(:disabled)').waitFor()
+ await click('[data-do=step][data-id="2"]');await click('.exampleAnswer');await click('#question [type=submit]');await click('.finish')
+ assert((await state()).draft.answers.cache.build)
+ if(await p.locator('[data-do=skipAll]').count())await act('skipAll')
+ if(await p.locator('[data-do=summary]').count())await act('summary')
+ await act('apply');await p.waitForFunction(()=>JSON.parse(sessionStorage.getItem('career-fit.preview.1')).draft===null)
+ console.log('review applied')
+ await act('my');await click('[name=includeUnknown]');await act('saveProfile');await p.waitForFunction(()=>JSON.parse(sessionStorage.getItem('career-fit.preview.1')).live.includeUnknown)
+ await p.keyboard.press('Escape');await click('[data-do=tab][data-id="4"]');await act('connect');await act('consent')
+ assert.equal((await state()).account.consent,true)
+ await act('reset');await act('empty');await act('trySample');await p.waitForFunction(()=>JSON.parse(sessionStorage.getItem('career-fit.preview.1')).draft!==null)
+ console.log('demo OK')
+ for(const dir of ['dist','public','src']){
+ for(const f of await readdir(dir,{recursive:true})){
+ if(/\.map$/.test(f))errors.push('source map '+f)
+ if(!/\.(?:js|css|html|svg|astro|json|ts)$/i.test(f))continue
+ const body=await readFile(dir+'/'+f,'utf8')
+ if(/localhost|127\.0\.0\.1|file:\/|\/api\/ai|sourceMappingURL|[A-Z]:\\Users\\|liveSession|requestInterview|localStorage/.test(body))errors.push('review '+dir+'/'+f)
+ }
+ }
+ assert.deepEqual(errors,[])
+ console.log('No browser or network errors',requests.size)
+}finally{console.log('errors',errors.slice(0,12));await b.close()}

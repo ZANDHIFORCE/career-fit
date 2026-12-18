@@ -1,0 +1,146 @@
+body{margin:0;background:#f6f8fc;color:#152440;font:15px/1.55 "Noto Sans KR","Malgun Gothic",sans-serif;letter-spacing:-.035em;word-break:keep-all;overflow-wrap:anywhere}
+:root{--blue:#3053da;--line:#e2e7f0;--muted:#57677e}
+button,a{letter-spacing:inherit;color:inherit;text-decoration:none}
+button:hover,a:hover,b,summary,.foot button:not(.primary),.line button,.panel>button{color:var(--blue)}
+:focus-visible{outline:3px solid #516deb;outline-offset:2px}
+header{background:white;border-bottom:1px solid var(--line)}
+nav,main{width:min(960px,92%);margin:auto;overflow:visible}
+nav,.row,.brand,.primary,.heading,.more,.foot,.top,.line,.quote,.choices,.heroend{display:flex;align-items:center;gap:12px}
+nav{gap:36px;height:72px;font-weight:650}
+nav button{height:100%;position:relative;white-space:nowrap}
+nav [aria-current]{color:var(--blue)}
+nav [aria-current]:after{content:"";height:3px;background:currentColor;position:absolute;bottom:0;left:0;right:0}
+.brand{font-size:23px;font-weight:850;gap:7px;letter-spacing:-.06em;margin-right:22px}
+nav button:last-child{margin-left:auto}
+main{padding:32px 0 24px;min-height:78vh}
+h1{font-size:28px;letter-spacing:-.055em;margin-bottom:20px}
+h2{font-size:21px;letter-spacing:-.045em}h3{font-size:17px}
+small,footer,.heading button,.source{font-size:13px;color:var(--muted)}
+svg{vertical-align:middle;flex-shrink:0}
+.primary{background:#3557e4;color:white!important;border-radius:10px;padding:12px 19px;font-weight:700;justify-content:center;gap:8px;min-height:44px}
+.primary:hover{background:#2040bf}
+.hero{background:linear-gradient(105deg,#e8efff,#edf2ff);border:0;padding-block:22px;margin-bottom:28px}
+.hero .eyebrow{font-size:15px;margin-bottom:6px}
+.hero h2{font-size:23px;line-height:1.4;letter-spacing:-.05em}
+.heroend{margin-top:13px}
+.faces{color:#485d84;font-weight:600}
+.heading,.top,.line{justify-content:space-between}
+.heading{margin-bottom:12px}
+.heading button{font-weight:600}
+.heading span{font-size:17px;vertical-align:-1px}
+.job{padding:19px 24px;row-gap:5px;column-gap:18px}
+.jobinfo:hover h3{color:var(--blue)}
+button.jobinfo strong{font-size:14px}
+button.jobinfo small{color:#52637d;font-size:14px}
+p.reason{padding:0;background:none;color:#3256b7;font-size:14px;align-self:end}
+.signals{gap:0;border-right:1px solid #e5eaf2;padding-right:18px}
+button.signal{background:none;border:0;gap:16px;height:36px;font-size:14px;padding:0 6px;color:#40516b}
+.actions{gap:10px}
+.actions span{font-size:14px;color:#44536b}
+.actions button.save{width:38px;height:38px}
+.actions button.save svg{width:21px;height:21px}
+.save[aria-pressed=true]{color:var(--blue)}
+.more{margin:20px auto 0;font-weight:650;color:#3753b3;padding:8px;gap:6px}
+footer{text-align:center;padding:20px 12px 32px}
+footer a,footer button{text-decoration:underline;text-underline-offset:3px}
+.panel,dialog,#tip{background:white;border:1px solid var(--line);border-radius:18px;padding:26px}
+.panel{margin:16px 0}
+dialog,#tip{color:inherit;box-shadow:0 16px 64px #12275424}
+dialog{width:min(550px,94vw);max-height:90dvh;padding:26px 30px}
+dialog::backdrop{background:#101e3b5e}
+body:has(dialog[open]){overflow:hidden}
+.top{margin-bottom:14px}
+.top button{font-size:28px;width:36px;color:var(--muted);flex:none}
+.quote{padding:13px 0;text-align:left;width:100%;font-size:14px;border-bottom:1px solid var(--line)}
+.quote span{flex:1}
+.quote .logo{width:36px}
+summary{cursor:pointer;padding:12px 0;font-weight:600}
+.block{border-top:1px solid var(--line);padding-top:18px;margin:18px 0}
+blockquote{margin:12px 0 6px;padding:12px 14px;border-left:3px solid #809afa;background:#f2f6ff;font-size:14px}
+.choices,.foot,.filters{flex-wrap:wrap}
+.choices{gap:7px;margin:12px 0}
+.choices label{cursor:pointer;padding:10px 13px;border:1px solid #cbd4e5;border-radius:9px;font-size:14px}
+.choices label:has(:checked){background:#edf2ff;color:var(--blue);border-color:var(--blue)}
+.choices input{position:absolute;opacity:0;width:1px}
+.choices label:focus-within{outline:2px solid #6785fa}
+.line{border-bottom:1px solid var(--line);padding:14px 0}
+.line button,.line select{flex:none}
+.foot{margin-top:22px;justify-content:flex-end;gap:18px}
+label{display:block}
+input:not([type=radio],[type=checkbox]),select,textarea{padding:10px;border:1px solid #c4cfde;border-radius:8px;font:inherit;background:white;color:inherit;max-width:100%;margin:6px 0}
+label input:not([type=checkbox],[type=radio]),textarea,#follow select{width:100%;display:block}
+input[type=checkbox]{accent-color:var(--blue);width:18px;height:18px;vertical-align:middle}
+textarea{min-height:90px}
+.filters input[type=text],#search{flex:1;min-width:150px}
+.source{display:block;margin-top:4px}
+#tip{position:fixed;z-index:4;width:min(355px,92vw);max-height:75vh;overflow:hidden;pointer-events:none;padding:18px;font-size:14px}
+#toast:not(:empty){position:fixed;left:50%;transform:translateX(-50%);bottom:32px;background:#152440;color:white;border-radius:12px;padding:12px 20px;z-index:9}
+.changed{animation:refresh 2s ease-out}
+@keyframes refresh{from{background:#e9f0ff}}
+@media(prefers-reduced-motion:reduce){.changed{animation:none}}
+@media(max-width:760px){
+ nav{gap:18px;font-size:14px}.brand{margin:0;font-size:20px}
+ .hero{padding:20px}.hero button.primary{position:static;transform:none}
+ .heroend{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+ .job{padding:15px;column-gap:10px}
+ .signals{padding-right:8px}
+}
+@media(max-width:600px){
+ nav{height:auto;display:grid;grid-template-columns:repeat(5,auto);gap:0;justify-content:space-between}
+ nav button{height:42px}.brand{grid-column:1/-1;height:47px}
+ .brand svg{width:24px}
+ main{padding-top:22px}h1{font-size:22px;margin-bottom:14px}
+ .hero{margin-bottom:20px;padding:16px}.hero h2{font-size:18px}
+ .hero .eyebrow{font-size:14px}.primary{padding:10px 12px;font-size:14px}
+ .faces svg.logo{width:26px;height:26px}
+ .heading h2,h2{font-size:18px}
+ .job{row-gap:4px;padding:13px}
+ button.jobinfo h3{font-size:17px}
+ button.jobinfo small,p.reason,button.signal{font-size:13px}
+ button.signal{height:34px;gap:8px;padding:0 2px}
+ .actions{gap:4px}.actions span{font-size:12px}
+ p.reason{margin-top:5px}
+ dialog,.panel{padding:18px}
+ .foot{gap:12px;font-size:14px}
+ .choices label{flex:1 0 40%;text-align:center}
+ #tip{display:none}
+}
+@media(max-width:400px){.heroend .primary{width:100%}.hero h2{font-size:17px}.job{padding:12px}.line{font-size:14px}}
+
+/* 05-B · 홈에서만 적용 */
+.coach-first{padding-top:24px}
+.coach-first .hero{background:#eff3ff;border-radius:14px;padding:18px 22px;margin-bottom:26px}
+.coach-first .eyebrow{font-size:13px;font-weight:500;color:#46587b;margin-bottom:5px}
+.coach-first .eyebrow svg,.coach-first .reason svg{color:#5771c5;width:14px;height:14px}
+.coach-first .hero h2{font-size:20px;font-weight:500;line-height:1.45;margin:0}
+.coach-first .hero b{font-weight:700}
+.coach-first .heroend{margin-top:10px}
+.coach-first .faces .logo{width:28px;height:28px}
+.coach-first .primary{font-size:14px;font-weight:600;padding:10px 16px}
+.coach-first .heading h1{font-size:20px;font-weight:600;margin:0}
+.coach-first .heading b{color:#637188;font-weight:400;font-size:.86em}
+.coach-first .heading button,.coach-first .more{font-weight:400;color:#54637b}
+.coach-first .jobinfo strong,.coach-first .actions span,.coach-first .signal{font-weight:400;color:#58677b}
+.coach-first .jobinfo h3{font-size:18px;font-weight:600}
+.coach-first .job>.logo{width:40px;height:40px}
+.coach-first .reason{color:#495973}
+.coach-first .signal{font-size:13px;gap:12px;justify-content:space-between}
+.coach-first .signal svg{width:14px;height:14px}
+.coach-first .signal svg path{display:none}
+@media(forced-colors:active){
+ .coach-first .signal svg{display:none}
+ .coach-first .signal::after{content:attr(data-status);font-size:12px}
+}
+@media(min-width:601px){
+ .coach-first .hero{padding-right:190px}
+ .coach-first .hero button.primary{position:absolute;right:22px;top:50%;transform:translateY(-50%)}
+}
+@media(max-width:600px){
+ .coach-first{padding-top:16px}
+ .coach-first .hero{padding:16px;margin-bottom:20px}
+ .coach-first .hero h2,.coach-first .heading h1,.coach-first .jobinfo h3{font-size:17px}
+ .coach-first .heading{gap:4px}
+ .coach-first .heading button{white-space:nowrap;font-size:12px}
+ .coach-first .signal{gap:8px}
+ .coach-first .hero>.primary{margin-top:12px}
+}

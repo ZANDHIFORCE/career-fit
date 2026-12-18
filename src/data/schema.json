@@ -1,0 +1,2894 @@
+{
+ "names": {
+  "chat_session": "AI 추가 질문 세션",
+  "fact_evidence": "적용 사실의 항목별 근거",
+  "project": "사용자 프로젝트",
+  "project_task": "프로젝트별 개인 업무",
+  "project_skill": "업무별 사용 기술",
+  "user_skill": "기술별 숙련도",
+  "skill": "기술 사전",
+  "profile_review": "공유 검토 회차",
+  "user_material": "분석 자료",
+  "app_user": "사용자 계정",
+  "user_profile": "기본 프로필",
+  "user_qualification": "사용자 자격·어학",
+  "qualification": "자격증·어학 시험",
+  "posting_condition": "필수·우대 조건",
+  "profile_assessment": "AI 분석 결과",
+  "analysis_input": "분석 입력 조합",
+  "analysis_run": "사용자 분석",
+  "recommendation_run": "추천 실행",
+  "posting_match": "공고별 추천 근거",
+  "condition_result": "조건별 판정",
+  "cleanup_task": "외부 정리와 접수 대조",
+  "kakao_setting": "채널 공통 수신 설정",
+  "kakao_delivery": "채널 공통 예약과 발송 이력",
+  "saved_posting": "저장한 공고",
+  "job_posting": "채용 공고",
+  "posting_question": "자소서 질문",
+  "user_region": "희망 지역",
+  "region": "지역 사전",
+  "user_job_role": "희망 직무",
+  "job_role": "직무 사전",
+  "posting_job_role": "모집 직무",
+  "posting_region": "근무 지역",
+  "company_issue": "기업 이슈",
+  "company_report": "공시 원문 참조",
+  "collection_batch": "API 수집 배치",
+  "company": "기업",
+  "company_culture_source": "문화 근거 원문"
+ },
+ "columns": [
+  [
+   "app_user",
+   "id",
+   "사용자 번호",
+   "PK",
+   ""
+  ],
+  [
+   "app_user",
+   "email",
+   "로그인 이메일",
+   "",
+   ""
+  ],
+  [
+   "app_user",
+   "password_hash",
+   "비밀번호 해시",
+   "",
+   ""
+  ],
+  [
+   "app_user",
+   "role",
+   "계정 권한",
+   "",
+   ""
+  ],
+  [
+   "app_user",
+   "enabled",
+   "활성 여부",
+   "",
+   ""
+  ],
+  [
+   "app_user",
+   "created_at",
+   "가입 일시",
+   "",
+   ""
+  ],
+  [
+   "app_user",
+   "updated_at",
+   "수정 일시",
+   "",
+   ""
+  ],
+  [
+   "app_user",
+   "profile_version",
+   "적용본 버전",
+   "",
+   ""
+  ],
+  [
+   "app_user",
+   "edit_generation",
+   "편집 세대",
+   "",
+   ""
+  ],
+  [
+   "app_user",
+   "material_version",
+   "자료 집합 버전",
+   "",
+   ""
+  ],
+  [
+   "app_user",
+   "recompute_pending",
+   "재계산 대기",
+   "",
+   ""
+  ],
+  [
+   "app_user",
+   "last_edit_key",
+   "직전 수정 키",
+   "",
+   ""
+  ],
+  [
+   "app_user",
+   "last_edit_digest",
+   "직전 수정 본문 지문",
+   "",
+   ""
+  ],
+  [
+   "user_profile",
+   "user_id",
+   "사용자 번호",
+   "PK",
+   "app_user.id"
+  ],
+  [
+   "user_profile",
+   "display_name",
+   "표시 이름",
+   "",
+   ""
+  ],
+  [
+   "user_profile",
+   "bio",
+   "자기소개",
+   "",
+   ""
+  ],
+  [
+   "user_profile",
+   "profile_image_url",
+   "프로필 이미지 주소",
+   "",
+   ""
+  ],
+  [
+   "user_profile",
+   "public_github_url",
+   "공개 GitHub 주소",
+   "",
+   ""
+  ],
+  [
+   "user_profile",
+   "desired_salary_krw",
+   "희망 연봉(원)",
+   "",
+   ""
+  ],
+  [
+   "user_profile",
+   "created_at",
+   "생성 일시",
+   "",
+   ""
+  ],
+  [
+   "user_profile",
+   "updated_at",
+   "수정 일시",
+   "",
+   ""
+  ],
+  [
+   "user_profile",
+   "experience_months",
+   "경력 개월",
+   "",
+   ""
+  ],
+  [
+   "user_profile",
+   "include_unknown_salary",
+   "미공개 급여 포함",
+   "",
+   ""
+  ],
+  [
+   "user_profile",
+   "work_style",
+   "업무 성향",
+   "",
+   ""
+  ],
+  [
+   "user_profile",
+   "strengths",
+   "장점",
+   "",
+   ""
+  ],
+  [
+   "user_profile",
+   "improvements",
+   "보완점",
+   "",
+   ""
+  ],
+  [
+   "user_material",
+   "id",
+   "자료 번호",
+   "PK",
+   ""
+  ],
+  [
+   "user_material",
+   "user_id",
+   "사용자 번호",
+   "",
+   "app_user.id"
+  ],
+  [
+   "user_material",
+   "kind",
+   "자료 유형",
+   "",
+   ""
+  ],
+  [
+   "user_material",
+   "source_url",
+   "원본 주소",
+   "",
+   ""
+  ],
+  [
+   "user_material",
+   "file_key",
+   "파일 저장 키",
+   "",
+   ""
+  ],
+  [
+   "user_material",
+   "original_name",
+   "원본 파일명",
+   "",
+   ""
+  ],
+  [
+   "user_material",
+   "content_sha256",
+   "내용 해시(SHA-256)",
+   "",
+   ""
+  ],
+  [
+   "user_material",
+   "created_at",
+   "등록 일시",
+   "",
+   ""
+  ],
+  [
+   "user_material",
+   "ownership_checked_at",
+   "소유 확인 시각",
+   "",
+   ""
+  ],
+  [
+   "user_material",
+   "processing_consent_at",
+   "처리 동의 시각",
+   "",
+   ""
+  ],
+  [
+   "user_material",
+   "material_revision",
+   "자료 개정",
+   "",
+   ""
+  ],
+  [
+   "analysis_run",
+   "id",
+   "분석 실행 번호",
+   "PK",
+   ""
+  ],
+  [
+   "analysis_run",
+   "user_id",
+   "사용자 번호",
+   "",
+   "app_user.id"
+  ],
+  [
+   "analysis_run",
+   "state",
+   "분석 상태",
+   "",
+   ""
+  ],
+  [
+   "analysis_run",
+   "model_version",
+   "모델 버전",
+   "",
+   ""
+  ],
+  [
+   "analysis_run",
+   "started_at",
+   "시작 일시",
+   "",
+   ""
+  ],
+  [
+   "analysis_run",
+   "finished_at",
+   "종료 일시",
+   "",
+   ""
+  ],
+  [
+   "analysis_run",
+   "error_message",
+   "오류 메시지",
+   "",
+   ""
+  ],
+  [
+   "analysis_run",
+   "request_key",
+   "요청 키",
+   "",
+   ""
+  ],
+  [
+   "analysis_run",
+   "request_digest",
+   "요청 본문 지문",
+   "",
+   ""
+  ],
+  [
+   "analysis_run",
+   "source_epoch",
+   "자료 집합 버전",
+   "",
+   ""
+  ],
+  [
+   "analysis_run",
+   "edit_generation",
+   "편집 세대",
+   "",
+   ""
+  ],
+  [
+   "analysis_run",
+   "prompt_version",
+   "프롬프트 버전",
+   "",
+   ""
+  ],
+  [
+   "analysis_run",
+   "schema_version",
+   "출력 형식 버전",
+   "",
+   ""
+  ],
+  [
+   "analysis_run",
+   "failure_code",
+   "실패 코드",
+   "",
+   ""
+  ],
+  [
+   "analysis_run",
+   "redacted_at",
+   "근거 파기 시각",
+   "",
+   ""
+  ],
+  [
+   "analysis_run",
+   "usage_stats",
+   "사용량 통계",
+   "",
+   ""
+  ],
+  [
+   "analysis_input",
+   "user_id",
+   "사용자 번호",
+   "PK",
+   "analysis_run.user_id user_material.user_id"
+  ],
+  [
+   "analysis_input",
+   "run_id",
+   "분석 실행 번호",
+   "PK",
+   "analysis_run.id"
+  ],
+  [
+   "analysis_input",
+   "material_id",
+   "자료 번호",
+   "PK",
+   "user_material.id"
+  ],
+  [
+   "analysis_input",
+   "source_revision",
+   "원본 버전",
+   "",
+   ""
+  ],
+  [
+   "analysis_input",
+   "input_fingerprint",
+   "입력별 지문",
+   "",
+   ""
+  ],
+  [
+   "analysis_input",
+   "extracted_items",
+   "추출 항목",
+   "",
+   ""
+  ],
+  [
+   "analysis_input",
+   "failure_code",
+   "실패 코드",
+   "",
+   ""
+  ],
+  [
+   "profile_assessment",
+   "run_id",
+   "분석 실행 번호",
+   "PK",
+   "analysis_run.id"
+  ],
+  [
+   "profile_assessment",
+   "personality",
+   "성격 분석",
+   "",
+   ""
+  ],
+  [
+   "profile_assessment",
+   "strengths",
+   "장점",
+   "",
+   ""
+  ],
+  [
+   "profile_assessment",
+   "improvements",
+   "보완점",
+   "",
+   ""
+  ],
+  [
+   "profile_assessment",
+   "extracted_profile",
+   "추출한 프로필 후보",
+   "",
+   ""
+  ],
+  [
+   "profile_assessment",
+   "applied_at",
+   "사용자 반영 일시",
+   "",
+   ""
+  ],
+  [
+   "profile_assessment",
+   "created_at",
+   "생성 일시",
+   "",
+   ""
+  ],
+  [
+   "job_role",
+   "id",
+   "직무 번호",
+   "PK",
+   ""
+  ],
+  [
+   "job_role",
+   "name",
+   "직무명",
+   "",
+   ""
+  ],
+  [
+   "region",
+   "id",
+   "지역 번호",
+   "PK",
+   ""
+  ],
+  [
+   "region",
+   "name",
+   "지역명",
+   "",
+   ""
+  ],
+  [
+   "skill",
+   "id",
+   "기술 번호",
+   "PK",
+   ""
+  ],
+  [
+   "skill",
+   "name",
+   "기술명",
+   "",
+   ""
+  ],
+  [
+   "user_job_role",
+   "user_id",
+   "사용자 번호",
+   "PK",
+   "app_user.id"
+  ],
+  [
+   "user_job_role",
+   "role_id",
+   "직무 번호",
+   "PK",
+   "job_role.id"
+  ],
+  [
+   "user_region",
+   "user_id",
+   "사용자 번호",
+   "PK",
+   "app_user.id"
+  ],
+  [
+   "user_region",
+   "region_id",
+   "지역 번호",
+   "PK",
+   "region.id"
+  ],
+  [
+   "project",
+   "id",
+   "프로젝트 번호",
+   "PK",
+   ""
+  ],
+  [
+   "project",
+   "user_id",
+   "사용자 번호",
+   "",
+   "app_user.id"
+  ],
+  [
+   "project",
+   "title",
+   "프로젝트명",
+   "",
+   ""
+  ],
+  [
+   "project",
+   "description",
+   "프로젝트 설명",
+   "",
+   ""
+  ],
+  [
+   "project",
+   "started_on",
+   "시작일",
+   "",
+   ""
+  ],
+  [
+   "project",
+   "ended_on",
+   "종료일",
+   "",
+   ""
+  ],
+  [
+   "project",
+   "origin",
+   "등록 방식",
+   "",
+   ""
+  ],
+  [
+   "project",
+   "created_at",
+   "생성 일시",
+   "",
+   ""
+  ],
+  [
+   "project",
+   "updated_at",
+   "수정 일시",
+   "",
+   ""
+  ],
+  [
+   "user_skill",
+   "user_id",
+   "사용자 번호",
+   "PK",
+   "app_user.id"
+  ],
+  [
+   "user_skill",
+   "skill_id",
+   "기술 번호",
+   "PK",
+   "skill.id"
+  ],
+  [
+   "user_skill",
+   "proficiency",
+   "숙련도 1~4 · 보류 가능",
+   "",
+   ""
+  ],
+  [
+   "user_skill",
+   "origin",
+   "등록 방식",
+   "",
+   ""
+  ],
+  [
+   "user_skill",
+   "created_at",
+   "생성 일시",
+   "",
+   ""
+  ],
+  [
+   "user_skill",
+   "updated_at",
+   "수정 일시",
+   "",
+   ""
+  ],
+  [
+   "user_skill",
+   "suggested_level",
+   "AI 제안 단계",
+   "",
+   ""
+  ],
+  [
+   "user_skill",
+   "legacy_proficiency",
+   "이전 숙련도",
+   "",
+   ""
+  ],
+  [
+   "user_skill",
+   "basis_hash",
+   "근거 지문",
+   "",
+   ""
+  ],
+  [
+   "user_skill",
+   "needs_review",
+   "재확인 필요",
+   "",
+   ""
+  ],
+  [
+   "user_skill",
+   "decision_reason",
+   "판단 사유",
+   "",
+   ""
+  ],
+  [
+   "project_task",
+   "id",
+   "식별 번호",
+   "PK",
+   ""
+  ],
+  [
+   "project_task",
+   "user_id",
+   "사용자 번호",
+   "",
+   "project.user_id"
+  ],
+  [
+   "project_task",
+   "project_id",
+   "프로젝트 번호",
+   "",
+   "project.id"
+  ],
+  [
+   "project_task",
+   "title",
+   "제목",
+   "",
+   ""
+  ],
+  [
+   "project_task",
+   "description",
+   "설명",
+   "",
+   ""
+  ],
+  [
+   "project_task",
+   "personal_role",
+   "본인 역할",
+   "",
+   ""
+  ],
+  [
+   "project_task",
+   "started_on",
+   "시작일",
+   "",
+   ""
+  ],
+  [
+   "project_task",
+   "ended_on",
+   "종료일",
+   "",
+   ""
+  ],
+  [
+   "project_task",
+   "metrics",
+   "성과·측정 조건",
+   "",
+   ""
+  ],
+  [
+   "project_task",
+   "included",
+   "추천 포함 여부",
+   "",
+   ""
+  ],
+  [
+   "project_task",
+   "origin",
+   "등록 방식",
+   "",
+   ""
+  ],
+  [
+   "project_task",
+   "updated_at",
+   "수정 일시",
+   "",
+   ""
+  ],
+  [
+   "project_skill",
+   "user_id",
+   "사용자 번호",
+   "PK",
+   "project_task.user_id user_skill.user_id"
+  ],
+  [
+   "project_skill",
+   "task_id",
+   "업무 번호",
+   "PK",
+   "project_task.id"
+  ],
+  [
+   "project_skill",
+   "skill_id",
+   "기술 번호",
+   "PK",
+   "user_skill.skill_id"
+  ],
+  [
+   "project_skill",
+   "usage_detail",
+   "기술 활용 내용",
+   "",
+   ""
+  ],
+  [
+   "qualification",
+   "id",
+   "자격 번호",
+   "PK",
+   ""
+  ],
+  [
+   "qualification",
+   "kind",
+   "자격증·어학 구분",
+   "",
+   ""
+  ],
+  [
+   "qualification",
+   "name",
+   "자격증·시험명",
+   "",
+   ""
+  ],
+  [
+   "qualification",
+   "issuer",
+   "발급 기관",
+   "",
+   ""
+  ],
+  [
+   "user_qualification",
+   "id",
+   "보유 자격 번호",
+   "PK",
+   ""
+  ],
+  [
+   "user_qualification",
+   "user_id",
+   "사용자 번호",
+   "",
+   "app_user.id"
+  ],
+  [
+   "user_qualification",
+   "qualification_id",
+   "자격 번호",
+   "",
+   "qualification.id"
+  ],
+  [
+   "user_qualification",
+   "score",
+   "취득 점수",
+   "",
+   ""
+  ],
+  [
+   "user_qualification",
+   "grade",
+   "취득 등급",
+   "",
+   ""
+  ],
+  [
+   "user_qualification",
+   "acquired_on",
+   "취득일",
+   "",
+   ""
+  ],
+  [
+   "user_qualification",
+   "expires_on",
+   "만료일",
+   "",
+   ""
+  ],
+  [
+   "user_qualification",
+   "origin",
+   "등록 방식",
+   "",
+   ""
+  ],
+  [
+   "user_qualification",
+   "created_at",
+   "생성 일시",
+   "",
+   ""
+  ],
+  [
+   "user_qualification",
+   "updated_at",
+   "수정 일시",
+   "",
+   ""
+  ],
+  [
+   "collection_batch",
+   "id",
+   "수집 배치 번호",
+   "PK",
+   ""
+  ],
+  [
+   "collection_batch",
+   "source",
+   "수집 유형",
+   "",
+   ""
+  ],
+  [
+   "collection_batch",
+   "provider",
+   "데이터 제공처",
+   "",
+   ""
+  ],
+  [
+   "collection_batch",
+   "state",
+   "수집 상태",
+   "",
+   ""
+  ],
+  [
+   "collection_batch",
+   "started_at",
+   "시작 일시",
+   "",
+   ""
+  ],
+  [
+   "collection_batch",
+   "finished_at",
+   "종료 일시",
+   "",
+   ""
+  ],
+  [
+   "collection_batch",
+   "error_message",
+   "오류 메시지",
+   "",
+   ""
+  ],
+  [
+   "collection_batch",
+   "data_mode",
+   "자료 구분",
+   "",
+   ""
+  ],
+  [
+   "collection_batch",
+   "counters",
+   "처리 건수",
+   "",
+   ""
+  ],
+  [
+   "company",
+   "id",
+   "기업 번호",
+   "PK",
+   ""
+  ],
+  [
+   "company",
+   "name",
+   "기업명",
+   "",
+   ""
+  ],
+  [
+   "company",
+   "dart_corp_code",
+   "DART 기업 고유번호",
+   "",
+   ""
+  ],
+  [
+   "company",
+   "talent_profile",
+   "기업 인재상",
+   "",
+   ""
+  ],
+  [
+   "company",
+   "culture_fit",
+   "조직 문화 분석",
+   "",
+   ""
+  ],
+  [
+   "company",
+   "culture_model",
+   "문화 분석 모델",
+   "",
+   ""
+  ],
+  [
+   "company",
+   "culture_updated_at",
+   "문화 분석 갱신 일시",
+   "",
+   ""
+  ],
+  [
+   "company",
+   "created_at",
+   "생성 일시",
+   "",
+   ""
+  ],
+  [
+   "company",
+   "updated_at",
+   "수정 일시",
+   "",
+   ""
+  ],
+  [
+   "company",
+   "description",
+   "설명",
+   "",
+   ""
+  ],
+  [
+   "company",
+   "provider",
+   "데이터 제공처",
+   "",
+   ""
+  ],
+  [
+   "company",
+   "provider_company_id",
+   "제공처 기업 번호",
+   "",
+   ""
+  ],
+  [
+   "company",
+   "culture_version",
+   "문화 근거 버전",
+   "",
+   ""
+  ],
+  [
+   "company",
+   "culture_status",
+   "문화 분석 상태",
+   "",
+   ""
+  ],
+  [
+   "company_report",
+   "id",
+   "공시 번호",
+   "PK",
+   ""
+  ],
+  [
+   "company_report",
+   "company_id",
+   "기업 번호",
+   "",
+   "company.id"
+  ],
+  [
+   "company_report",
+   "batch_id",
+   "수집 배치 번호",
+   "",
+   "collection_batch.id"
+  ],
+  [
+   "company_report",
+   "batch_source",
+   "수집 출처 유형",
+   "",
+   "collection_batch.source"
+  ],
+  [
+   "company_report",
+   "provider",
+   "데이터 제공처",
+   "",
+   "collection_batch.provider"
+  ],
+  [
+   "company_report",
+   "receipt_no",
+   "DART 접수 번호",
+   "",
+   ""
+  ],
+  [
+   "company_report",
+   "title",
+   "보고서 제목",
+   "",
+   ""
+  ],
+  [
+   "company_report",
+   "filed_on",
+   "공시일",
+   "",
+   ""
+  ],
+  [
+   "company_report",
+   "source_url",
+   "공시 원문 주소",
+   "",
+   ""
+  ],
+  [
+   "company_issue",
+   "id",
+   "이슈 번호",
+   "PK",
+   ""
+  ],
+  [
+   "company_issue",
+   "company_id",
+   "기업 번호",
+   "",
+   "company_report.company_id"
+  ],
+  [
+   "company_issue",
+   "report_id",
+   "공시 번호",
+   "",
+   "company_report.id"
+  ],
+  [
+   "company_issue",
+   "issue_no",
+   "공시 내 이슈 순번",
+   "",
+   ""
+  ],
+  [
+   "company_issue",
+   "title",
+   "이슈 요약 제목",
+   "",
+   ""
+  ],
+  [
+   "company_issue",
+   "occurred_at",
+   "발생 일시",
+   "",
+   ""
+  ],
+  [
+   "company_issue",
+   "ended_at",
+   "종료 일시",
+   "",
+   ""
+  ],
+  [
+   "company_issue",
+   "ai_content",
+   "AI 요약",
+   "",
+   ""
+  ],
+  [
+   "company_issue",
+   "model_version",
+   "모델 버전",
+   "",
+   ""
+  ],
+  [
+   "company_issue",
+   "created_at",
+   "생성 일시",
+   "",
+   ""
+  ],
+  [
+   "company_issue",
+   "excerpt",
+   "최소 인용",
+   "",
+   ""
+  ],
+  [
+   "company_issue",
+   "source_locator",
+   "인용 위치",
+   "",
+   ""
+  ],
+  [
+   "company_issue",
+   "ai_interpretation",
+   "AI 해석",
+   "",
+   ""
+  ],
+  [
+   "company_issue",
+   "start_precision",
+   "발생 정밀도",
+   "",
+   ""
+  ],
+  [
+   "company_issue",
+   "end_precision",
+   "종료 정밀도",
+   "",
+   ""
+  ],
+  [
+   "job_posting",
+   "id",
+   "공고 번호",
+   "PK",
+   ""
+  ],
+  [
+   "job_posting",
+   "company_id",
+   "기업 번호",
+   "",
+   "company.id"
+  ],
+  [
+   "job_posting",
+   "batch_id",
+   "수집 배치 번호",
+   "",
+   "collection_batch.id"
+  ],
+  [
+   "job_posting",
+   "batch_source",
+   "수집 출처 유형",
+   "",
+   "collection_batch.source"
+  ],
+  [
+   "job_posting",
+   "provider",
+   "데이터 제공처",
+   "",
+   "collection_batch.provider"
+  ],
+  [
+   "job_posting",
+   "external_id",
+   "제공처 공고 번호",
+   "",
+   ""
+  ],
+  [
+   "job_posting",
+   "title",
+   "공고 제목",
+   "",
+   ""
+  ],
+  [
+   "job_posting",
+   "source_url",
+   "공고 원문 주소",
+   "",
+   ""
+  ],
+  [
+   "job_posting",
+   "talent_profile",
+   "공고별 인재상",
+   "",
+   ""
+  ],
+  [
+   "job_posting",
+   "salary_min_krw",
+   "최저 연봉(원)",
+   "",
+   ""
+  ],
+  [
+   "job_posting",
+   "salary_max_krw",
+   "최고 연봉(원)",
+   "",
+   ""
+  ],
+  [
+   "job_posting",
+   "state",
+   "모집 상태",
+   "",
+   ""
+  ],
+  [
+   "job_posting",
+   "opens_at",
+   "접수 시작 일시",
+   "",
+   ""
+  ],
+  [
+   "job_posting",
+   "closes_at",
+   "접수 마감 일시",
+   "",
+   ""
+  ],
+  [
+   "job_posting",
+   "revision",
+   "공고 버전",
+   "",
+   ""
+  ],
+  [
+   "job_posting",
+   "created_at",
+   "등록 일시",
+   "",
+   ""
+  ],
+  [
+   "job_posting",
+   "updated_at",
+   "수정 일시",
+   "",
+   ""
+  ],
+  [
+   "job_posting",
+   "duties",
+   "주요 업무",
+   "",
+   ""
+  ],
+  [
+   "job_posting",
+   "experience_kind",
+   "경력 유형",
+   "",
+   ""
+  ],
+  [
+   "job_posting",
+   "min_months",
+   "최소 경력 개월",
+   "",
+   ""
+  ],
+  [
+   "job_posting",
+   "max_months",
+   "최대 경력 개월",
+   "",
+   ""
+  ],
+  [
+   "job_posting",
+   "posted_at",
+   "공고 게시일",
+   "",
+   ""
+  ],
+  [
+   "job_posting",
+   "verified_at",
+   "검증 시각",
+   "",
+   ""
+  ],
+  [
+   "job_posting",
+   "required_complete",
+   "필수 추출 완료",
+   "",
+   ""
+  ],
+  [
+   "job_posting",
+   "source_hash",
+   "원문 지문",
+   "",
+   ""
+  ],
+  [
+   "posting_job_role",
+   "posting_id",
+   "공고 번호",
+   "PK",
+   "job_posting.id"
+  ],
+  [
+   "posting_job_role",
+   "role_id",
+   "직무 번호",
+   "PK",
+   "job_role.id"
+  ],
+  [
+   "posting_region",
+   "posting_id",
+   "공고 번호",
+   "PK",
+   "job_posting.id"
+  ],
+  [
+   "posting_region",
+   "region_id",
+   "지역 번호",
+   "PK",
+   "region.id"
+  ],
+  [
+   "posting_condition",
+   "id",
+   "조건 번호",
+   "PK",
+   ""
+  ],
+  [
+   "posting_condition",
+   "posting_id",
+   "공고 번호",
+   "",
+   "job_posting.id"
+  ],
+  [
+   "posting_condition",
+   "importance",
+   "필수·우대 구분",
+   "",
+   ""
+  ],
+  [
+   "posting_condition",
+   "kind",
+   "조건 유형",
+   "",
+   ""
+  ],
+  [
+   "posting_condition",
+   "skill_id",
+   "기술 번호",
+   "",
+   "skill.id"
+  ],
+  [
+   "posting_condition",
+   "min_proficiency",
+   "최소 숙련도",
+   "",
+   ""
+  ],
+  [
+   "posting_condition",
+   "qualification_id",
+   "자격 번호",
+   "",
+   "qualification.id"
+  ],
+  [
+   "posting_condition",
+   "min_score",
+   "최소 점수",
+   "",
+   ""
+  ],
+  [
+   "posting_condition",
+   "required_grade",
+   "요구 등급",
+   "",
+   ""
+  ],
+  [
+   "posting_condition",
+   "description",
+   "조건 원문",
+   "",
+   ""
+  ],
+  [
+   "posting_condition",
+   "legacy_min_level",
+   "이전 최소 단계",
+   "",
+   ""
+  ],
+  [
+   "posting_condition",
+   "level_pending",
+   "기준 전환 대기",
+   "",
+   ""
+  ],
+  [
+   "posting_condition",
+   "alternatives",
+   "대안 조건",
+   "",
+   ""
+  ],
+  [
+   "posting_condition",
+   "meaning_hash",
+   "조건 의미 지문",
+   "",
+   ""
+  ],
+  [
+   "posting_question",
+   "posting_id",
+   "공고 번호",
+   "PK",
+   "job_posting.id"
+  ],
+  [
+   "posting_question",
+   "question_no",
+   "문항 순번",
+   "PK",
+   ""
+  ],
+  [
+   "posting_question",
+   "question_text",
+   "자기소개서 문항",
+   "",
+   ""
+  ],
+  [
+   "posting_question",
+   "max_chars",
+   "최대 글자 수",
+   "",
+   ""
+  ],
+  [
+   "saved_posting",
+   "user_id",
+   "사용자 번호",
+   "PK",
+   "app_user.id"
+  ],
+  [
+   "saved_posting",
+   "posting_id",
+   "공고 번호",
+   "PK",
+   "job_posting.id"
+  ],
+  [
+   "saved_posting",
+   "saved_at",
+   "저장 일시",
+   "",
+   ""
+  ],
+  [
+   "recommendation_run",
+   "id",
+   "추천 실행 번호",
+   "PK",
+   ""
+  ],
+  [
+   "recommendation_run",
+   "user_id",
+   "사용자 번호",
+   "",
+   "app_user.id analysis_run.user_id"
+  ],
+  [
+   "recommendation_run",
+   "analysis_id",
+   "분석 실행 번호",
+   "",
+   "analysis_run.id"
+  ],
+  [
+   "recommendation_run",
+   "method",
+   "추천 방식 · 통합",
+   "",
+   ""
+  ],
+  [
+   "recommendation_run",
+   "policy_version",
+   "추천 정책 버전",
+   "",
+   ""
+  ],
+  [
+   "recommendation_run",
+   "invalidated_at",
+   "무효화 일시",
+   "",
+   ""
+  ],
+  [
+   "recommendation_run",
+   "model_version",
+   "모델 버전",
+   "",
+   ""
+  ],
+  [
+   "recommendation_run",
+   "state",
+   "실행 상태",
+   "",
+   ""
+  ],
+  [
+   "recommendation_run",
+   "started_at",
+   "시작 일시",
+   "",
+   ""
+  ],
+  [
+   "recommendation_run",
+   "finished_at",
+   "종료 일시",
+   "",
+   ""
+  ],
+  [
+   "recommendation_run",
+   "profile_version",
+   "적용본 버전",
+   "",
+   ""
+  ],
+  [
+   "recommendation_run",
+   "input_hash",
+   "입력 집합 지문",
+   "",
+   ""
+  ],
+  [
+   "recommendation_run",
+   "candidate_scope",
+   "후보 범위",
+   "",
+   ""
+  ],
+  [
+   "recommendation_run",
+   "previous_success_id",
+   "직전 성공 실행",
+   "",
+   ""
+  ],
+  [
+   "recommendation_run",
+   "summary_json",
+   "비교 요약",
+   "",
+   ""
+  ],
+  [
+   "recommendation_run",
+   "next_boundary_at",
+   "다음 효력 경계",
+   "",
+   ""
+  ],
+  [
+   "recommendation_run",
+   "prompt_version",
+   "프롬프트 버전",
+   "",
+   ""
+  ],
+  [
+   "recommendation_run",
+   "failure_code",
+   "실패 코드",
+   "",
+   ""
+  ],
+  [
+   "recommendation_run",
+   "usage_stats",
+   "사용량 통계",
+   "",
+   ""
+  ],
+  [
+   "posting_match",
+   "run_id",
+   "추천 실행 번호",
+   "PK",
+   "recommendation_run.id"
+  ],
+  [
+   "posting_match",
+   "posting_id",
+   "공고 번호",
+   "PK",
+   "job_posting.id"
+  ],
+  [
+   "posting_match",
+   "posting_revision",
+   "평가 당시 공고 버전",
+   "",
+   ""
+  ],
+  [
+   "posting_match",
+   "structured_score",
+   "정량 점수",
+   "",
+   ""
+  ],
+  [
+   "posting_match",
+   "culture_score",
+   "조직 문화 적합도 점수",
+   "",
+   ""
+  ],
+  [
+   "posting_match",
+   "final_score",
+   "최종 점수",
+   "",
+   ""
+  ],
+  [
+   "posting_match",
+   "score_detail",
+   "항목별 점수 근거",
+   "",
+   ""
+  ],
+  [
+   "posting_match",
+   "ai_reason",
+   "AI 추천 사유",
+   "",
+   ""
+  ],
+  [
+   "posting_match",
+   "published_rank",
+   "공개 순위",
+   "",
+   ""
+  ],
+  [
+   "posting_match",
+   "job_ai_state",
+   "직무 비교 상태",
+   "",
+   ""
+  ],
+  [
+   "posting_match",
+   "culture_state",
+   "문화 판정",
+   "",
+   ""
+  ],
+  [
+   "posting_match",
+   "culture_version",
+   "문화 근거 버전",
+   "",
+   ""
+  ],
+  [
+   "posting_match",
+   "comparison_hash",
+   "비교 지문",
+   "",
+   ""
+  ],
+  [
+   "condition_result",
+   "run_id",
+   "추천 실행 번호",
+   "PK",
+   "posting_match.run_id"
+  ],
+  [
+   "condition_result",
+   "posting_id",
+   "공고 번호",
+   "PK",
+   "posting_match.posting_id posting_condition.posting_id"
+  ],
+  [
+   "condition_result",
+   "condition_id",
+   "조건 번호",
+   "PK",
+   "posting_condition.id"
+  ],
+  [
+   "condition_result",
+   "verdict",
+   "충족 여부",
+   "",
+   ""
+  ],
+  [
+   "condition_result",
+   "reason",
+   "판정 사유",
+   "",
+   ""
+  ],
+  [
+   "kakao_setting",
+   "user_id",
+   "사용자 번호",
+   "PK",
+   "app_user.id"
+  ],
+  [
+   "kakao_setting",
+   "recipient_ref",
+   "수신자 참조 키",
+   "",
+   ""
+  ],
+  [
+   "kakao_setting",
+   "consented_at",
+   "수신 동의 일시",
+   "",
+   ""
+  ],
+  [
+   "kakao_setting",
+   "revoked_at",
+   "동의 철회 일시",
+   "",
+   ""
+  ],
+  [
+   "kakao_setting",
+   "notify_recommendation",
+   "추천 알림 여부",
+   "",
+   ""
+  ],
+  [
+   "kakao_setting",
+   "notify_deadline",
+   "마감 알림 여부",
+   "",
+   ""
+  ],
+  [
+   "kakao_setting",
+   "consent_version",
+   "동의 버전",
+   "",
+   ""
+  ],
+  [
+   "kakao_setting",
+   "updated_at",
+   "수정 일시",
+   "",
+   ""
+  ],
+  [
+   "kakao_setting",
+   "channel",
+   "발송 채널",
+   "",
+   ""
+  ],
+  [
+   "kakao_setting",
+   "verified_at",
+   "검증 시각",
+   "",
+   ""
+  ],
+  [
+   "kakao_setting",
+   "recommendation_consent_at",
+   "추천 알림 동의 시각",
+   "",
+   ""
+  ],
+  [
+   "kakao_setting",
+   "deadline_consent_at",
+   "마감 알림 동의 시각",
+   "",
+   ""
+  ],
+  [
+   "kakao_delivery",
+   "id",
+   "발송 번호",
+   "PK",
+   ""
+  ],
+  [
+   "kakao_delivery",
+   "user_id",
+   "사용자 번호",
+   "",
+   "kakao_setting.user_id"
+  ],
+  [
+   "kakao_delivery",
+   "posting_id",
+   "공고 번호",
+   "",
+   "job_posting.id"
+  ],
+  [
+   "kakao_delivery",
+   "event_type",
+   "알림 유형",
+   "",
+   ""
+  ],
+  [
+   "kakao_delivery",
+   "event_key",
+   "중복 방지 키",
+   "",
+   ""
+  ],
+  [
+   "kakao_delivery",
+   "consent_version",
+   "예약 당시 동의 버전",
+   "",
+   ""
+  ],
+  [
+   "kakao_delivery",
+   "scheduled_at",
+   "발송 예정 일시",
+   "",
+   ""
+  ],
+  [
+   "kakao_delivery",
+   "state",
+   "발송 상태",
+   "",
+   ""
+  ],
+  [
+   "kakao_delivery",
+   "attempt_count",
+   "발송 시도 횟수",
+   "",
+   ""
+  ],
+  [
+   "kakao_delivery",
+   "sent_at",
+   "발송 완료 일시",
+   "",
+   ""
+  ],
+  [
+   "kakao_delivery",
+   "provider_message_id",
+   "제공처 메시지 번호",
+   "",
+   ""
+  ],
+  [
+   "kakao_delivery",
+   "error_message",
+   "오류 메시지",
+   "",
+   ""
+  ],
+  [
+   "kakao_delivery",
+   "channel",
+   "발송 채널",
+   "",
+   ""
+  ],
+  [
+   "kakao_delivery",
+   "claimed_at",
+   "선점 시각",
+   "",
+   ""
+  ],
+  [
+   "kakao_delivery",
+   "provider_request_key",
+   "공급자 요청 키",
+   "",
+   ""
+  ],
+  [
+   "kakao_delivery",
+   "posting_revision",
+   "평가 당시 공고 버전",
+   "",
+   ""
+  ],
+  [
+   "profile_review",
+   "id",
+   "식별 번호",
+   "PK",
+   ""
+  ],
+  [
+   "profile_review",
+   "user_id",
+   "사용자 번호",
+   "",
+   "app_user.id analysis_run.user_id"
+  ],
+  [
+   "profile_review",
+   "analysis_id",
+   "분석 실행 번호",
+   "",
+   "analysis_run.id"
+  ],
+  [
+   "profile_review",
+   "state",
+   "처리 상태",
+   "",
+   ""
+  ],
+  [
+   "profile_review",
+   "active_slot",
+   "활성 검토 슬롯",
+   "",
+   ""
+  ],
+  [
+   "profile_review",
+   "base_version",
+   "기준 버전",
+   "",
+   ""
+  ],
+  [
+   "profile_review",
+   "edit_version",
+   "편집 버전",
+   "",
+   ""
+  ],
+  [
+   "profile_review",
+   "source_epoch",
+   "자료 집합 버전",
+   "",
+   ""
+  ],
+  [
+   "profile_review",
+   "changes_json",
+   "변경 항목",
+   "",
+   ""
+  ],
+  [
+   "profile_review",
+   "pending_items",
+   "보류 항목",
+   "",
+   ""
+  ],
+  [
+   "profile_review",
+   "apply_key",
+   "적용 요청 키",
+   "",
+   ""
+  ],
+  [
+   "profile_review",
+   "apply_digest",
+   "적용 본문 지문",
+   "",
+   ""
+  ],
+  [
+   "profile_review",
+   "result_version",
+   "적용 결과 버전",
+   "",
+   ""
+  ],
+  [
+   "profile_review",
+   "updated_at",
+   "수정 일시",
+   "",
+   ""
+  ],
+  [
+   "chat_session",
+   "id",
+   "식별 번호",
+   "PK",
+   ""
+  ],
+  [
+   "chat_session",
+   "user_id",
+   "사용자 번호",
+   "",
+   "app_user.id profile_review.user_id"
+  ],
+  [
+   "chat_session",
+   "review_id",
+   "검토 회차",
+   "",
+   "profile_review.id"
+  ],
+  [
+   "chat_session",
+   "entry_point",
+   "진입 위치",
+   "",
+   ""
+  ],
+  [
+   "chat_session",
+   "state",
+   "처리 상태",
+   "",
+   ""
+  ],
+  [
+   "chat_session",
+   "turn_version",
+   "발언 버전",
+   "",
+   ""
+  ],
+  [
+   "chat_session",
+   "context_versions",
+   "대화 기준 버전",
+   "",
+   ""
+  ],
+  [
+   "chat_session",
+   "turns_json",
+   "임시 문답",
+   "",
+   ""
+  ],
+  [
+   "chat_session",
+   "last_activity_at",
+   "최근 활동 시각",
+   "",
+   ""
+  ],
+  [
+   "chat_session",
+   "finish_key",
+   "종료 요청 키",
+   "",
+   ""
+  ],
+  [
+   "chat_session",
+   "finish_digest",
+   "종료 본문 지문",
+   "",
+   ""
+  ],
+  [
+   "chat_session",
+   "receipt",
+   "처리 영수증",
+   "",
+   ""
+  ],
+  [
+   "chat_session",
+   "undo_delta",
+   "직전 역변경",
+   "",
+   ""
+  ],
+  [
+   "chat_session",
+   "finished_at",
+   "종료 일시",
+   "",
+   ""
+  ],
+  [
+   "fact_evidence",
+   "id",
+   "식별 번호",
+   "PK",
+   ""
+  ],
+  [
+   "fact_evidence",
+   "user_id",
+   "사용자 번호",
+   "",
+   "app_user.id user_material.user_id chat_session.user_id project.user_id"
+  ],
+  [
+   "fact_evidence",
+   "target_kind",
+   "사실 유형",
+   "",
+   ""
+  ],
+  [
+   "fact_evidence",
+   "target_key",
+   "사실 식별자",
+   "",
+   ""
+  ],
+  [
+   "fact_evidence",
+   "field_name",
+   "대상 필드",
+   "",
+   ""
+  ],
+  [
+   "fact_evidence",
+   "group_key",
+   "결합 근거 그룹",
+   "",
+   ""
+  ],
+  [
+   "fact_evidence",
+   "source_kind",
+   "출처 분류",
+   "",
+   ""
+  ],
+  [
+   "fact_evidence",
+   "source_key",
+   "출처 키",
+   "",
+   ""
+  ],
+  [
+   "fact_evidence",
+   "material_id",
+   "자료 번호",
+   "",
+   "user_material.id"
+  ],
+  [
+   "fact_evidence",
+   "session_id",
+   "대화 번호",
+   "",
+   "chat_session.id"
+  ],
+  [
+   "fact_evidence",
+   "project_id",
+   "프로젝트 번호",
+   "",
+   "project.id"
+  ],
+  [
+   "fact_evidence",
+   "locator",
+   "근거 위치",
+   "",
+   ""
+  ],
+  [
+   "fact_evidence",
+   "excerpt",
+   "최소 인용",
+   "",
+   ""
+  ],
+  [
+   "fact_evidence",
+   "basis_json",
+   "근거 정보",
+   "",
+   ""
+  ],
+  [
+   "fact_evidence",
+   "confirmed_at",
+   "직접 확인 시각",
+   "",
+   ""
+  ],
+  [
+   "cleanup_task",
+   "id",
+   "식별 번호",
+   "PK",
+   ""
+  ],
+  [
+   "cleanup_task",
+   "kind",
+   "정리 유형",
+   "",
+   ""
+  ],
+  [
+   "cleanup_task",
+   "operation_key",
+   "정리 요청 키",
+   "",
+   ""
+  ],
+  [
+   "cleanup_task",
+   "protected_ref",
+   "보호 대상 참조",
+   "",
+   ""
+  ],
+  [
+   "cleanup_task",
+   "state",
+   "처리 상태",
+   "",
+   ""
+  ],
+  [
+   "cleanup_task",
+   "attempt_count",
+   "발송 시도 횟수",
+   "",
+   ""
+  ],
+  [
+   "cleanup_task",
+   "next_attempt_at",
+   "다음 시도",
+   "",
+   ""
+  ],
+  [
+   "cleanup_task",
+   "claimed_at",
+   "선점 시각",
+   "",
+   ""
+  ],
+  [
+   "cleanup_task",
+   "completed_at",
+   "완료 시각",
+   "",
+   ""
+  ],
+  [
+   "cleanup_task",
+   "error_code",
+   "오류 코드",
+   "",
+   ""
+  ],
+  [
+   "company_culture_source",
+   "id",
+   "식별 번호",
+   "PK",
+   ""
+  ],
+  [
+   "company_culture_source",
+   "company_id",
+   "기업 번호",
+   "",
+   "company.id"
+  ],
+  [
+   "company_culture_source",
+   "source_key",
+   "출처 키",
+   "",
+   ""
+  ],
+  [
+   "company_culture_source",
+   "scope_kind",
+   "근거 범위",
+   "",
+   ""
+  ],
+  [
+   "company_culture_source",
+   "scope_label",
+   "적용 범위명",
+   "",
+   ""
+  ],
+  [
+   "company_culture_source",
+   "revision",
+   "개정 번호",
+   "",
+   ""
+  ],
+  [
+   "company_culture_source",
+   "source_url",
+   "원문 주소",
+   "",
+   ""
+  ],
+  [
+   "company_culture_source",
+   "source_title",
+   "자료 제목",
+   "",
+   ""
+  ],
+  [
+   "company_culture_source",
+   "content_hash",
+   "내용 지문",
+   "",
+   ""
+  ],
+  [
+   "company_culture_source",
+   "permitted_excerpt",
+   "허용 발췌",
+   "",
+   ""
+  ],
+  [
+   "company_culture_source",
+   "rights_note",
+   "이용 범위",
+   "",
+   ""
+  ],
+  [
+   "company_culture_source",
+   "data_mode",
+   "자료 구분",
+   "",
+   ""
+  ],
+  [
+   "company_culture_source",
+   "state",
+   "처리 상태",
+   "",
+   ""
+  ],
+  [
+   "company_culture_source",
+   "verified_at",
+   "검증 시각",
+   "",
+   ""
+  ]
+ ],
+ "links": [
+  [
+   "app_user",
+   "user_profile",
+   "id",
+   "user_id",
+   "CASCADE"
+  ],
+  [
+   "app_user",
+   "user_material",
+   "id",
+   "user_id",
+   "CASCADE"
+  ],
+  [
+   "app_user",
+   "analysis_run",
+   "id",
+   "user_id",
+   "CASCADE"
+  ],
+  [
+   "analysis_run",
+   "analysis_input",
+   "user_id,id",
+   "user_id,run_id",
+   "CASCADE"
+  ],
+  [
+   "user_material",
+   "analysis_input",
+   "user_id,id",
+   "user_id,material_id",
+   "CASCADE"
+  ],
+  [
+   "analysis_run",
+   "profile_assessment",
+   "id",
+   "run_id",
+   "CASCADE"
+  ],
+  [
+   "app_user",
+   "user_job_role",
+   "id",
+   "user_id",
+   "CASCADE"
+  ],
+  [
+   "job_role",
+   "user_job_role",
+   "id",
+   "role_id",
+   "RESTRICT"
+  ],
+  [
+   "app_user",
+   "user_region",
+   "id",
+   "user_id",
+   "CASCADE"
+  ],
+  [
+   "region",
+   "user_region",
+   "id",
+   "region_id",
+   "RESTRICT"
+  ],
+  [
+   "app_user",
+   "project",
+   "id",
+   "user_id",
+   "CASCADE"
+  ],
+  [
+   "app_user",
+   "user_skill",
+   "id",
+   "user_id",
+   "CASCADE"
+  ],
+  [
+   "skill",
+   "user_skill",
+   "id",
+   "skill_id",
+   "RESTRICT"
+  ],
+  [
+   "project",
+   "project_task",
+   "user_id,id",
+   "user_id,project_id",
+   "CASCADE"
+  ],
+  [
+   "project_task",
+   "project_skill",
+   "user_id,id",
+   "user_id,task_id",
+   "CASCADE"
+  ],
+  [
+   "user_skill",
+   "project_skill",
+   "user_id,skill_id",
+   "user_id,skill_id",
+   "CASCADE"
+  ],
+  [
+   "app_user",
+   "user_qualification",
+   "id",
+   "user_id",
+   "CASCADE"
+  ],
+  [
+   "qualification",
+   "user_qualification",
+   "id",
+   "qualification_id",
+   "RESTRICT"
+  ],
+  [
+   "company",
+   "company_report",
+   "id",
+   "company_id",
+   "RESTRICT"
+  ],
+  [
+   "collection_batch",
+   "company_report",
+   "id,source,provider",
+   "batch_id,batch_source,provider",
+   "RESTRICT"
+  ],
+  [
+   "company_report",
+   "company_issue",
+   "company_id,id",
+   "company_id,report_id",
+   "CASCADE"
+  ],
+  [
+   "company",
+   "job_posting",
+   "id",
+   "company_id",
+   "RESTRICT"
+  ],
+  [
+   "collection_batch",
+   "job_posting",
+   "id,source,provider",
+   "batch_id,batch_source,provider",
+   "RESTRICT"
+  ],
+  [
+   "job_posting",
+   "posting_job_role",
+   "id",
+   "posting_id",
+   "CASCADE"
+  ],
+  [
+   "job_role",
+   "posting_job_role",
+   "id",
+   "role_id",
+   "RESTRICT"
+  ],
+  [
+   "job_posting",
+   "posting_region",
+   "id",
+   "posting_id",
+   "CASCADE"
+  ],
+  [
+   "region",
+   "posting_region",
+   "id",
+   "region_id",
+   "RESTRICT"
+  ],
+  [
+   "job_posting",
+   "posting_condition",
+   "id",
+   "posting_id",
+   "CASCADE"
+  ],
+  [
+   "skill",
+   "posting_condition",
+   "id",
+   "skill_id",
+   "RESTRICT"
+  ],
+  [
+   "qualification",
+   "posting_condition",
+   "id",
+   "qualification_id",
+   "RESTRICT"
+  ],
+  [
+   "job_posting",
+   "posting_question",
+   "id",
+   "posting_id",
+   "CASCADE"
+  ],
+  [
+   "app_user",
+   "saved_posting",
+   "id",
+   "user_id",
+   "CASCADE"
+  ],
+  [
+   "job_posting",
+   "saved_posting",
+   "id",
+   "posting_id",
+   "CASCADE"
+  ],
+  [
+   "app_user",
+   "recommendation_run",
+   "id",
+   "user_id",
+   "CASCADE"
+  ],
+  [
+   "analysis_run",
+   "recommendation_run",
+   "user_id,id",
+   "user_id,analysis_id",
+   "CASCADE"
+  ],
+  [
+   "recommendation_run",
+   "posting_match",
+   "id",
+   "run_id",
+   "CASCADE"
+  ],
+  [
+   "job_posting",
+   "posting_match",
+   "id",
+   "posting_id",
+   "CASCADE"
+  ],
+  [
+   "posting_match",
+   "condition_result",
+   "run_id,posting_id",
+   "run_id,posting_id",
+   "CASCADE"
+  ],
+  [
+   "posting_condition",
+   "condition_result",
+   "posting_id,id",
+   "posting_id,condition_id",
+   "CASCADE"
+  ],
+  [
+   "app_user",
+   "kakao_setting",
+   "id",
+   "user_id",
+   "CASCADE"
+  ],
+  [
+   "kakao_setting",
+   "kakao_delivery",
+   "user_id",
+   "user_id",
+   "CASCADE"
+  ],
+  [
+   "job_posting",
+   "kakao_delivery",
+   "id",
+   "posting_id",
+   "CASCADE"
+  ],
+  [
+   "app_user",
+   "profile_review",
+   "id",
+   "user_id",
+   "CASCADE"
+  ],
+  [
+   "analysis_run",
+   "profile_review",
+   "user_id,id",
+   "user_id,analysis_id",
+   "CASCADE"
+  ],
+  [
+   "app_user",
+   "chat_session",
+   "id",
+   "user_id",
+   "CASCADE"
+  ],
+  [
+   "profile_review",
+   "chat_session",
+   "user_id,id",
+   "user_id,review_id",
+   "CASCADE"
+  ],
+  [
+   "app_user",
+   "fact_evidence",
+   "id",
+   "user_id",
+   "CASCADE"
+  ],
+  [
+   "user_material",
+   "fact_evidence",
+   "user_id,id",
+   "user_id,material_id",
+   "CASCADE"
+  ],
+  [
+   "chat_session",
+   "fact_evidence",
+   "user_id,id",
+   "user_id,session_id",
+   "CASCADE"
+  ],
+  [
+   "project",
+   "fact_evidence",
+   "user_id,id",
+   "user_id,project_id",
+   "CASCADE"
+  ],
+  [
+   "company",
+   "company_culture_source",
+   "id",
+   "company_id",
+   "RESTRICT"
+  ]
+ ]
+}

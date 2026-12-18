@@ -1,0 +1,45 @@
+---
+import Site from '../../layouts/Site.astro'
+import Viewer from '../../components/Viewer.astro'
+import screens from '../../data/screens.json'
+import {ArrowRight,ArrowUpRight} from '@lucide/astro'
+export function getStaticPaths(){return screens.map(s=>({params:{key:s.key},props:{s}}))}
+const {s}=Astro.props,base=import.meta.env.BASE_URL
+---
+<Site title={s.name} current={1}>
+<div class="lim">
+<div class="subhead"><div class="eyebrow">화면설계　/　대표 화면 3종</div><h1>{s.name}</h1><p>{s.goal}</p></div>
+<div class="inline screenTabs">{screens.map(a=><a class="tab" aria-current={s.key===a.key?'page':undefined} href={base+'screens/'+a.key+'/'}>{a.page}　{a.name}</a>)}</div>
+<div class="work">
+ <Viewer label={s.page+' · '+s.state}><div class="shot"><img src={base+'screens/'+s.key+'.webp'} alt={s.name+' 가상 서비스 화면'} draggable="false"/>
+ {s.notes.map((n,i)=><button class="pin" style={`left:${n.x}%;top:${n.y}%`} aria-label={`${i+1} · ${n.title}`}>{i+1}</button>)}</div></Viewer>
+ <aside class="panel"><h2>동작과 기준 <small>{s.notes.length}</small></h2>
+ {s.notes.map((n,i)=><div class="note"><button aria-expanded="false" aria-controls={'body-'+i}><span>{i+1}</span>{n.title}</button><p id={'body-'+i} hidden>{n.body}</p></div>)}
+ {s.key==='home'&&<p class="caption">설계 시안은 8개 기업을 보여줍니다. 체험판은 연봉 미공개 공고를 기본 제외해 처음에는 7개 기업이 표시됩니다.</p>}<div class="see">
+ {s.key==='home'?<a class="textlink" href={base+'screens/proof/#pin-2'}>필수조건 판정 보기 <ArrowRight size={16}/></a>:<a class="textlink" href={base+'engineering/'+(s.key==='conflict'?'#conflict':'#eligibility')}>관련 기술 설계 <ArrowRight size={16}/></a>}
+ <a class="textlink" href={base+'demo/'}>가상 서비스 체험 <ArrowUpRight size={16}/></a>
+ </div></aside>
+</div></div>
+<script>
+ const pins=[...document.querySelectorAll<HTMLButtonElement>('.pin')],notes=[...document.querySelectorAll<HTMLButtonElement>('.note button')]
+ function active(){
+ const n=Number(/^#pin-(\d+)$/.exec(location.hash)?.[1])-1
+ const i=pins[n]?n:0
+ notes.forEach((a,j)=>{a.setAttribute('aria-expanded',String(j===i));(a.nextElementSibling as HTMLElement).hidden=j!==i;pins[j].setAttribute('aria-pressed',String(j===i))})
+ return i
+ }
+ function show(i:number,fromPin:boolean){
+ const h='#pin-'+(i+1);if(location.hash!==h)history.pushState(null,'',h)
+ active()
+ if(fromPin){if(document.querySelector('.enlarged'))document.querySelector<HTMLButtonElement>('.full')!.click();notes[i].focus({preventScroll:true});notes[i].parentElement!.scrollIntoView({block:'nearest'})}
+ else pins[i].scrollIntoView({block:'nearest',inline:'center'})
+ }
+ pins.forEach((p,i)=>{p.onclick=()=>show(i,true);notes[i].onclick=()=>show(i,false)})
+ window.addEventListener('hashchange',active);active()
+</script>
+</Site>
+<style>
+.screenTabs{gap:4px;margin-bottom:20px}.work{display:grid;grid-template-columns:minmax(0,1fr) 325px;align-items:start;gap:24px;margin-bottom:70px}.shot{position:relative}.shot img{width:100%}.pin,.note span{border-radius:50%;background:var(--blue);font-weight:700;color:white;display:grid;place-items:center;font-size:13px;width:28px;height:28px;flex:none}.pin{position:absolute;transform:translate(-50%,-50%);border:2px solid white;box-shadow:0 1px 4px #13236042}.pin:hover:not(:disabled),.pin[aria-pressed=true]{background:#162952;color:white;box-shadow:0 0 0 5px #3053da30}
+aside h2{font-size:18px;padding:16px 20px}small{color:var(--blue)}.note{border-top:1px solid var(--line)}.note button{display:flex;align-items:center;text-align:left;gap:12px;font-size:15px;font-weight:650;padding:15px 18px;width:100%}.note span{background:var(--pale);color:var(--blue);width:24px;height:24px}.note button[aria-expanded=true]{color:var(--blue)}.note button[aria-expanded=true] span{background:var(--blue);color:white}.note p{padding:0 18px 16px 54px;font-size:14px}.caption{font-size:13px;padding:15px 18px;border-top:1px solid var(--line)}.see{background:var(--bg);display:grid;gap:9px;padding:18px;font-size:14px}
+@media(max-width:920px){.work{grid-template-columns:100%}.screenTabs a{font-size:13px;padding:9px 7px}.pin{width:25px;height:25px}.pin[aria-pressed=true]{z-index:2}}
+</style>

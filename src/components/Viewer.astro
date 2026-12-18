@@ -1,0 +1,50 @@
+---
+import {Plus,Minus,Maximize,Minimize,Scan} from '@lucide/astro'
+const {label}=Astro.props
+---
+<section class="viewer panel" aria-label={label}>
+ <div class="tools"><strong>{label}</strong><button aria-label="축소" data-z="-1"><Minus size={17}/></button><output>100%</output><button aria-label="확대" data-z="1"><Plus size={17}/></button><button data-z="0" aria-label="창에 맞추기"><Scan size={18}/></button><button class="full" aria-label="크게 보기" aria-pressed="false"><Maximize size={17}/><Minimize size={17}/></button></div>
+ <div class="viewport" tabindex="0" aria-label="도면 이동"><div class="board"><slot/></div></div>
+</section>
+<script>
+ for (const root of document.querySelectorAll<HTMLElement>('.viewer')){
+ const view=root.querySelector<HTMLElement>('.viewport')!,board=root.querySelector<HTMLElement>('.board')!,full=root.querySelector<HTMLButtonElement>('.full')!
+ let zoom=1
+ function scale(next:number){
+ const x=(view.scrollLeft+view.clientWidth/2)/board.offsetWidth,y=(view.scrollTop+view.clientHeight/2)/board.offsetHeight
+ zoom=Math.max(1,Math.min(6,next));board.style.width=zoom*100+'%'
+ root.querySelector('output')!.textContent=Math.round(zoom*100)+'%'
+ view.scrollTo(zoom===1?0:board.offsetWidth*x-view.clientWidth/2,zoom===1?0:board.offsetHeight*y-view.clientHeight/2)
+ root.querySelector<HTMLButtonElement>('[data-z="-1"]')!.disabled=zoom===1
+ root.querySelector<HTMLButtonElement>('[data-z="1"]')!.disabled=zoom===6
+ }
+ root.querySelectorAll<HTMLButtonElement>('[data-z]').forEach(b=>b.onclick=()=>scale(b.dataset.z==='0'?1:zoom+Number(b.dataset.z)*.5))
+ root.addEventListener('fit',()=>scale(1));scale(1)
+ full.onclick=()=>{
+ const on=root.classList.toggle('enlarged')
+ full.setAttribute('aria-pressed',String(on));full.setAttribute('aria-label',on?'원래 크기로':'크게 보기')
+ document.body.style.overflow=on?'hidden':''
+ if(on){root.setAttribute('role','dialog');root.setAttribute('aria-modal','true')}else{root.removeAttribute('role');root.removeAttribute('aria-modal')}
+ scale(1);full.focus()
+ }
+ root.addEventListener('keydown',e=>{
+ if(!root.classList.contains('enlarged'))return
+ if(e.key==='Escape')full.click()
+ if(e.key==='Tab'){const all=Array.from(root.querySelectorAll<HTMLElement>('button:not(:disabled),[tabindex="0"]'))
+ if(e.shiftKey&&document.activeElement===all[0]){e.preventDefault();all.at(-1)?.focus()}
+ else if(!e.shiftKey&&document.activeElement===all.at(-1)){e.preventDefault();all[0]?.focus()}}
+ })
+ view.onpointerdown=e=>{
+ if(e.pointerType==='touch'||e.button!==0||(e.target as Element).closest('button,[data-table]'))return
+ const x=view.scrollLeft+e.clientX,y=view.scrollTop+e.clientY
+ view.setPointerCapture(e.pointerId)
+ view.onpointermove=m=>view.scrollTo(x-m.clientX,y-m.clientY)
+ view.onlostpointercapture=()=>view.onpointermove=null
+ }
+ }
+</script>
+<style>
+.tools{display:flex;align-items:center;padding:9px 14px;border-bottom:1px solid var(--line);gap:2px;font-size:14px}.tools strong{margin-right:auto}.tools button{width:36px;height:36px;display:grid;place-items:center;border-radius:7px}.tools button:hover{background:var(--pale)}output{font-size:13px;width:46px;text-align:center}.full[aria-pressed=false] svg+svg,.full[aria-pressed=true] svg:first-child{display:none}
+.viewport{background:#f5f8fd;max-height:70vh;overflow:auto;cursor:grab;overscroll-behavior:contain;user-select:none}.viewport:active{cursor:grabbing}.viewport:focus-visible{outline-offset:-3px}.board{width:100%;padding:22px;position:relative}.viewer.enlarged{position:fixed;inset:0;z-index:35;border:0;border-radius:0}.enlarged .viewport{height:calc(100dvh - 55px);max-height:none}.enlarged .board{margin:auto}
+@media(max-width:520px){.tools{padding:7px}.tools strong{font-size:12px}.tools button{width:32px}.board{padding:16px}.viewport{max-height:58vh}}
+</style>

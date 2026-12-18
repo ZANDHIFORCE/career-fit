@@ -1,0 +1,5 @@
+---
+import screens from '../../data/screens.json'
+import Site from '../../layouts/Site.astro'
+---
+<Site title="화면설계" current={1}><section class="lim subhead"><h1>대표 화면설계</h1>{screens.map(s=><p><a class="textlink" href={import.meta.env.BASE_URL+'screens/'+s.key+'/'}>{s.page} · {s.name}</a></p>)}</section></Site>

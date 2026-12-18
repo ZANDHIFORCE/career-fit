@@ -1,0 +1,7 @@
+.demoBar{display:flex;align-items:center;justify-content:center;gap:28px;color:#fff;background:#182d56;font-size:14px;padding:8px 12px}
+.demoBar span{color:#dce7ff}.demoBar button,.demoBar a{color:#fff;background:transparent;border:0;font:inherit;padding:4px;cursor:pointer}
+.demoBar a:hover,.demoBar button:hover{text-decoration:underline;color:white}
+.intake button,.exampleAnswer{font:inherit;color:#3053da;padding:8px 12px;border:1px solid #d3ddfe;background:white;border-radius:8px;margin:6px 0;cursor:pointer}
+.intake button:disabled{opacity:.55}.exampleAnswer{font-size:13px;align-self:start}
+@media(max-width:650px){.demoBar{gap:4px 16px;flex-wrap:wrap;font-size:13px}.demoBar span{order:2;width:100%;text-align:center}.demoBar button,.demoBar a{padding:2px}}
+
